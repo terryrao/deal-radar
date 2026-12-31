@@ -29,16 +29,21 @@ jobs:
 
       - name: Verify no expired deals remain
         run: |
-          python3 -c '
-          import datetime as dt, json
+          python3 - <<'EOF'
+          import datetime as dt
+          import json
           from zoneinfo import ZoneInfo
+
           today = dt.datetime.now(ZoneInfo("Asia/Shanghai")).date().isoformat()
-          catalog = json.load(open("data/catalog.json", encoding="utf-8"))
+          with open("data/catalog.json", encoding="utf-8") as handle:
+              catalog = json.load(handle)
+
           assert catalog["schemaVersion"] == 1
-          expired = [d["id"] for d in catalog["deals"] if d["validUntil"] < today]
+          deals = catalog["deals"]
+          expired = [d["id"] for d in deals if d["validUntil"] < today]
           assert not expired, f"Expired deals found: {expired}"
-          print(f"Verified {len(catalog[\"deals\"])} active deals for {today}")
-          '
+          print(f"Verified {len(deals)} active deals for {today}")
+          EOF
 
       - name: Commit updated catalog if changed
         run: |
