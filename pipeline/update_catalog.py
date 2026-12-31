@@ -37,6 +37,10 @@ VALID_INSTITUTIONS = {
     "hsbc_hk",
 }
 
+VALID_BANKS = {"boc", "cmb", "cmbc", "hsbc_hk"}
+VALID_NETWORKS = {"unionpay", "mastercard", "visa"}
+VALID_TIERS = {"standard", "platinum", "signature", "diamond"}
+
 VALID_SCENARIOS = {
     "dining",
     "coffeeTea",
@@ -66,6 +70,7 @@ DATE_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SOURCES_PATH = REPO_ROOT / "pipeline" / "sources.json"
 DEFAULT_VERIFIED_DEALS_PATH = REPO_ROOT / "pipeline" / "verified_official_deals.json"
+DEFAULT_CARD_PRESETS_PATH = REPO_ROOT / "pipeline" / "card_presets.json"
 DEFAULT_CATALOG_OUTPUT = REPO_ROOT / "data" / "catalog.json"
 DEFAULT_BUNDLED_OUTPUT = REPO_ROOT / "DealRadar" / "Resources" / "BundledCatalog.json"
 DEFAULT_REPORT_OUTPUT = REPO_ROOT / "data" / "update-report.json"
@@ -347,11 +352,35 @@ def extract_jsonld_candidates(
     return candidates
 
 
+def validate_card_preset(preset: Any) -> tuple[bool, str]:
+    """Validate a single credit card preset entry."""
+    if not isinstance(preset, dict):
+        return False, "card preset must be an object"
+    preset_id = preset.get("id")
+    if not isinstance(preset_id, str) or not preset_id.strip():
+        return False, "card preset id must be a non-empty string"
+    if preset.get("bank") not in VALID_BANKS:
+        return False, f"invalid card preset bank: {preset.get('bank')!r}"
+    if preset.get("network") not in VALID_NETWORKS:
+        return False, f"invalid card preset network: {preset.get('network')!r}"
+    if preset.get("tier") not in VALID_TIERS:
+        return False, f"invalid card preset tier: {preset.get('tier')!r}"
+    name = preset.get("name")
+    if not isinstance(name, str) or not name.strip():
+        return False, "card preset name must be a non-empty string"
+    for field in ("aliases", "keywords"):
+        val = preset.get(field, [])
+        if not isinstance(val, list) or any(not isinstance(item, str) for item in val):
+            return False, f"card preset {field} must be a list of strings"
+    return True, ""
+
+
 def build_catalog(
     sources_config: dict[str, Any],
     verified_deals: list[dict[str, Any]],
     reference_date: dt.date,
     *,
+    card_presets: list[dict[str, Any]] | None = None,
     offline: bool = False,
     now_utc: dt.datetime | None = None,
     robots_checker: Callable[[str, str, str], tuple[bool, float | None]] = default_robots_checker,
@@ -450,12 +479,37 @@ def build_catalog(
     for status in source_statuses:
         status["activeDealCount"] = counts.get(status["institution"], 0)
 
+    seen_preset_ids: set[str] = set()
+    valid_presets: list[dict[str, Any]] = []
+    invalid_presets: list[dict[str, str]] = []
+    for preset in card_presets or []:
+        ok, reason = validate_card_preset(preset)
+        if not ok:
+            invalid_presets.append({"id": str(preset.get("id", "<unknown>")), "reason": reason})
+            continue
+        pid = preset["id"].strip()
+        if pid in seen_preset_ids:
+            continue
+        seen_preset_ids.add(pid)
+        valid_presets.append(
+            {
+                "id": pid,
+                "bank": preset["bank"],
+                "network": preset["network"],
+                "name": preset["name"].strip(),
+                "tier": preset["tier"],
+                "aliases": [a.strip() for a in preset.get("aliases", []) if a.strip()],
+                "keywords": [k.strip() for k in preset.get("keywords", []) if k.strip()],
+            }
+        )
+
     catalog = {
         "schemaVersion": SCHEMA_VERSION,
         "generatedAt": checked_at,
         "validForDate": reference_date.isoformat(),
         "timezone": "Asia/Shanghai",
         "sources": source_statuses,
+        "cardPresets": valid_presets,
         "deals": active_deals,
     }
 
@@ -470,6 +524,9 @@ def build_catalog(
         "expiredPurgedIds": sorted(expired_purged),
         "invalidRejectedCount": len(invalid_rejected),
         "invalidRejected": invalid_rejected,
+        "cardPresetCount": len(valid_presets),
+        "invalidCardPresetCount": len(invalid_presets),
+        "invalidCardPresets": invalid_presets,
         "sources": source_statuses,
     }
     return catalog, report
@@ -479,6 +536,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Update Deal Radar daily credit card offer catalog.")
     parser.add_argument("--sources", type=Path, default=DEFAULT_SOURCES_PATH)
     parser.add_argument("--verified-deals", type=Path, default=DEFAULT_VERIFIED_DEALS_PATH)
+    parser.add_argument("--card-presets", type=Path, default=DEFAULT_CARD_PRESETS_PATH)
     parser.add_argument("--output", type=Path, default=DEFAULT_CATALOG_OUTPUT)
     parser.add_argument("--bundled-output", type=Path, default=DEFAULT_BUNDLED_OUTPUT)
     parser.add_argument("--report-output", type=Path, default=DEFAULT_REPORT_OUTPUT)
@@ -503,11 +561,17 @@ def main(argv: list[str] | None = None) -> int:
 
     sources_config = json.loads(args.sources.read_text(encoding="utf-8"))
     verified_deals = json.loads(args.verified_deals.read_text(encoding="utf-8"))
+    card_presets = (
+        json.loads(args.card_presets.read_text(encoding="utf-8"))
+        if args.card_presets.exists()
+        else []
+    )
 
     catalog, report = build_catalog(
         sources_config,
         verified_deals,
         ref_date,
+        card_presets=card_presets,
         offline=args.offline,
     )
 
@@ -518,6 +582,7 @@ def main(argv: list[str] | None = None) -> int:
     print(
         f"Updated catalog for {ref_date.isoformat()}: "
         f"active={report['activeCount']}, "
+        f"card_presets={report['cardPresetCount']}, "
         f"expired_purged={report['expiredPurgedCount']}, "
         f"invalid_rejected={report['invalidRejectedCount']}"
     )

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T02:12:08Z",
+  "generatedAt": "2026-12-31T02:50:24Z",
   "validForDate": "2026-12-31",
   "timezone": "Asia/Shanghai",
   "sources": [
@@ -9,9 +9,9 @@
       "displayName": "中国银联",
       "officialUrl": "https://www.unionpayintl.com/cn/servicesProducts/merchantOffers/",
       "channelType": "official_web_and_bulletin",
-      "fetchStatus": "network_unavailable",
+      "fetchStatus": "verified_bulletin",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T02:12:08Z",
+      "checkedAt": "2026-12-31T02:50:24Z",
       "activeDealCount": 4
     },
     {
@@ -19,9 +19,9 @@
       "displayName": "万事达卡",
       "officialUrl": "https://specials.priceless.com/zh-cn/homepage",
       "channelType": "official_web_and_bulletin",
-      "fetchStatus": "network_unavailable",
+      "fetchStatus": "verified_bulletin",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T02:12:08Z",
+      "checkedAt": "2026-12-31T02:50:24Z",
       "activeDealCount": 3
     },
     {
@@ -29,9 +29,9 @@
       "displayName": "Visa",
       "officialUrl": "https://www.visa.cn/pay-with-visa/promotions.html",
       "channelType": "official_web_and_bulletin",
-      "fetchStatus": "network_unavailable",
+      "fetchStatus": "verified_bulletin",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T02:12:08Z",
+      "checkedAt": "2026-12-31T02:50:24Z",
       "activeDealCount": 3
     },
     {
@@ -39,9 +39,9 @@
       "displayName": "中国银行",
       "officialUrl": "https://www.boc.cn/bcservice/bi3/bi32/",
       "channelType": "official_web_and_bulletin",
-      "fetchStatus": "live_fetched",
+      "fetchStatus": "verified_bulletin",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T02:12:08Z",
+      "checkedAt": "2026-12-31T02:50:24Z",
       "activeDealCount": 3
     },
     {
@@ -49,9 +49,9 @@
       "displayName": "招商银行",
       "officialUrl": "https://cc.cmbchina.com/",
       "channelType": "official_web_and_bulletin",
-      "fetchStatus": "live_fetched",
+      "fetchStatus": "verified_bulletin",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T02:12:08Z",
+      "checkedAt": "2026-12-31T02:50:24Z",
       "activeDealCount": 4
     },
     {
@@ -59,9 +59,9 @@
       "displayName": "民生银行",
       "officialUrl": "https://creditcard.cmbc.com.cn/",
       "channelType": "official_web_and_bulletin",
-      "fetchStatus": "live_fetched",
+      "fetchStatus": "verified_bulletin",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T02:12:08Z",
+      "checkedAt": "2026-12-31T02:50:24Z",
       "activeDealCount": 3
     },
     {
@@ -69,10 +69,740 @@
       "displayName": "香港汇丰银行",
       "officialUrl": "https://www.hsbc.com.hk/zh-cn/credit-cards/offers/",
       "channelType": "official_web_and_bulletin",
-      "fetchStatus": "live_fetched",
+      "fetchStatus": "verified_bulletin",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T02:12:08Z",
+      "checkedAt": "2026-12-31T02:50:24Z",
       "activeDealCount": 4
+    }
+  ],
+  "cardPresets": [
+    {
+      "id": "boc-greatwall-platinum-0001",
+      "bank": "boc",
+      "network": "unionpay",
+      "name": "中行长城白金信用卡（0001）",
+      "tier": "platinum",
+      "aliases": [
+        "长城白金卡",
+        "中行0001",
+        "中国银行长城白金",
+        "长城银联白金"
+      ],
+      "keywords": [
+        "0001",
+        "长城白金"
+      ]
+    },
+    {
+      "id": "boc-greatwall-diamond",
+      "bank": "boc",
+      "network": "unionpay",
+      "name": "中行长城钻石信用卡",
+      "tier": "diamond",
+      "aliases": [
+        "中行钻石卡",
+        "长城钻石卡",
+        "中国银行钻石卡"
+      ],
+      "keywords": [
+        "长城钻石"
+      ]
+    },
+    {
+      "id": "boc-greatwall-visa-infinite",
+      "bank": "boc",
+      "network": "visa",
+      "name": "中行长城 Visa 无限信用卡",
+      "tier": "diamond",
+      "aliases": [
+        "中行无限卡",
+        "长城Visa无限",
+        "中国银行Visa无限"
+      ],
+      "keywords": [
+        "无限"
+      ]
+    },
+    {
+      "id": "boc-greatwall-mc-world-elite",
+      "bank": "boc",
+      "network": "mastercard",
+      "name": "中行长城万事达世界之极信用卡",
+      "tier": "diamond",
+      "aliases": [
+        "中行世界之极",
+        "长城世界之极",
+        "中国银行世界之极"
+      ],
+      "keywords": [
+        "世界之极"
+      ]
+    },
+    {
+      "id": "boc-greatwall-mc-world",
+      "bank": "boc",
+      "network": "mastercard",
+      "name": "中行长城万事达世界信用卡（莫奈/财富）",
+      "tier": "signature",
+      "aliases": [
+        "中行莫奈",
+        "中行世界卡",
+        "长城万事达世界",
+        "长城财富"
+      ],
+      "keywords": [
+        "莫奈",
+        "世界卡",
+        "财富"
+      ]
+    },
+    {
+      "id": "boc-greatwall-visa-signature",
+      "bank": "boc",
+      "network": "visa",
+      "name": "中行长城 Visa 御玺信用卡",
+      "tier": "signature",
+      "aliases": [
+        "中行御玺卡",
+        "长城Visa御玺",
+        "中行Signature"
+      ],
+      "keywords": [
+        "御玺"
+      ]
+    },
+    {
+      "id": "boc-zhuojun-visa",
+      "bank": "boc",
+      "network": "visa",
+      "name": "中行卓隽留学卡（Visa）",
+      "tier": "platinum",
+      "aliases": [
+        "中行卓隽",
+        "卓隽留学卡",
+        "中国银行卓隽",
+        "卓隽Visa"
+      ],
+      "keywords": [
+        "卓隽"
+      ]
+    },
+    {
+      "id": "boc-zhuojun-mc",
+      "bank": "boc",
+      "network": "mastercard",
+      "name": "中行卓隽留学卡（万事达）",
+      "tier": "platinum",
+      "aliases": [
+        "卓隽万事达",
+        "中行卓隽万事达"
+      ],
+      "keywords": [
+        "卓隽"
+      ]
+    },
+    {
+      "id": "boc-allcurrency-visa",
+      "bank": "boc",
+      "network": "visa",
+      "name": "中行长城全币种国际芯片卡（Visa）",
+      "tier": "platinum",
+      "aliases": [
+        "中行全币种Visa",
+        "长城全币种",
+        "中行全币种",
+        "中国银行全币种"
+      ],
+      "keywords": [
+        "全币种",
+        "长城全币种"
+      ]
+    },
+    {
+      "id": "boc-allcurrency-mc",
+      "bank": "boc",
+      "network": "mastercard",
+      "name": "中行长城全币种国际芯片卡（万事达）",
+      "tier": "platinum",
+      "aliases": [
+        "中行全币种万事达",
+        "长城全币种万事达"
+      ],
+      "keywords": [
+        "全币种",
+        "长城全币种"
+      ]
+    },
+    {
+      "id": "boc-gba-unionpay",
+      "bank": "boc",
+      "network": "unionpay",
+      "name": "中行大湾区信用卡（银联）",
+      "tier": "platinum",
+      "aliases": [
+        "中行大湾区",
+        "大湾区信用卡",
+        "中国银行大湾区"
+      ],
+      "keywords": [
+        "大湾区"
+      ]
+    },
+    {
+      "id": "boc-aijia-car-unionpay",
+      "bank": "boc",
+      "network": "unionpay",
+      "name": "中行爱驾汽车信用卡（银联）",
+      "tier": "platinum",
+      "aliases": [
+        "中行爱驾",
+        "爱驾汽车卡",
+        "中行汽车卡"
+      ],
+      "keywords": [
+        "爱驾",
+        "汽车"
+      ]
+    },
+    {
+      "id": "boc-digital-unionpay",
+      "bank": "boc",
+      "network": "unionpay",
+      "name": "中行数字信用卡（银联）",
+      "tier": "platinum",
+      "aliases": [
+        "中行数字卡",
+        "中国银行数字信用卡"
+      ],
+      "keywords": [
+        "数字"
+      ]
+    },
+    {
+      "id": "boc-airline-cobrand-platinum",
+      "bank": "boc",
+      "network": "unionpay",
+      "name": "中行航司联名白金信用卡（国航/南航/东航）",
+      "tier": "platinum",
+      "aliases": [
+        "中行国航白金",
+        "中行南航白金",
+        "中行东航白金",
+        "中行航司卡"
+      ],
+      "keywords": [
+        "国航",
+        "南航",
+        "东航",
+        "航司"
+      ]
+    },
+    {
+      "id": "boc-unionpay-platinum",
+      "bank": "boc",
+      "network": "unionpay",
+      "name": "中行银联白金信用卡",
+      "tier": "platinum",
+      "aliases": [
+        "中行银联白金",
+        "中国银行银联卡",
+        "中国银行白金卡"
+      ],
+      "keywords": [
+        "银联"
+      ]
+    },
+    {
+      "id": "boc-unionpay-standard",
+      "bank": "boc",
+      "network": "unionpay",
+      "name": "中行银联标准/金卡信用卡",
+      "tier": "standard",
+      "aliases": [
+        "中行标准卡",
+        "中行金卡",
+        "中国银行信用卡"
+      ],
+      "keywords": [
+        "标准",
+        "金卡"
+      ]
+    },
+    {
+      "id": "cmb-classic-platinum",
+      "bank": "cmb",
+      "network": "unionpay",
+      "name": "招行经典版白金信用卡",
+      "tier": "platinum",
+      "aliases": [
+        "招行经典白",
+        "经典白",
+        "经典版白金",
+        "招商银行经典白"
+      ],
+      "keywords": [
+        "经典版白金",
+        "经典白"
+      ]
+    },
+    {
+      "id": "cmb-free-platinum",
+      "bank": "cmb",
+      "network": "unionpay",
+      "name": "招行自由人生白金信用卡",
+      "tier": "platinum",
+      "aliases": [
+        "招行鸟白",
+        "自由人生",
+        "招商银行自由人生"
+      ],
+      "keywords": [
+        "自由人生"
+      ]
+    },
+    {
+      "id": "cmb-centurion-platinum",
+      "bank": "cmb",
+      "network": "mastercard",
+      "name": "招行百夫长白金信用卡",
+      "tier": "diamond",
+      "aliases": [
+        "招行百夫长",
+        "百夫长白金",
+        "招商银行百夫长"
+      ],
+      "keywords": [
+        "百夫长"
+      ]
+    },
+    {
+      "id": "cmb-diamond-unionpay",
+      "bank": "cmb",
+      "network": "unionpay",
+      "name": "招行钻石信用卡",
+      "tier": "diamond",
+      "aliases": [
+        "招行钻石卡",
+        "招商银行钻石卡"
+      ],
+      "keywords": [
+        "钻石"
+      ]
+    },
+    {
+      "id": "cmb-visa-infinite",
+      "bank": "cmb",
+      "network": "visa",
+      "name": "招行无限信用卡（Visa）",
+      "tier": "diamond",
+      "aliases": [
+        "招行无限卡",
+        "招商银行无限卡"
+      ],
+      "keywords": [
+        "无限"
+      ]
+    },
+    {
+      "id": "cmb-allcurrency-visa",
+      "bank": "cmb",
+      "network": "visa",
+      "name": "招行全币种国际信用卡（Visa 御玺）",
+      "tier": "signature",
+      "aliases": [
+        "招行全币种",
+        "招行Visa",
+        "招商银行全币种"
+      ],
+      "keywords": [
+        "全币种"
+      ]
+    },
+    {
+      "id": "cmb-mc-world",
+      "bank": "cmb",
+      "network": "mastercard",
+      "name": "招行万事达世界信用卡",
+      "tier": "signature",
+      "aliases": [
+        "招行万事达世界",
+        "招行世界卡"
+      ],
+      "keywords": [
+        "世界卡"
+      ]
+    },
+    {
+      "id": "cmb-exquisite-platinum",
+      "bank": "cmb",
+      "network": "unionpay",
+      "name": "招行银联白金信用卡（精致版）",
+      "tier": "platinum",
+      "aliases": [
+        "招行精致白",
+        "精致版白金"
+      ],
+      "keywords": [
+        "精致版",
+        "精致白"
+      ]
+    },
+    {
+      "id": "cmb-young-standard",
+      "bank": "cmb",
+      "network": "unionpay",
+      "name": "招行 YOUNG 卡 / 联名标准卡",
+      "tier": "standard",
+      "aliases": [
+        "招行YOUNG卡",
+        "YOUNG卡",
+        "招行联名卡"
+      ],
+      "keywords": [
+        "young",
+        "联名"
+      ]
+    },
+    {
+      "id": "cmb-carcard-unionpay",
+      "bank": "cmb",
+      "network": "unionpay",
+      "name": "招行 CarCard 汽车信用卡",
+      "tier": "standard",
+      "aliases": [
+        "招行汽车卡",
+        "CarCard"
+      ],
+      "keywords": [
+        "carcard",
+        "汽车"
+      ]
+    },
+    {
+      "id": "cmb-airline-cobrand",
+      "bank": "cmb",
+      "network": "unionpay",
+      "name": "招行航司联名信用卡（国航/东航/南航）",
+      "tier": "standard",
+      "aliases": [
+        "招行国航",
+        "招行东航",
+        "招行南航",
+        "招行航司卡"
+      ],
+      "keywords": [
+        "国航",
+        "东航",
+        "南航",
+        "航司"
+      ]
+    },
+    {
+      "id": "cmb-unionpay-standard",
+      "bank": "cmb",
+      "network": "unionpay",
+      "name": "招行银联标准信用卡",
+      "tier": "standard",
+      "aliases": [
+        "招行标准卡",
+        "招行银联卡",
+        "招商银行信用卡"
+      ],
+      "keywords": [
+        "标准"
+      ]
+    },
+    {
+      "id": "cmbc-sams-unionpay",
+      "bank": "cmbc",
+      "network": "unionpay",
+      "name": "民生山姆联名信用卡（银联白金）",
+      "tier": "platinum",
+      "aliases": [
+        "民生山姆",
+        "山姆联名卡",
+        "山姆卡",
+        "民生山姆联名信用卡"
+      ],
+      "keywords": [
+        "山姆"
+      ]
+    },
+    {
+      "id": "cmbc-centurion-platinum",
+      "bank": "cmbc",
+      "network": "mastercard",
+      "name": "民生百夫长白金信用卡",
+      "tier": "diamond",
+      "aliases": [
+        "民生百夫长",
+        "民生百夫长白金"
+      ],
+      "keywords": [
+        "百夫长"
+      ]
+    },
+    {
+      "id": "cmbc-luxury-platinum",
+      "bank": "cmbc",
+      "network": "unionpay",
+      "name": "民生豪华白金信用卡（银联）",
+      "tier": "diamond",
+      "aliases": [
+        "民生豪华白",
+        "豪华白金"
+      ],
+      "keywords": [
+        "豪华白"
+      ]
+    },
+    {
+      "id": "cmbc-elite-platinum",
+      "bank": "cmbc",
+      "network": "unionpay",
+      "name": "民生精英白金信用卡（银联）",
+      "tier": "platinum",
+      "aliases": [
+        "民生精英白",
+        "精英白金"
+      ],
+      "keywords": [
+        "精英白"
+      ]
+    },
+    {
+      "id": "cmbc-car-platinum",
+      "bank": "cmbc",
+      "network": "unionpay",
+      "name": "民生车车信用卡（白金）",
+      "tier": "platinum",
+      "aliases": [
+        "民生车车卡",
+        "车车白金"
+      ],
+      "keywords": [
+        "车车"
+      ]
+    },
+    {
+      "id": "cmbc-lady-flower",
+      "bank": "cmbc",
+      "network": "unionpay",
+      "name": "民生女人花信用卡",
+      "tier": "standard",
+      "aliases": [
+        "女人花",
+        "民生女人花"
+      ],
+      "keywords": [
+        "女人花"
+      ]
+    },
+    {
+      "id": "cmbc-mastercard-world",
+      "bank": "cmbc",
+      "network": "mastercard",
+      "name": "民生万事达世界信用卡",
+      "tier": "signature",
+      "aliases": [
+        "民生万事达",
+        "民生世界卡"
+      ],
+      "keywords": [
+        "世界卡"
+      ]
+    },
+    {
+      "id": "cmbc-visa-allcurrency-signature",
+      "bank": "cmbc",
+      "network": "visa",
+      "name": "民生 Visa 全币种御玺信用卡",
+      "tier": "signature",
+      "aliases": [
+        "民生Visa全币种",
+        "民生全币种",
+        "民生御玺"
+      ],
+      "keywords": [
+        "全币种",
+        "御玺"
+      ]
+    },
+    {
+      "id": "cmbc-unionpay-platinum",
+      "bank": "cmbc",
+      "network": "unionpay",
+      "name": "民生银联白金信用卡",
+      "tier": "platinum",
+      "aliases": [
+        "民生银联白金",
+        "民生白金"
+      ],
+      "keywords": [
+        "银联"
+      ]
+    },
+    {
+      "id": "cmbc-unionpay-standard",
+      "bank": "cmbc",
+      "network": "unionpay",
+      "name": "民生银联标准信用卡",
+      "tier": "standard",
+      "aliases": [
+        "民生银联卡",
+        "民生标准卡",
+        "民生信用卡"
+      ],
+      "keywords": [
+        "银联",
+        "标准"
+      ]
+    },
+    {
+      "id": "hsbc-pulse-unionpay",
+      "bank": "hsbc_hk",
+      "network": "unionpay",
+      "name": "汇丰 Pulse 银联双币钻石信用卡",
+      "tier": "diamond",
+      "aliases": [
+        "汇丰银联双币信用卡",
+        "汇丰Pulse",
+        "Pulse",
+        "银联双币",
+        "汇丰银联",
+        "汇丰银联双币"
+      ],
+      "keywords": [
+        "pulse",
+        "银联双币",
+        "双币钻石"
+      ]
+    },
+    {
+      "id": "hsbc-red-mastercard",
+      "bank": "hsbc_hk",
+      "network": "mastercard",
+      "name": "汇丰 Red 信用卡（万事达）",
+      "tier": "platinum",
+      "aliases": [
+        "汇丰Red",
+        "Red卡",
+        "Red",
+        "汇丰红卡",
+        "汇丰 Red 信用卡"
+      ],
+      "keywords": [
+        "red"
+      ]
+    },
+    {
+      "id": "hsbc-visa-signature",
+      "bank": "hsbc_hk",
+      "network": "visa",
+      "name": "汇丰 Visa Signature 卡",
+      "tier": "signature",
+      "aliases": [
+        "汇丰VS",
+        "Visa Signature",
+        "汇丰Signature",
+        "汇丰VS卡"
+      ],
+      "keywords": [
+        "signature",
+        "vs"
+      ]
+    },
+    {
+      "id": "hsbc-everymile-visa",
+      "bank": "hsbc_hk",
+      "network": "visa",
+      "name": "汇丰 EveryMile 信用卡",
+      "tier": "signature",
+      "aliases": [
+        "汇丰EM",
+        "EveryMile",
+        "汇丰EM卡"
+      ],
+      "keywords": [
+        "everymile"
+      ]
+    },
+    {
+      "id": "hsbc-premier-mastercard",
+      "bank": "hsbc_hk",
+      "network": "mastercard",
+      "name": "汇丰卓越理财信用卡（Premier Mastercard）",
+      "tier": "signature",
+      "aliases": [
+        "汇丰卓越",
+        "汇丰Premier",
+        "Premier Mastercard"
+      ],
+      "keywords": [
+        "premier",
+        "卓越理财"
+      ]
+    },
+    {
+      "id": "hsbc-visa-platinum",
+      "bank": "hsbc_hk",
+      "network": "visa",
+      "name": "汇丰白金 Visa 卡",
+      "tier": "platinum",
+      "aliases": [
+        "汇丰白金Visa",
+        "香港汇丰白金"
+      ],
+      "keywords": [
+        "白金"
+      ]
+    },
+    {
+      "id": "hsbc-unionpay-standard",
+      "bank": "hsbc_hk",
+      "network": "unionpay",
+      "name": "汇丰银联双币信用卡（标准/金卡）",
+      "tier": "standard",
+      "aliases": [
+        "汇丰银联标准卡",
+        "汇丰银联金卡",
+        "汇丰双币标准"
+      ],
+      "keywords": [
+        "标准",
+        "金卡"
+      ]
+    },
+    {
+      "id": "hsbc-priv-mc-world-elite",
+      "bank": "hsbc_hk",
+      "network": "mastercard",
+      "name": "汇丰尊尚万事达世界之极卡",
+      "tier": "diamond",
+      "aliases": [
+        "汇丰尊尚",
+        "汇丰世界之极",
+        "HSBC Priv"
+      ],
+      "keywords": [
+        "尊尚",
+        "世界之极"
+      ]
+    },
+    {
+      "id": "hsbc-visa-standard",
+      "bank": "hsbc_hk",
+      "network": "visa",
+      "name": "汇丰 Visa 金卡 / 普通卡",
+      "tier": "standard",
+      "aliases": [
+        "汇丰Visa金卡",
+        "汇丰Visa普卡"
+      ],
+      "keywords": [
+        "金卡",
+        "普通卡"
+      ]
     }
   ],
   "deals": [

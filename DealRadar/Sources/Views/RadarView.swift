@@ -22,6 +22,7 @@ struct RadarView: View {
             heldInstitutions: walletStore.heldInstitutions,
             heldCards: walletStore.heldCards,
             selectedCardFilter: selectedCardFilter,
+            cardPresets: catalogStore.availableCardPresets,
             onlyHeldInstitutions: onlyHeld,
             benefitFilter: benefitFilter,
             searchQuery: searchQuery,
@@ -58,7 +59,11 @@ struct RadarView: View {
                                     deal: item.deal,
                                     daysRemaining: item.daysRemaining,
                                     reasons: item.reasons,
-                                    isHeld: !CardDealMatcher.matchingCards(for: item.deal, from: walletStore.heldCards).isEmpty
+                                    isHeld: !CardDealMatcher.matchingCards(
+                                        for: item.deal,
+                                        from: walletStore.heldCards,
+                                        presets: catalogStore.availableCardPresets
+                                    ).isEmpty
                                         || walletStore.heldInstitutions.contains(item.deal.institution)
                                 )
                             }

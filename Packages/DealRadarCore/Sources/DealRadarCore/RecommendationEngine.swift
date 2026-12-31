@@ -46,6 +46,7 @@ public struct RecommendationInput: Equatable, Sendable {
     public var heldInstitutions: Set<Institution>
     public var heldCards: [UserCard]
     public var selectedCardFilter: UserCard?
+    public var cardPresets: [CardPreset]
     public var onlyHeldInstitutions: Bool
     public var benefitFilter: BenefitFilter
     public var searchQuery: String
@@ -59,6 +60,7 @@ public struct RecommendationInput: Equatable, Sendable {
         heldInstitutions: Set<Institution> = [],
         heldCards: [UserCard] = [],
         selectedCardFilter: UserCard? = nil,
+        cardPresets: [CardPreset] = CardCatalog.allPresets,
         onlyHeldInstitutions: Bool = false,
         benefitFilter: BenefitFilter = .all,
         searchQuery: String = "",
@@ -71,6 +73,7 @@ public struct RecommendationInput: Equatable, Sendable {
         self.heldInstitutions = heldInstitutions
         self.heldCards = heldCards
         self.selectedCardFilter = selectedCardFilter
+        self.cardPresets = cardPresets
         self.onlyHeldInstitutions = onlyHeldInstitutions
         self.benefitFilter = benefitFilter
         self.searchQuery = searchQuery
@@ -155,12 +158,16 @@ public enum RecommendationEngine {
                 continue
             }
             if let selectedCard = input.selectedCardFilter {
-                if !CardDealMatcher.matches(deal: deal, card: selectedCard) {
+                if !CardDealMatcher.matches(deal: deal, card: selectedCard, presets: input.cardPresets) {
                     continue
                 }
             } else if input.onlyHeldInstitutions {
                 if !input.heldCards.isEmpty {
-                    let matchesAnyCard = !CardDealMatcher.matchingCards(for: deal, from: input.heldCards).isEmpty
+                    let matchesAnyCard = !CardDealMatcher.matchingCards(
+                        for: deal,
+                        from: input.heldCards,
+                        presets: input.cardPresets
+                    ).isEmpty
                     let matchesLegacyInstitution = input.heldInstitutions.contains(deal.institution)
                     if !matchesAnyCard && !matchesLegacyInstitution {
                         continue
@@ -226,7 +233,9 @@ public enum RecommendationEngine {
                 candidates.append((55, .timeOfDayBoost(boostScenario)))
             }
 
-            if let matchedCard = input.selectedCardFilter ?? CardDealMatcher.matchingCards(for: deal, from: input.heldCards).first {
+            if let matchedCard = input.selectedCardFilter
+                ?? CardDealMatcher.matchingCards(for: deal, from: input.heldCards, presets: input.cardPresets).first
+            {
                 score += 24.0
                 candidates.append((88, .matchedCard(matchedCard.name)))
             } else if input.heldInstitutions.contains(deal.institution) {

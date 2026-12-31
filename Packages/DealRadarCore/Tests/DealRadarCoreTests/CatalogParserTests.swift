@@ -24,6 +24,63 @@ struct CatalogParserTests {
 
         let institutionsPresent = Set(result.catalog.deals.map(\.institution))
         #expect(institutionsPresent == Set(Institution.allCases))
+
+        #expect(result.catalog.cardPresets.count >= 45)
+        let byBank = Dictionary(grouping: result.catalog.cardPresets, by: \.bank)
+        #expect((byBank[.boc]?.count ?? 0) >= 15)
+        #expect((byBank[.cmb]?.count ?? 0) >= 10)
+        #expect((byBank[.cmbc]?.count ?? 0) >= 9)
+        #expect((byBank[.hsbcHK]?.count ?? 0) >= 8)
+    }
+
+    @Test("Parses dynamically injected card presets and falls back when absent")
+    func parsesDynamicCardPresetsAndFallsBack() throws {
+        let withDynamicPreset = """
+        {
+          "schemaVersion": 1,
+          "generatedAt": "2026-12-31T01:00:00Z",
+          "validForDate": "2026-12-31",
+          "timezone": "Asia/Shanghai",
+          "sources": [],
+          "cardPresets": [
+            {
+              "id": "boc-future-cloud-card",
+              "bank": "boc",
+              "network": "unionpay",
+              "name": "中行云端下发测试卡",
+              "tier": "platinum",
+              "aliases": ["云端测试卡"],
+              "keywords": ["云端测试"]
+            },
+            {
+              "id": "bad-network-as-bank",
+              "bank": "visa",
+              "network": "visa",
+              "name": "非法银行",
+              "tier": "platinum"
+            }
+          ],
+          "deals": []
+        }
+        """
+        let parsed = try CatalogParser.parse(data: Data(withDynamicPreset.utf8))
+        #expect(parsed.cardPresets.map(\.id) == ["boc-future-cloud-card"])
+
+        let matches = CardCatalog.searchPresets(query: "云端测试卡", in: parsed.cardPresets)
+        #expect(matches.first?.id == "boc-future-cloud-card")
+
+        let legacyWithoutPresets = """
+        {
+          "schemaVersion": 1,
+          "generatedAt": "2026-12-31T01:00:00Z",
+          "validForDate": "2026-12-31",
+          "timezone": "Asia/Shanghai",
+          "sources": [],
+          "deals": []
+        }
+        """
+        let legacyParsed = try CatalogParser.parse(data: Data(legacyWithoutPresets.utf8))
+        #expect(legacyParsed.cardPresets.count == CardCatalog.allPresets.count)
     }
 
     @Test("Rejects unsupported schema version")

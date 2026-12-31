@@ -6,7 +6,7 @@ import Testing
 struct CardDealMatcherTests {
     private let referenceDate = ISO8601DateFormatter().date(from: "2026-12-31T04:00:00Z")!
 
-    private func loadRealCatalogDeals() throws -> [Deal] {
+    private func loadRealCatalog() throws -> DealCatalog {
         let testFileURL = URL(fileURLWithPath: #filePath)
         let repoRoot = testFileURL
             .deletingLastPathComponent()
@@ -16,13 +16,19 @@ struct CardDealMatcherTests {
             .deletingLastPathComponent()
         let catalogURL = repoRoot.appendingPathComponent("data/catalog.json")
         let data = try Data(contentsOf: catalogURL)
-        return try CatalogParser.parse(data: data).deals
+        return try CatalogParser.parse(data: data)
+    }
+
+    private func loadRealCatalogDeals() throws -> [Deal] {
+        try loadRealCatalog().deals
     }
 
     @Test("Typing '汇丰银联双币信用卡' resolves HSBC Pulse and filters exact eligible deals")
     func hsbcUnionPayDualCurrencyMatchesPulseAndUnionPayOnly() throws {
-        let deals = try loadRealCatalogDeals()
-        let inferred = CardCatalog.inferAttributes(fromText: "汇丰银联双币信用卡")
+        let catalog = try loadRealCatalog()
+        let deals = catalog.deals
+        let presets = catalog.cardPresets
+        let inferred = CardCatalog.inferAttributes(fromText: "汇丰银联双币信用卡", in: presets)
         #expect(inferred.matchedPreset?.id == "hsbc-pulse-unionpay")
         #expect(inferred.bank == .hsbcHK)
         #expect(inferred.network == .unionpay)
@@ -33,10 +39,11 @@ struct CardDealMatcherTests {
             bank: inferred.bank!,
             network: inferred.network!,
             tier: inferred.tier,
-            preset: inferred.matchedPreset
+            preset: inferred.matchedPreset,
+            in: presets
         )
 
-        let matchedIDs = Set(deals.filter { CardDealMatcher.matches(deal: $0, card: card) }.map(\.id.rawValue))
+        let matchedIDs = Set(deals.filter { CardDealMatcher.matches(deal: $0, card: card, presets: presets) }.map(\.id.rawValue))
 
         // Should match HSBC Pulse + all 4 UnionPay network deals
         #expect(matchedIDs.contains("hsbc-hk-pulse-mainland-cashback-44pct"))

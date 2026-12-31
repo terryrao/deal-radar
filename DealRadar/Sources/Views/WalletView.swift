@@ -31,7 +31,11 @@ struct WalletView: View {
                     } else {
                         ForEach(walletStore.heldCards) { card in
                             let matchCount = catalogStore.allActiveDeals.filter {
-                                CardDealMatcher.matches(deal: $0, card: card)
+                                CardDealMatcher.matches(
+                                    deal: $0,
+                                    card: card,
+                                    presets: catalogStore.availableCardPresets
+                                )
                             }.count
                             HStack(spacing: 10) {
                                 Text(card.bank.shortName)

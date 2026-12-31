@@ -46,6 +46,10 @@ public final class CatalogStore {
         return ActiveDealFilter.activeDeals(from: catalog.deals, on: Date())
     }
 
+    public var availableCardPresets: [CardPreset] {
+        currentCatalog?.cardPresets ?? CardCatalog.allPresets
+    }
+
     public func activeDeals(for institution: Institution) -> [Deal] {
         allActiveDeals.filter { $0.institution == institution }
     }

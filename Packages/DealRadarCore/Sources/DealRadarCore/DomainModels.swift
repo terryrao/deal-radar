@@ -493,6 +493,7 @@ public struct DealCatalog: Equatable, Sendable {
     public let validForDate: CalendarDay
     public let timezoneIdentifier: String
     public let sources: [CatalogSourceStatus]
+    public let cardPresets: [CardPreset]
     public let deals: [Deal]
 
     public init(
@@ -501,6 +502,7 @@ public struct DealCatalog: Equatable, Sendable {
         validForDate: CalendarDay,
         timezoneIdentifier: String,
         sources: [CatalogSourceStatus],
+        cardPresets: [CardPreset] = CardCatalog.allPresets,
         deals: [Deal]
     ) {
         self.schemaVersion = schemaVersion
@@ -508,6 +510,7 @@ public struct DealCatalog: Equatable, Sendable {
         self.validForDate = validForDate
         self.timezoneIdentifier = timezoneIdentifier
         self.sources = sources
+        self.cardPresets = cardPresets
         self.deals = deals
     }
 }

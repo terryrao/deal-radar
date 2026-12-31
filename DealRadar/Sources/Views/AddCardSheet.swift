@@ -15,29 +15,34 @@ struct AddCardSheet: View {
     @State private var selectedTier: CardTier = .platinum
 
     private var bankPresets: [CardPreset] {
-        CardCatalog.presets(for: selectedBank)
+        CardCatalog.presets(for: selectedBank, in: catalogStore.availableCardPresets)
     }
 
     private var quickSuggestions: [CardPreset] {
         let trimmed = cardNameInput.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return [] }
-        return Array(CardCatalog.searchPresets(query: trimmed).prefix(5))
+        return Array(CardCatalog.searchPresets(query: trimmed, in: catalogStore.availableCardPresets).prefix(5))
     }
 
     private var previewCard: UserCard {
-        let matchedPreset = CardCatalog.preset(withID: selectedPresetID == "custom" ? nil : selectedPresetID)
+        let presets = catalogStore.availableCardPresets
+        let matchedPreset = CardCatalog.preset(withID: selectedPresetID == "custom" ? nil : selectedPresetID, in: presets)
         return CardCatalog.makeUserCard(
             name: cardNameInput,
             bank: selectedBank,
             network: selectedNetwork,
             tier: selectedTier,
-            preset: matchedPreset
+            preset: matchedPreset,
+            in: presets
         )
     }
 
     private var matchingPreviewDeals: [Deal] {
         let card = previewCard
-        return catalogStore.allActiveDeals.filter { CardDealMatcher.matches(deal: $0, card: card) }
+        let presets = catalogStore.availableCardPresets
+        return catalogStore.allActiveDeals.filter {
+            CardDealMatcher.matches(deal: $0, card: card, presets: presets)
+        }
     }
 
     var body: some View {
@@ -81,7 +86,7 @@ struct AddCardSheet: View {
                         }
                     }
                     .onChange(of: selectedBank) { _, newBank in
-                        let presets = CardCatalog.presets(for: newBank)
+                        let presets = CardCatalog.presets(for: newBank, in: catalogStore.availableCardPresets)
                         if let first = presets.first, selectedPresetID != "custom", !presets.contains(where: { $0.id == selectedPresetID }) {
                             applyPreset(first)
                         }
@@ -94,7 +99,7 @@ struct AddCardSheet: View {
                         }
                     }
                     .onChange(of: selectedPresetID) { _, newID in
-                        if let preset = CardCatalog.preset(withID: newID) {
+                        if let preset = CardCatalog.preset(withID: newID, in: catalogStore.availableCardPresets) {
                             cardNameInput = preset.name
                             selectedBank = preset.bank
                             selectedNetwork = preset.network
@@ -147,7 +152,7 @@ struct AddCardSheet: View {
                 }
 
                 Section {
-                    Text("卡片名称仅保存在本机 UserDefaults，不采集卡号或有效期，不上传至任何服务器。")
+                    Text("卡种预设随每日 catalog.json 自动更新（当前共 \(catalogStore.availableCardPresets.count) 张），仅保存在本机 UserDefaults，不上传卡号。")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -189,13 +194,15 @@ struct AddCardSheet: View {
             selectedPresetID = "custom"
             return
         }
-        if let current = CardCatalog.preset(withID: selectedPresetID), current.name == trimmed {
+        let presets = catalogStore.availableCardPresets
+        if let current = CardCatalog.preset(withID: selectedPresetID, in: presets), current.name == trimmed {
             return
         }
         let inferred = CardCatalog.inferAttributes(
             fromText: trimmed,
             fallbackBank: selectedBank,
-            fallbackNetwork: selectedNetwork
+            fallbackNetwork: selectedNetwork,
+            in: presets
         )
         if let bank = inferred.bank {
             selectedBank = bank

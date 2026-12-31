@@ -81,12 +81,25 @@ public enum CatalogParser {
             }
         }
 
+        var cardPresets: [CardPreset] = []
+        var seenPresetIDs = Set<String>()
+        for rawPreset in raw.cardPresets ?? [] {
+            guard let preset = validateCardPreset(rawPreset) else {
+                continue
+            }
+            if seenPresetIDs.insert(preset.id).inserted {
+                cardPresets.append(preset)
+            }
+        }
+        let resolvedPresets = cardPresets.isEmpty ? CardCatalog.allPresets : cardPresets
+
         let catalog = DealCatalog(
             schemaVersion: raw.schemaVersion,
             generatedAt: generatedAt,
             validForDate: validForDate,
             timezoneIdentifier: raw.timezone,
             sources: sources,
+            cardPresets: resolvedPresets,
             deals: deals
         )
         return CatalogParseResult(
@@ -262,13 +275,46 @@ public enum CatalogParser {
         return standard.date(from: string)
     }
 
+    private static func validateCardPreset(_ raw: RawCardPreset) -> CardPreset? {
+        let id = raw.id.trimmingCharacters(in: .whitespacesAndNewlines)
+        let name = raw.name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !id.isEmpty,
+              !name.isEmpty,
+              let bank = Institution(rawValue: raw.bank), bank.kind == .bank,
+              let network = Institution(rawValue: raw.network), network.kind == .cardNetwork,
+              let tier = CardTier(rawValue: raw.tier)
+        else {
+            return nil
+        }
+        return CardPreset(
+            id: id,
+            bank: bank,
+            network: network,
+            name: name,
+            tier: tier,
+            aliases: raw.aliases ?? [],
+            keywords: raw.keywords ?? []
+        )
+    }
+
     private struct RawCatalog: Decodable {
         let schemaVersion: Int
         let generatedAt: String
         let validForDate: String
         let timezone: String
         let sources: [RawSource]
+        let cardPresets: [RawCardPreset]?
         let deals: [RawDeal]
+    }
+
+    private struct RawCardPreset: Decodable {
+        let id: String
+        let bank: String
+        let network: String
+        let name: String
+        let tier: String
+        let aliases: [String]?
+        let keywords: [String]?
     }
 
     private struct RawSource: Decodable {

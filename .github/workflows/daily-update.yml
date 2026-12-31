@@ -40,9 +40,11 @@ jobs:
 
           assert catalog["schemaVersion"] == 1
           deals = catalog["deals"]
+          presets = catalog.get("cardPresets", [])
+          assert len(presets) >= 1, "cardPresets must not be empty"
           expired = [d["id"] for d in deals if d["validUntil"] < today]
           assert not expired, f"Expired deals found: {expired}"
-          print(f"Verified {len(deals)} active deals for {today}")
+          print(f"Verified {len(deals)} active deals and {len(presets)} card presets for {today}")
           EOF
 
       - name: Commit updated catalog if changed

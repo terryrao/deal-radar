@@ -170,6 +170,57 @@ class UpdateCatalogTests(unittest.TestCase):
             parsed = json.loads(p1.read_text(encoding="utf-8"))
             self.assertEqual(parsed["schemaVersion"], 1)
 
+    def test_card_presets_validation_and_order_preservation(self) -> None:
+        presets = [
+            {
+                "id": "boc-second",
+                "bank": "boc",
+                "network": "unionpay",
+                "name": "中行长城白金",
+                "tier": "platinum",
+                "aliases": ["长城白金"],
+                "keywords": ["长城白金"],
+            },
+            {
+                "id": "bad-bank",
+                "bank": "unionpay",  # card network is not an issuing bank
+                "network": "unionpay",
+                "name": "错误银行卡",
+                "tier": "platinum",
+            },
+            {
+                "id": "bad-tier",
+                "bank": "boc",
+                "network": "visa",
+                "name": "错误等级卡",
+                "tier": "black_super",
+            },
+            {
+                "id": "hsbc-first",
+                "bank": "hsbc_hk",
+                "network": "unionpay",
+                "name": "汇丰 Pulse 银联双币钻石信用卡",
+                "tier": "diamond",
+            },
+            {
+                "id": "boc-second",  # duplicate id should be skipped
+                "bank": "boc",
+                "network": "unionpay",
+                "name": "重复条目",
+                "tier": "standard",
+            },
+        ]
+        catalog, report = update_catalog.build_catalog(
+            make_sources_config(),
+            [make_deal()],
+            dt.date(2026, 12, 31),
+            card_presets=presets,
+            offline=True,
+        )
+        self.assertEqual([p["id"] for p in catalog["cardPresets"]], ["boc-second", "hsbc-first"])
+        self.assertEqual(report["cardPresetCount"], 2)
+        self.assertEqual(report["invalidCardPresetCount"], 2)
+
 
 if __name__ == "__main__":
     unittest.main()

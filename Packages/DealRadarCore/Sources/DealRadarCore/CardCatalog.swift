@@ -287,18 +287,22 @@ public enum CardCatalog {
         ),
     ]
 
-    public static func preset(withID id: String?) -> CardPreset? {
+    public static func preset(withID id: String?, in presets: [CardPreset] = allPresets) -> CardPreset? {
         guard let id else { return nil }
-        return allPresets.first { $0.id == id }
+        return presets.first { $0.id == id }
     }
 
-    public static func presets(for bank: Institution?) -> [CardPreset] {
-        guard let bank else { return allPresets }
-        return allPresets.filter { $0.bank == bank }
+    public static func presets(for bank: Institution?, in presets: [CardPreset] = allPresets) -> [CardPreset] {
+        guard let bank else { return presets }
+        return presets.filter { $0.bank == bank }
     }
 
-    public static func searchPresets(query: String, bank: Institution? = nil) -> [CardPreset] {
-        let pool = presets(for: bank)
+    public static func searchPresets(
+        query: String,
+        bank: Institution? = nil,
+        in availablePresets: [CardPreset] = allPresets
+    ) -> [CardPreset] {
+        let pool = presets(for: bank, in: availablePresets)
         let normalizedQuery = normalize(query)
         guard !normalizedQuery.isEmpty else { return pool }
 
@@ -320,10 +324,11 @@ public enum CardCatalog {
     public static func inferAttributes(
         fromText text: String,
         fallbackBank: Institution? = nil,
-        fallbackNetwork: Institution? = nil
+        fallbackNetwork: Institution? = nil,
+        in availablePresets: [CardPreset] = allPresets
     ) -> InferredCardAttributes {
         let normalized = normalize(text)
-        let matchedPreset = normalized.isEmpty ? nil : searchPresets(query: text).first
+        let matchedPreset = normalized.isEmpty ? nil : searchPresets(query: text, in: availablePresets).first
 
         let bank = matchedPreset?.bank ?? detectBank(in: normalized) ?? fallbackBank
         let network = matchedPreset?.network ?? detectNetwork(in: normalized) ?? fallbackNetwork
@@ -342,7 +347,8 @@ public enum CardCatalog {
         bank: Institution,
         network: Institution,
         tier: CardTier,
-        preset: CardPreset? = nil
+        preset: CardPreset? = nil,
+        in availablePresets: [CardPreset] = allPresets
     ) -> UserCard {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         let resolvedName = trimmed.isEmpty ? (preset?.name ?? "\(bank.shortName)\(network.shortName)信用卡") : trimmed
@@ -350,7 +356,12 @@ public enum CardCatalog {
         if let preset {
             resolvedPresetID = preset.id
         } else {
-            let inferred = inferAttributes(fromText: resolvedName, fallbackBank: bank, fallbackNetwork: network)
+            let inferred = inferAttributes(
+                fromText: resolvedName,
+                fallbackBank: bank,
+                fallbackNetwork: network,
+                in: availablePresets
+            )
             if let matched = inferred.matchedPreset, matched.bank == bank, matched.network == network {
                 resolvedPresetID = matched.id
             } else {
@@ -480,24 +491,32 @@ public enum CardDealMatcher {
         ["全币种"],
     ]
 
-    public static func matches(deal: Deal, card: UserCard) -> Bool {
+    public static func matches(
+        deal: Deal,
+        card: UserCard,
+        presets: [CardPreset] = CardCatalog.allPresets
+    ) -> Bool {
         switch deal.institution.kind {
         case .bank:
             guard card.bank == deal.institution else { return false }
-            return deal.applicableCards.contains { matchesBankRule($0, card: card) }
+            return deal.applicableCards.contains { matchesBankRule($0, card: card, presets: presets) }
         case .cardNetwork:
             guard card.network == deal.institution else { return false }
             return deal.applicableCards.contains { matchesNetworkRule($0, card: card) }
         }
     }
 
-    public static func matchingCards(for deal: Deal, from cards: [UserCard]) -> [UserCard] {
-        cards.filter { matches(deal: deal, card: $0) }
+    public static func matchingCards(
+        for deal: Deal,
+        from cards: [UserCard],
+        presets: [CardPreset] = CardCatalog.allPresets
+    ) -> [UserCard] {
+        cards.filter { matches(deal: deal, card: $0, presets: presets) }
     }
 
-    private static func matchesBankRule(_ rule: String, card: UserCard) -> Bool {
+    private static func matchesBankRule(_ rule: String, card: UserCard, presets: [CardPreset]) -> Bool {
         let normalizedRule = CardCatalog.normalize(rule)
-        let cardSearchCorpus = cardCorpus(for: card)
+        let cardSearchCorpus = cardCorpus(for: card, presets: presets)
 
         if isBankWideRule(rule) {
             let allowedNetworks = mentionedNetworks(in: normalizedRule)
@@ -579,9 +598,9 @@ public enum CardDealMatcher {
         return .standard
     }
 
-    private static func cardCorpus(for card: UserCard) -> String {
+    private static func cardCorpus(for card: UserCard, presets: [CardPreset]) -> String {
         var parts = [card.name]
-        if let preset = CardCatalog.preset(withID: card.presetID) {
+        if let preset = CardCatalog.preset(withID: card.presetID, in: presets) {
             parts.append(preset.name)
             parts.append(contentsOf: preset.aliases)
             parts.append(contentsOf: preset.keywords)
