@@ -41,6 +41,7 @@ public enum BenefitFilter: String, CaseIterable, Sendable, Identifiable {
 
 public struct RecommendationInput: Equatable, Sendable {
     public var scenario: ConsumptionScenario?
+    public var regionFilter: DealRegion
     public var location: UserLocationContext
     public var strictCityMatch: Bool
     public var heldInstitutions: Set<Institution>
@@ -55,6 +56,7 @@ public struct RecommendationInput: Equatable, Sendable {
 
     public init(
         scenario: ConsumptionScenario? = nil,
+        regionFilter: DealRegion = .all,
         location: UserLocationContext = .nationwide,
         strictCityMatch: Bool = true,
         heldInstitutions: Set<Institution> = [],
@@ -68,6 +70,7 @@ public struct RecommendationInput: Equatable, Sendable {
         hourOfDay: Int? = nil
     ) {
         self.scenario = scenario
+        self.regionFilter = regionFilter
         self.location = location
         self.strictCityMatch = strictCityMatch
         self.heldInstitutions = heldInstitutions
@@ -154,6 +157,9 @@ public enum RecommendationEngine {
             guard let daysLeft = deal.validity.daysRemaining(from: today) else {
                 continue
             }
+            if input.regionFilter != .all, !deal.regions.contains(input.regionFilter) {
+                continue
+            }
             if let targetScenario = input.scenario, !deal.scenarios.contains(targetScenario) {
                 continue
             }
@@ -184,7 +190,9 @@ public enum RecommendationEngine {
             }
 
             let nearest = nearestHotspot(for: deal, from: input.location.coordinate)
-            if input.strictCityMatch,
+            let bypassCityFilterForRegion = input.regionFilter == .hongKongMacau || input.regionFilter == .overseas
+            if !bypassCityFilterForRegion,
+               input.strictCityMatch,
                let userCity = input.location.city,
                !isEligibleForCity(deal, city: userCity)
             {

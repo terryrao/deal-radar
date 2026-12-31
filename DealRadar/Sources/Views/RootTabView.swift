@@ -4,6 +4,8 @@ import SwiftUI
 struct RootTabView: View {
     private enum Tab: Hashable {
         case radar
+        case hongKongMacau
+        case overseas
         case institutions
         case wallet
     }
@@ -20,16 +22,28 @@ struct RootTabView: View {
                     Label("推荐", systemImage: "location.magnifyingglass")
                 }
 
+            RegionDealsView(region: .hongKongMacau)
+                .tag(Tab.hongKongMacau)
+                .tabItem {
+                    Label("港澳", systemImage: "building.2.fill")
+                }
+
+            RegionDealsView(region: .overseas)
+                .tag(Tab.overseas)
+                .tabItem {
+                    Label("境外", systemImage: "airplane.departure")
+                }
+
             InstitutionsView()
                 .tag(Tab.institutions)
                 .tabItem {
-                    Label("卡组织与银行", systemImage: "building.columns.fill")
+                    Label("机构", systemImage: "building.columns.fill")
                 }
 
             WalletView()
                 .tag(Tab.wallet)
                 .tabItem {
-                    Label("我的卡包", systemImage: "creditcard.and.123")
+                    Label("卡包", systemImage: "creditcard.and.123")
                 }
         }
         #else
@@ -38,6 +52,10 @@ struct RootTabView: View {
                 switch selectedTab {
                 case .radar:
                     RadarView()
+                case .hongKongMacau:
+                    RegionDealsView(region: .hongKongMacau)
+                case .overseas:
+                    RegionDealsView(region: .overseas)
                 case .institutions:
                     InstitutionsView()
                 case .wallet:
@@ -56,19 +74,31 @@ struct RootTabView: View {
                     badge: nil
                 )
                 macTabButton(
+                    tab: .hongKongMacau,
+                    title: "港澳",
+                    symbol: "building.2.fill",
+                    badge: nil
+                )
+                macTabButton(
+                    tab: .overseas,
+                    title: "境外",
+                    symbol: "airplane.departure",
+                    badge: nil
+                )
+                macTabButton(
                     tab: .institutions,
-                    title: "卡组织与银行",
+                    title: "机构",
                     symbol: "building.columns.fill",
                     badge: nil
                 )
                 macTabButton(
                     tab: .wallet,
-                    title: "我的卡包",
+                    title: "卡包",
                     symbol: "creditcard.and.123",
                     badge: walletStore.heldCards.isEmpty ? nil : walletStore.heldCards.count
                 )
             }
-            .padding(.horizontal, 12)
+            .padding(.horizontal, 8)
             .padding(.vertical, 8)
             .background(Color.appCardBackground)
         }

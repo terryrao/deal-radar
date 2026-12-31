@@ -80,6 +80,12 @@ class PlaywrightCollectorTests(unittest.TestCase):
         )
         self.assertIsNone(deal)
 
+    def test_infer_geo_classifies_japanese_department_store_as_overseas(self) -> None:
+        geo = pc.infer_geo("阪急百货店 Visa持卡人享购物95折优惠", "visa")
+        self.assertEqual(geo["scope"], "onlineGlobal")
+        geo_sq = pc.infer_geo("民生新加坡航空联名信用卡 新航会籍快升", "cmbc")
+        self.assertEqual(geo_sq["scope"], "onlineGlobal")
+
 
 if __name__ == "__main__":
     unittest.main()

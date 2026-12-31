@@ -277,7 +277,7 @@ def infer_geo(text: str, institution: str, locations: list[str] | None = None) -
             "regionLabel": "中国香港及指定商户",
             "hotspots": [],
         }
-    if any(k in blob for k in ("日本", "大阪", "澳洲", "墨尔本", "布里斯班", "海外", "境外", "全球", "lanserhof", "chiva-som", "gha")):
+    if any(k in blob for k in ("日本", "大阪", "阪急", "澳洲", "墨尔本", "布里斯班", "新加坡", "新航", "外币", "免税", "海外", "境外", "全球", "lanserhof", "chiva-som", "gha")):
         return {
             "scope": "onlineGlobal",
             "cities": [],

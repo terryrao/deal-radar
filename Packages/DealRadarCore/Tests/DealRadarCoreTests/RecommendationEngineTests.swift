@@ -166,4 +166,65 @@ struct RecommendationEngineTests {
         #expect(ranked.first?.daysRemaining == 5)
         #expect(ranked.first?.reasons.contains(.endingSoon(days: 5)) == true)
     }
+
+    @Test("Separates Hong Kong/Macau and overseas regions on real catalog and bypasses mainland city filter")
+    func separatesHKMacauAndOverseasRegions() throws {
+        let testFileURL = URL(fileURLWithPath: #filePath)
+        let repoRoot = testFileURL
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+        let catalogURL = repoRoot.appendingPathComponent("data/catalog.json")
+        let catalog = try CatalogParser.parse(data: Data(contentsOf: catalogURL))
+        let byID = Dictionary(uniqueKeysWithValues: catalog.deals.map { ($0.id.rawValue, $0) })
+
+        let hsbcDining = try #require(byID["hsbc-hk-redhot-dining-36pct"])
+        #expect(hsbcDining.regions.contains(.hongKongMacau))
+        #expect(!hsbcDining.regions.contains(.overseas))
+
+        let unionPayHK = try #require(byID["unionpay-hk-uplan-cashback-5pct"])
+        #expect(unionPayHK.regions.contains(.hongKongMacau))
+        #expect(!unionPayHK.regions.contains(.overseas))
+
+        let mcAgoda = try #require(byID["mastercard-agoda-hotel-cashback-12pct"])
+        #expect(mcAgoda.regions.contains(.overseas))
+        #expect(!mcAgoda.regions.contains(.hongKongMacau))
+
+        let visaCrossBorder = try #require(byID["visa-crossborder-super-cashback-8pct"])
+        #expect(visaCrossBorder.regions.contains(.overseas))
+        #expect(!visaCrossBorder.regions.contains(.hongKongMacau))
+
+        let mcDutyFree = try #require(byID["mastercard-overseas-dutyfree-10pct"])
+        #expect(mcDutyFree.regions.contains(.hongKongMacau))
+        #expect(mcDutyFree.regions.contains(.overseas))
+
+        // Even when user is in Beijing with strictCityMatch, 港澳 & 境外 tabs return all matching deals
+        let hkFromBeijing = RecommendationEngine.recommend(
+            deals: catalog.deals,
+            input: RecommendationInput(
+                regionFilter: .hongKongMacau,
+                location: UserLocationContext(city: "北京"),
+                strictCityMatch: true,
+                referenceDate: referenceDate
+            )
+        )
+        #expect(hkFromBeijing.contains { $0.deal.id.rawValue == "hsbc-hk-redhot-dining-36pct" })
+        #expect(hkFromBeijing.contains { $0.deal.id.rawValue == "unionpay-hk-uplan-cashback-5pct" })
+        #expect(hkFromBeijing.allSatisfy { $0.deal.regions.contains(.hongKongMacau) })
+
+        let overseasFromBeijing = RecommendationEngine.recommend(
+            deals: catalog.deals,
+            input: RecommendationInput(
+                regionFilter: .overseas,
+                location: UserLocationContext(city: "北京"),
+                strictCityMatch: true,
+                referenceDate: referenceDate
+            )
+        )
+        #expect(overseasFromBeijing.contains { $0.deal.id.rawValue == "mastercard-agoda-hotel-cashback-12pct" })
+        #expect(overseasFromBeijing.contains { $0.deal.id.rawValue == "visa-crossborder-super-cashback-8pct" })
+        #expect(overseasFromBeijing.allSatisfy { $0.deal.regions.contains(.overseas) })
+    }
 }

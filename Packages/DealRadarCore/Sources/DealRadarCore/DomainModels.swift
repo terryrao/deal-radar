@@ -139,7 +139,7 @@ public enum ConsumptionScenario: String, Codable, Sendable, CaseIterable, Identi
         case .commute: "通勤出行"
         case .hotelTravel: "酒店差旅"
         case .ecommerce: "网购电商"
-        case .crossBorder: "跨境港澳"
+        case .crossBorder: "跨境海淘"
         case .entertainment: "影音娱乐"
         }
     }
@@ -292,6 +292,51 @@ public enum GeoScope: String, Codable, Sendable {
     case onlineGlobal
 }
 
+public enum DealRegion: String, CaseIterable, Codable, Sendable, Identifiable {
+    case all
+    case mainland
+    case hongKongMacau
+    case overseas
+
+    public var id: String { rawValue }
+
+    public var displayName: String {
+        switch self {
+        case .all: "全部"
+        case .mainland: "内地"
+        case .hongKongMacau: "港澳"
+        case .overseas: "境外"
+        }
+    }
+
+    public var navigationTitle: String {
+        switch self {
+        case .all: "全部优惠"
+        case .mainland: "内地优惠"
+        case .hongKongMacau: "港澳优惠"
+        case .overseas: "境外优惠"
+        }
+    }
+
+    public var subtitle: String {
+        switch self {
+        case .all: "全部适用地区活动"
+        case .mainland: "中国内地商户与全国通用活动"
+        case .hongKongMacau: "中国香港及澳门商户、餐饮与购物活动"
+        case .overseas: "海外线下、跨境旅游、免税店与全球线上返现"
+        }
+    }
+
+    public var sfSymbolName: String {
+        switch self {
+        case .all: "globe"
+        case .mainland: "map.fill"
+        case .hongKongMacau: "building.2.fill"
+        case .overseas: "airplane.departure"
+        }
+    }
+}
+
 public struct GeoCoverage: Equatable, Sendable {
     public let scope: GeoScope
     public let cities: [String]
@@ -403,6 +448,43 @@ public struct Deal: Equatable, Sendable, Identifiable {
     public let sourceName: String
     public let sourceURL: URL
     public let verifiedAt: CalendarDay
+
+    public var regions: Set<DealRegion> {
+        var result = Set<DealRegion>()
+        let text = "\(title) \(subtitle) \(geo.regionLabel)".lowercased()
+        let hkMacauCities: Set<String> = ["香港", "澳门"]
+
+        if geo.scope == .hongKongMacau
+            || geo.cities.contains(where: { hkMacauCities.contains($0) })
+            || text.contains("港澳")
+            || text.contains("香港")
+            || text.contains("澳门")
+        {
+            result.insert(.hongKongMacau)
+        }
+
+        let overseasMarkers = [
+            "境外", "海外", "全球", "日本", "大阪", "阪急", "澳洲", "墨尔本",
+            "布里斯班", "新加坡", "新航", "海淘", "外币", "康养", "lanserhof",
+            "chiva-som", "gha",
+        ]
+        if geo.scope == .onlineGlobal || overseasMarkers.contains(where: { text.contains($0) }) {
+            result.insert(.overseas)
+        }
+
+        if geo.scope == .nationwideMainland
+            || (geo.scope == .cities && geo.cities.contains(where: { !hkMacauCities.contains($0) }))
+            || text.contains("内地")
+            || text.contains("全国")
+        {
+            result.insert(.mainland)
+        }
+
+        if result.isEmpty {
+            result.insert(.mainland)
+        }
+        return result
+    }
 
     public init(
         id: DealID,

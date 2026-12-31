@@ -7,6 +7,7 @@ struct RadarView: View {
     @Environment(LocationService.self) private var locationService
 
     @State private var selectedScenario: ConsumptionScenario?
+    @State private var regionFilter: DealRegion = .all
     @State private var benefitFilter: BenefitFilter = .all
     @State private var selectedCardFilter: UserCard?
     @State private var onlyHeld = false
@@ -17,6 +18,7 @@ struct RadarView: View {
     private var rankedDeals: [RankedDeal] {
         let input = RecommendationInput(
             scenario: selectedScenario,
+            regionFilter: regionFilter,
             location: locationService.locationContext,
             strictCityMatch: locationService.selectedCity != nil,
             heldInstitutions: walletStore.heldInstitutions,
@@ -36,6 +38,7 @@ struct RadarView: View {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 14) {
                     headerStatusBar
+                    regionSwitcher
                     scenarioStrip
                     filterControls
                     myCardsStrip
@@ -149,6 +152,15 @@ struct RadarView: View {
                 .foregroundStyle(.secondary)
         }
         .padding(.horizontal, 4)
+    }
+
+    private var regionSwitcher: some View {
+        Picker("地区", selection: $regionFilter) {
+            ForEach(DealRegion.allCases) { region in
+                Text(region.displayName).tag(region)
+            }
+        }
+        .pickerStyle(.segmented)
     }
 
     private var scenarioStrip: some View {
@@ -316,6 +328,7 @@ struct RadarView: View {
                 }
                 Button("重置筛选") {
                     selectedScenario = nil
+                    regionFilter = .all
                     benefitFilter = .all
                     selectedCardFilter = nil
                     onlyHeld = false

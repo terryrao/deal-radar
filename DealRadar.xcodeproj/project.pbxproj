@@ -23,6 +23,7 @@
 		D3DB8E9C54826CE3F237210A /* DealRadarApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F7210C69404176D1D69ACA6 /* DealRadarApp.swift */; };
 		E4BC7AF367FE907D93551477 /* RadarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D72BE86D318A2EA5991D66EA /* RadarView.swift */; };
 		E690289282CBC45FFD451927 /* CatalogService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBD0E44F43D2A6DDFD43D9A7 /* CatalogService.swift */; };
+		ECCF68D2038B6337BDC48584 /* RegionDealsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 934BE7E22D7660C9478533C9 /* RegionDealsView.swift */; };
 		F348BD3EB727C90C1D810F3C /* AddCardSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF3E02FB610305A7899F8014 /* AddCardSheet.swift */; };
 		F83DA0098E5BC90464597E78 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5165083DE8C2C646B88CCDE7 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
@@ -35,6 +36,7 @@
 		6BBA863DBAE4B4B65E127026 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
 		7411D814D8AAE528979935A4 /* WalletView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletView.swift; sourceTree = "<group>"; };
 		8D3C5654D198C8E09FB53748 /* WalletStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletStore.swift; sourceTree = "<group>"; };
+		934BE7E22D7660C9478533C9 /* RegionDealsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegionDealsView.swift; sourceTree = "<group>"; };
 		9698F63F3FA7DC36504FEF16 /* SafariSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariSheetView.swift; sourceTree = "<group>"; };
 		AD05592B977320D34AB2D9AA /* BundledCatalog.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = BundledCatalog.json; sourceTree = "<group>"; };
 		AF3E02FB610305A7899F8014 /* AddCardSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddCardSheet.swift; sourceTree = "<group>"; };
@@ -141,6 +143,7 @@
 				E8DE3AB36B157225874589FD /* DealDetailView.swift */,
 				451C9953F7E8BE076AD5B713 /* InstitutionsView.swift */,
 				D72BE86D318A2EA5991D66EA /* RadarView.swift */,
+				934BE7E22D7660C9478533C9 /* RegionDealsView.swift */,
 				6BBA863DBAE4B4B65E127026 /* RootTabView.swift */,
 				7411D814D8AAE528979935A4 /* WalletView.swift */,
 			);
@@ -247,6 +250,7 @@
 				051EE10C48FD6390E15D9B14 /* DealDetailView.swift in Sources */,
 				C4E8E8815D140851037ABE2D /* InstitutionsView.swift in Sources */,
 				E4BC7AF367FE907D93551477 /* RadarView.swift in Sources */,
+				ECCF68D2038B6337BDC48584 /* RegionDealsView.swift in Sources */,
 				9D237B84D22ABAD392A2EB9F /* RootTabView.swift in Sources */,
 				3CEDE5281928220B788D3C7B /* WalletView.swift in Sources */,
 			);
