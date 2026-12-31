@@ -8,9 +8,11 @@ struct RadarView: View {
 
     @State private var selectedScenario: ConsumptionScenario?
     @State private var benefitFilter: BenefitFilter = .all
+    @State private var selectedCardFilter: UserCard?
     @State private var onlyHeld = false
     @State private var searchQuery = ""
     @State private var showLocationSheet = false
+    @State private var showAddCardSheet = false
 
     private var rankedDeals: [RankedDeal] {
         let input = RecommendationInput(
@@ -18,6 +20,8 @@ struct RadarView: View {
             location: locationService.locationContext,
             strictCityMatch: locationService.selectedCity != nil,
             heldInstitutions: walletStore.heldInstitutions,
+            heldCards: walletStore.heldCards,
+            selectedCardFilter: selectedCardFilter,
             onlyHeldInstitutions: onlyHeld,
             benefitFilter: benefitFilter,
             searchQuery: searchQuery,
@@ -33,6 +37,7 @@ struct RadarView: View {
                     headerStatusBar
                     scenarioStrip
                     filterControls
+                    myCardsStrip
 
                     if let error = catalogStore.lastRefreshError {
                         refreshWarningBanner(error)
@@ -53,7 +58,8 @@ struct RadarView: View {
                                     deal: item.deal,
                                     daysRemaining: item.daysRemaining,
                                     reasons: item.reasons,
-                                    isHeld: walletStore.isHeld(item.deal.institution)
+                                    isHeld: !CardDealMatcher.matchingCards(for: item.deal, from: walletStore.heldCards).isEmpty
+                                        || walletStore.heldInstitutions.contains(item.deal.institution)
                                 )
                             }
                             .buttonStyle(.plain)
@@ -65,7 +71,7 @@ struct RadarView: View {
             }
             .background(Color.appGroupedBackground)
             .navigationTitle("卡惠雷达")
-            .searchable(text: $searchQuery, prompt: "搜银行、商圈、满减或返现")
+            .searchable(text: $searchQuery, prompt: "搜银行、卡名、商圈、满减或返现")
             .toolbar {
                 ToolbarItem(placement: PlatformToolbar.leading) {
                     Button {
@@ -99,6 +105,17 @@ struct RadarView: View {
             }
             .sheet(isPresented: $showLocationSheet) {
                 LocationPickerSheet()
+            }
+            .sheet(isPresented: $showAddCardSheet) {
+                AddCardSheet { addedCard in
+                    selectedCardFilter = addedCard
+                    onlyHeld = false
+                }
+            }
+            .onChange(of: walletStore.heldCards) { _, newCards in
+                if let current = selectedCardFilter, !newCards.contains(where: { $0.id == current.id }) {
+                    selectedCardFilter = nil
+                }
             }
         }
     }
@@ -149,6 +166,67 @@ struct RadarView: View {
         }
     }
 
+    private var myCardsStrip: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                Button {
+                    showAddCardSheet = true
+                } label: {
+                    Label("添加信用卡", systemImage: "plus.circle.fill")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(Color.accentColor)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 6)
+                        .background(Color.accentColor.opacity(0.12), in: Capsule())
+                }
+                .buttonStyle(.plain)
+
+                if !walletStore.heldCards.isEmpty {
+                    Button {
+                        selectedCardFilter = nil
+                    } label: {
+                        Text("全部卡片")
+                            .font(.caption.weight(.medium))
+                            .foregroundStyle(selectedCardFilter == nil ? Color.white : Color.primary)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 6)
+                            .background(
+                                selectedCardFilter == nil ? Color.teal : Color.appCardBackground,
+                                in: Capsule()
+                            )
+                    }
+                    .buttonStyle(.plain)
+                }
+
+                ForEach(walletStore.heldCards) { card in
+                    let isSelected = selectedCardFilter?.id == card.id
+                    Button {
+                        selectedCardFilter = isSelected ? nil : card
+                        if !isSelected { onlyHeld = false }
+                    } label: {
+                        HStack(spacing: 5) {
+                            Circle()
+                                .fill(isSelected ? Color.white : card.bank.brandColor)
+                                .frame(width: 7, height: 7)
+                            Text(card.shortLabel)
+                                .font(.caption.weight(.semibold))
+                                .lineLimit(1)
+                        }
+                        .foregroundStyle(isSelected ? Color.white : Color.primary)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 6)
+                        .background(
+                            isSelected ? card.bank.brandColor : Color.appCardBackground,
+                            in: Capsule()
+                        )
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .padding(.vertical, 2)
+        }
+    }
+
     private func scenarioChip(
         title: String,
         symbol: String,
@@ -178,7 +256,17 @@ struct RadarView: View {
             }
             .pickerStyle(.segmented)
 
-            Toggle(isOn: $onlyHeld) {
+            Toggle(isOn: Binding(
+                get: { onlyHeld },
+                set: { newValue in
+                    if newValue && !walletStore.hasAnyHeldSelection {
+                        showAddCardSheet = true
+                    } else {
+                        onlyHeld = newValue
+                        if newValue { selectedCardFilter = nil }
+                    }
+                }
+            )) {
                 Text("已持卡")
                     .font(.caption.weight(.semibold))
             }
@@ -206,16 +294,31 @@ struct RadarView: View {
         ContentUnavailableView {
             Label("当前筛选暂无活动", systemImage: "tray")
         } description: {
-            Text("可尝试切换为「全国」或取消部分筛选条件。")
-        } actions: {
-            Button("重置筛选") {
-                selectedScenario = nil
-                benefitFilter = .all
-                onlyHeld = false
-                searchQuery = ""
-                locationService.selectCity(nil)
+            if let selectedCardFilter {
+                Text("「\(selectedCardFilter.name)」在当前城市或场景下暂无可用活动，可切换为「全国」或清除卡筛选。")
+            } else if onlyHeld && !walletStore.hasAnyHeldSelection {
+                Text("尚未添加任何信用卡，添加后即可自动过滤专属优惠。")
+            } else {
+                Text("可尝试切换为「全国」或取消部分筛选条件。")
             }
-            .buttonStyle(.borderedProminent)
+        } actions: {
+            HStack(spacing: 10) {
+                if onlyHeld && !walletStore.hasAnyHeldSelection {
+                    Button("添加我的信用卡") {
+                        showAddCardSheet = true
+                    }
+                    .buttonStyle(.borderedProminent)
+                }
+                Button("重置筛选") {
+                    selectedScenario = nil
+                    benefitFilter = .all
+                    selectedCardFilter = nil
+                    onlyHeld = false
+                    searchQuery = ""
+                    locationService.selectCity(nil)
+                }
+                .buttonStyle(.bordered)
+            }
         }
         .padding(.top, 36)
     }

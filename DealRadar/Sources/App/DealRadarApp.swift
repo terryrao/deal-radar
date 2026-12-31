@@ -26,7 +26,7 @@ struct DealRadarApp: App {
                 }
         }
         #if os(macOS)
-        .defaultSize(width: 440, height: 820)
+        .defaultSize(width: 500, height: 840)
         #endif
         .onChange(of: scenePhase) { _, newPhase in
             #if os(iOS)

@@ -1,0 +1,591 @@
+import Foundation
+
+public enum CardTier: String, Codable, Sendable, CaseIterable, Comparable, Identifiable {
+    case standard
+    case platinum
+    case signature
+    case diamond
+
+    public var id: String { rawValue }
+
+    public var rank: Int {
+        switch self {
+        case .standard: 0
+        case .platinum: 1
+        case .signature: 2
+        case .diamond: 3
+        }
+    }
+
+    public var displayName: String {
+        switch self {
+        case .standard: "普卡 / 金卡"
+        case .platinum: "白金卡"
+        case .signature: "御玺 / 世界卡"
+        case .diamond: "钻石 / 无限 / 世界之极"
+        }
+    }
+
+    public var shortName: String {
+        switch self {
+        case .standard: "普/金卡"
+        case .platinum: "白金"
+        case .signature: "御玺/世界"
+        case .diamond: "钻石/无限"
+        }
+    }
+
+    public static func < (lhs: CardTier, rhs: CardTier) -> Bool {
+        lhs.rank < rhs.rank
+    }
+}
+
+public struct CardPreset: Identifiable, Hashable, Sendable {
+    public let id: String
+    public let bank: Institution
+    public let network: Institution
+    public let name: String
+    public let tier: CardTier
+    public let aliases: [String]
+    public let keywords: [String]
+
+    public init(
+        id: String,
+        bank: Institution,
+        network: Institution,
+        name: String,
+        tier: CardTier,
+        aliases: [String] = [],
+        keywords: [String] = []
+    ) {
+        self.id = id
+        self.bank = bank
+        self.network = network
+        self.name = name
+        self.tier = tier
+        self.aliases = aliases
+        self.keywords = keywords
+    }
+}
+
+public struct UserCard: Identifiable, Hashable, Codable, Sendable {
+    public let id: String
+    public let bank: Institution
+    public let network: Institution
+    public let name: String
+    public let tier: CardTier
+    public let presetID: String?
+
+    public init(
+        id: String = UUID().uuidString,
+        bank: Institution,
+        network: Institution,
+        name: String,
+        tier: CardTier,
+        presetID: String? = nil
+    ) {
+        self.id = id
+        self.bank = bank
+        self.network = network
+        self.name = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        self.tier = tier
+        self.presetID = presetID
+    }
+
+    public var shortLabel: String { name }
+}
+
+public struct InferredCardAttributes: Equatable, Sendable {
+    public let bank: Institution?
+    public let network: Institution?
+    public let tier: CardTier
+    public let matchedPreset: CardPreset?
+
+    public init(
+        bank: Institution?,
+        network: Institution?,
+        tier: CardTier,
+        matchedPreset: CardPreset?
+    ) {
+        self.bank = bank
+        self.network = network
+        self.tier = tier
+        self.matchedPreset = matchedPreset
+    }
+}
+
+public enum CardCatalog {
+    public static let allPresets: [CardPreset] = [
+        // HSBC HK
+        CardPreset(
+            id: "hsbc-pulse-unionpay",
+            bank: .hsbcHK,
+            network: .unionpay,
+            name: "汇丰 Pulse 银联双币钻石信用卡",
+            tier: .diamond,
+            aliases: ["汇丰银联双币信用卡", "汇丰Pulse", "Pulse", "银联双币", "汇丰银联", "汇丰银联双币"],
+            keywords: ["pulse", "银联双币", "双币钻石"]
+        ),
+        CardPreset(
+            id: "hsbc-red-mastercard",
+            bank: .hsbcHK,
+            network: .mastercard,
+            name: "汇丰 Red 信用卡",
+            tier: .platinum,
+            aliases: ["汇丰Red", "Red卡", "Red", "汇丰红卡"],
+            keywords: ["red"]
+        ),
+        CardPreset(
+            id: "hsbc-visa-signature",
+            bank: .hsbcHK,
+            network: .visa,
+            name: "汇丰 Visa Signature 卡",
+            tier: .signature,
+            aliases: ["汇丰VS", "Visa Signature", "汇丰Signature", "汇丰VS卡"],
+            keywords: ["signature", "vs"]
+        ),
+        CardPreset(
+            id: "hsbc-everymile-visa",
+            bank: .hsbcHK,
+            network: .visa,
+            name: "汇丰 EveryMile 信用卡",
+            tier: .signature,
+            aliases: ["汇丰EM", "EveryMile", "汇丰EM卡"],
+            keywords: ["everymile"]
+        ),
+
+        // Bank of China
+        CardPreset(
+            id: "boc-zhuojun-visa",
+            bank: .boc,
+            network: .visa,
+            name: "中行卓隽留学卡（Visa）",
+            tier: .platinum,
+            aliases: ["中行卓隽", "卓隽留学卡", "中国银行卓隽"],
+            keywords: ["卓隽"]
+        ),
+        CardPreset(
+            id: "boc-allcurrency-visa",
+            bank: .boc,
+            network: .visa,
+            name: "中行长城全币种国际芯片卡（Visa）",
+            tier: .platinum,
+            aliases: ["中行全币种Visa", "长城全币种", "中行全币种"],
+            keywords: ["全币种", "长城全币种"]
+        ),
+        CardPreset(
+            id: "boc-allcurrency-mc",
+            bank: .boc,
+            network: .mastercard,
+            name: "中行长城全币种国际芯片卡（万事达）",
+            tier: .platinum,
+            aliases: ["中行全币种万事达", "长城全币种万事达"],
+            keywords: ["全币种", "长城全币种"]
+        ),
+        CardPreset(
+            id: "boc-unionpay-platinum",
+            bank: .boc,
+            network: .unionpay,
+            name: "中行银联白金信用卡",
+            tier: .platinum,
+            aliases: ["中行银联白金", "中国银行银联卡", "中国银行白金卡"],
+            keywords: ["银联"]
+        ),
+        CardPreset(
+            id: "boc-unionpay-standard",
+            bank: .boc,
+            network: .unionpay,
+            name: "中行银联标准信用卡",
+            tier: .standard,
+            aliases: ["中行标准卡", "中国银行信用卡"],
+            keywords: ["标准"]
+        ),
+
+        // China Merchants Bank
+        CardPreset(
+            id: "cmb-classic-platinum",
+            bank: .cmb,
+            network: .unionpay,
+            name: "招行经典版白金卡",
+            tier: .platinum,
+            aliases: ["招行经典白", "经典白", "经典版白金"],
+            keywords: ["经典版白金", "经典白"]
+        ),
+        CardPreset(
+            id: "cmb-free-platinum",
+            bank: .cmb,
+            network: .unionpay,
+            name: "招行自由人生白金卡",
+            tier: .platinum,
+            aliases: ["招行鸟白", "自由人生"],
+            keywords: ["自由人生"]
+        ),
+        CardPreset(
+            id: "cmb-centurion-platinum",
+            bank: .cmb,
+            network: .mastercard,
+            name: "招行百夫长白金卡",
+            tier: .diamond,
+            aliases: ["招行百夫长", "百夫长白金"],
+            keywords: ["百夫长"]
+        ),
+        CardPreset(
+            id: "cmb-unionpay-standard",
+            bank: .cmb,
+            network: .unionpay,
+            name: "招行银联标准/联名信用卡",
+            tier: .standard,
+            aliases: ["招行标准卡", "招行银联卡", "招行YOUNG卡", "招商银行信用卡"],
+            keywords: ["标准", "联名"]
+        ),
+        CardPreset(
+            id: "cmb-allcurrency-visa",
+            bank: .cmb,
+            network: .visa,
+            name: "招行全币种国际信用卡（Visa）",
+            tier: .signature,
+            aliases: ["招行全币种", "招行Visa"],
+            keywords: ["全币种"]
+        ),
+
+        // China Minsheng Bank
+        CardPreset(
+            id: "cmbc-sams-unionpay",
+            bank: .cmbc,
+            network: .unionpay,
+            name: "民生山姆联名信用卡",
+            tier: .platinum,
+            aliases: ["民生山姆", "山姆联名卡", "山姆卡"],
+            keywords: ["山姆"]
+        ),
+        CardPreset(
+            id: "cmbc-unionpay-platinum",
+            bank: .cmbc,
+            network: .unionpay,
+            name: "民生银联白金信用卡",
+            tier: .platinum,
+            aliases: ["民生银联白金", "民生白金"],
+            keywords: ["银联"]
+        ),
+        CardPreset(
+            id: "cmbc-unionpay-standard",
+            bank: .cmbc,
+            network: .unionpay,
+            name: "民生银联标准信用卡",
+            tier: .standard,
+            aliases: ["民生银联卡", "民生标准卡", "民生信用卡"],
+            keywords: ["银联"]
+        ),
+        CardPreset(
+            id: "cmbc-mastercard-world",
+            bank: .cmbc,
+            network: .mastercard,
+            name: "民生万事达世界信用卡",
+            tier: .signature,
+            aliases: ["民生万事达", "民生世界卡"],
+            keywords: ["世界卡"]
+        ),
+    ]
+
+    public static func preset(withID id: String?) -> CardPreset? {
+        guard let id else { return nil }
+        return allPresets.first { $0.id == id }
+    }
+
+    public static func presets(for bank: Institution?) -> [CardPreset] {
+        guard let bank else { return allPresets }
+        return allPresets.filter { $0.bank == bank }
+    }
+
+    public static func searchPresets(query: String, bank: Institution? = nil) -> [CardPreset] {
+        let pool = presets(for: bank)
+        let normalizedQuery = normalize(query)
+        guard !normalizedQuery.isEmpty else { return pool }
+
+        var scored: [(score: Int, preset: CardPreset)] = []
+        for preset in pool {
+            let score = matchScore(preset: preset, normalizedQuery: normalizedQuery, rawQuery: query)
+            if score > 0 {
+                scored.append((score, preset))
+            }
+        }
+        return scored
+            .sorted { lhs, rhs in
+                if lhs.score != rhs.score { return lhs.score > rhs.score }
+                return lhs.preset.id < rhs.preset.id
+            }
+            .map(\.preset)
+    }
+
+    public static func inferAttributes(
+        fromText text: String,
+        fallbackBank: Institution? = nil,
+        fallbackNetwork: Institution? = nil
+    ) -> InferredCardAttributes {
+        let normalized = normalize(text)
+        let matchedPreset = normalized.isEmpty ? nil : searchPresets(query: text).first
+
+        let bank = matchedPreset?.bank ?? detectBank(in: normalized) ?? fallbackBank
+        let network = matchedPreset?.network ?? detectNetwork(in: normalized) ?? fallbackNetwork
+        let tier = detectTier(in: normalized) ?? matchedPreset?.tier ?? .standard
+
+        return InferredCardAttributes(
+            bank: bank,
+            network: network,
+            tier: tier,
+            matchedPreset: matchedPreset
+        )
+    }
+
+    public static func makeUserCard(
+        name: String,
+        bank: Institution,
+        network: Institution,
+        tier: CardTier,
+        preset: CardPreset? = nil
+    ) -> UserCard {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        let resolvedName = trimmed.isEmpty ? (preset?.name ?? "\(bank.shortName)\(network.shortName)信用卡") : trimmed
+        let resolvedPresetID: String?
+        if let preset {
+            resolvedPresetID = preset.id
+        } else {
+            let inferred = inferAttributes(fromText: resolvedName, fallbackBank: bank, fallbackNetwork: network)
+            if let matched = inferred.matchedPreset, matched.bank == bank, matched.network == network {
+                resolvedPresetID = matched.id
+            } else {
+                resolvedPresetID = nil
+            }
+        }
+        return UserCard(
+            id: resolvedPresetID.map { "preset:\($0)" } ?? "custom:\(UUID().uuidString)",
+            bank: bank,
+            network: network,
+            name: resolvedName,
+            tier: tier,
+            presetID: resolvedPresetID
+        )
+    }
+
+    private static func matchScore(preset: CardPreset, normalizedQuery: String, rawQuery: String) -> Int {
+        let normalizedName = normalize(preset.name)
+        let normalizedAliases = preset.aliases.map(normalize)
+
+        if normalizedName == normalizedQuery || normalizedAliases.contains(normalizedQuery) {
+            return 100
+        }
+        if normalizedName.contains(normalizedQuery) || normalizedAliases.contains(where: { $0.contains(normalizedQuery) }) {
+            return 85
+        }
+        if normalizedQuery.contains(normalizedName) || normalizedAliases.contains(where: { !$0.isEmpty && normalizedQuery.contains($0) }) {
+            return 75
+        }
+
+        // Token-based fuzzy match (handles "汇丰银联双币信用卡" matching "汇丰 Pulse 银联双币钻石信用卡")
+        var score = 0
+        let detectedBank = detectBank(in: normalizedQuery)
+        let detectedNetwork = detectNetwork(in: normalizedQuery)
+        if let detectedBank {
+            if preset.bank != detectedBank { return 0 }
+            score += 30
+        }
+        if let detectedNetwork {
+            if preset.network != detectedNetwork { return 0 }
+            score += 25
+        }
+
+        for kw in preset.keywords {
+            let nkw = normalize(kw)
+            if !nkw.isEmpty && normalizedQuery.contains(nkw) {
+                score += 40
+            }
+        }
+
+        let extraTokens = rawQuery
+            .lowercased()
+            .split { $0.isWhitespace || $0 == "·" || $0 == "-" || $0 == "/" }
+            .map(String.init)
+            .filter { $0.count >= 2 }
+        for token in extraTokens where normalizedName.contains(normalize(token)) {
+            score += 15
+        }
+
+        return score >= 50 ? score : 0
+    }
+
+    private static func detectBank(in normalized: String) -> Institution? {
+        if normalized.contains("汇丰") || normalized.contains("hsbc") { return .hsbcHK }
+        if normalized.contains("招行") || normalized.contains("招商") || normalized.contains("cmb") { return .cmb }
+        if normalized.contains("中行") || normalized.contains("中国银行") || normalized.contains("boc") { return .boc }
+        if normalized.contains("民生") || normalized.contains("cmbc") { return .cmbc }
+        return nil
+    }
+
+    private static func detectNetwork(in normalized: String) -> Institution? {
+        if normalized.contains("银联") || normalized.contains("双币") || normalized.contains("62") || normalized.contains("unionpay") {
+            return .unionpay
+        }
+        if normalized.contains("万事达") || normalized.contains("mastercard") || normalized.contains("世界卡") || normalized.contains("世界之极") {
+            return .mastercard
+        }
+        if normalized.contains("visa") || normalized.contains("维萨") || normalized.contains("御玺") || normalized.contains("无限") || normalized.contains("signature") {
+            return .visa
+        }
+        return nil
+    }
+
+    private static func detectTier(in normalized: String) -> CardTier? {
+        if normalized.contains("钻石") || normalized.contains("无限") || normalized.contains("世界之极") || normalized.contains("百夫长") {
+            return .diamond
+        }
+        if normalized.contains("御玺") || normalized.contains("世界") || normalized.contains("signature") || normalized.contains("everymile") {
+            return .signature
+        }
+        if normalized.contains("白金") {
+            return .platinum
+        }
+        if normalized.contains("普卡") || normalized.contains("金卡") || normalized.contains("标准") {
+            return .standard
+        }
+        return nil
+    }
+
+    static func normalize(_ value: String) -> String {
+        value
+            .lowercased()
+            .replacingOccurrences(of: "信用卡", with: "")
+            .replacingOccurrences(of: "（", with: "")
+            .replacingOccurrences(of: "）", with: "")
+            .replacingOccurrences(of: "(", with: "")
+            .replacingOccurrences(of: ")", with: "")
+            .replacingOccurrences(of: " ", with: "")
+            .replacingOccurrences(of: "-", with: "")
+            .replacingOccurrences(of: "_", with: "")
+            .replacingOccurrences(of: "·", with: "")
+    }
+}
+
+public enum CardDealMatcher {
+    private static let productKeywords: [[String]] = [
+        ["pulse"],
+        ["银联双币"],
+        ["red"],
+        ["everymile"],
+        ["signature"],
+        ["山姆"],
+        ["经典版白金", "经典白"],
+        ["自由人生"],
+        ["百夫长"],
+        ["卓隽"],
+        ["全币种"],
+    ]
+
+    public static func matches(deal: Deal, card: UserCard) -> Bool {
+        switch deal.institution.kind {
+        case .bank:
+            guard card.bank == deal.institution else { return false }
+            return deal.applicableCards.contains { matchesBankRule($0, card: card) }
+        case .cardNetwork:
+            guard card.network == deal.institution else { return false }
+            return deal.applicableCards.contains { matchesNetworkRule($0, card: card) }
+        }
+    }
+
+    public static func matchingCards(for deal: Deal, from cards: [UserCard]) -> [UserCard] {
+        cards.filter { matches(deal: deal, card: $0) }
+    }
+
+    private static func matchesBankRule(_ rule: String, card: UserCard) -> Bool {
+        let normalizedRule = CardCatalog.normalize(rule)
+        let cardSearchCorpus = cardCorpus(for: card)
+
+        if isBankWideRule(rule) {
+            let allowedNetworks = mentionedNetworks(in: normalizedRule)
+            if !allowedNetworks.isEmpty && !allowedNetworks.contains(card.network) {
+                return false
+            }
+            return true
+        }
+
+        // Direct normalized substring match for custom names
+        let normalizedCardName = CardCatalog.normalize(card.name)
+        if !normalizedCardName.isEmpty && (normalizedRule.contains(normalizedCardName) || normalizedCardName.contains(normalizedRule)) {
+            return true
+        }
+
+        // Product-specific rule check
+        let requiredGroups = productKeywords.filter { group in
+            group.contains { normalizedRule.contains(CardCatalog.normalize($0)) }
+        }
+        if !requiredGroups.isEmpty {
+            let allGroupsMatch = requiredGroups.allSatisfy { group in
+                group.contains { keyword in
+                    let nkw = CardCatalog.normalize(keyword)
+                    return cardSearchCorpus.contains(nkw)
+                }
+            }
+            if allGroupsMatch {
+                return true
+            }
+            return false
+        }
+
+        // Network + tier bank rules (e.g. "中行Visa/万事达白金卡")
+        let allowedNetworks = mentionedNetworks(in: normalizedRule)
+        if !allowedNetworks.isEmpty && !allowedNetworks.contains(card.network) {
+            return false
+        }
+        let minTier = requiredTier(for: normalizedRule)
+        return card.tier >= minTier
+    }
+
+    private static func matchesNetworkRule(_ rule: String, card: UserCard) -> Bool {
+        let normalizedRule = CardCatalog.normalize(rule)
+        let minTier = requiredTier(for: normalizedRule)
+        return card.tier >= minTier
+    }
+
+    private static func isBankWideRule(_ rule: String) -> Bool {
+        rule.contains("全卡种")
+            || rule.contains("个人信用卡")
+            || rule.contains("境内发行信用卡")
+            || rule.contains("全等级")
+    }
+
+    private static func mentionedNetworks(in normalizedRule: String) -> Set<Institution> {
+        var networks = Set<Institution>()
+        if normalizedRule.contains("银联") || normalizedRule.contains("unionpay") {
+            networks.insert(.unionpay)
+        }
+        if normalizedRule.contains("万事达") || normalizedRule.contains("mastercard") {
+            networks.insert(.mastercard)
+        }
+        if normalizedRule.contains("visa") || normalizedRule.contains("维萨") {
+            networks.insert(.visa)
+        }
+        return networks
+    }
+
+    private static func requiredTier(for normalizedRule: String) -> CardTier {
+        if normalizedRule.contains("无限") || normalizedRule.contains("世界之极") || normalizedRule.contains("钻石") {
+            return .diamond
+        }
+        if normalizedRule.contains("御玺") || normalizedRule.contains("世界卡") || normalizedRule.contains("signature") {
+            return .signature
+        }
+        if normalizedRule.contains("白金") {
+            return .platinum
+        }
+        return .standard
+    }
+
+    private static func cardCorpus(for card: UserCard) -> String {
+        var parts = [card.name]
+        if let preset = CardCatalog.preset(withID: card.presetID) {
+            parts.append(preset.name)
+            parts.append(contentsOf: preset.aliases)
+            parts.append(contentsOf: preset.keywords)
+        }
+        return parts.map(CardCatalog.normalize).joined(separator: " ")
+    }
+}

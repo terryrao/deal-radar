@@ -7,6 +7,7 @@ struct WalletView: View {
 
     @State private var draftFeedURL = ""
     @State private var showFeedEditor = false
+    @State private var showAddCardSheet = false
 
     private var favoriteActiveDeals: [Deal] {
         catalogStore.allActiveDeals.filter { walletStore.isFavorite($0.id) }
@@ -15,7 +16,64 @@ struct WalletView: View {
     var body: some View {
         NavigationStack {
             List {
-                Section("我持有的卡组织与银行（推荐将优先加权）") {
+                Section {
+                    Button {
+                        showAddCardSheet = true
+                    } label: {
+                        Label("添加具体信用卡（输入卡名或下拉选择）", systemImage: "plus.circle.fill")
+                            .font(.subheadline.weight(.semibold))
+                    }
+
+                    if walletStore.heldCards.isEmpty {
+                        Text("尚未添加具体信用卡。例如输入「汇丰银联双币信用卡」，即可在推荐页一键过滤该卡可用优惠。")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    } else {
+                        ForEach(walletStore.heldCards) { card in
+                            let matchCount = catalogStore.allActiveDeals.filter {
+                                CardDealMatcher.matches(deal: $0, card: card)
+                            }.count
+                            HStack(spacing: 10) {
+                                Text(card.bank.shortName)
+                                    .font(.caption2.weight(.bold))
+                                    .foregroundStyle(.white)
+                                    .padding(.horizontal, 7)
+                                    .padding(.vertical, 4)
+                                    .background(card.bank.brandColor, in: RoundedRectangle(cornerRadius: 6, style: .continuous))
+
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(card.name)
+                                        .font(.subheadline.weight(.medium))
+                                    Text("\(card.network.shortName) · \(card.tier.shortName) · \(matchCount) 项可用优惠")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+
+                                Spacer()
+
+                                Button(role: .destructive) {
+                                    walletStore.removeCard(id: card.id)
+                                } label: {
+                                    Image(systemName: "trash")
+                                        .font(.caption)
+                                }
+                                .buttonStyle(.plain)
+                                .foregroundStyle(.secondary)
+                                .accessibilityLabel("移除\(card.name)")
+                            }
+                            .padding(.vertical, 2)
+                        }
+                        .onDelete { offsets in
+                            walletStore.removeCards(at: offsets)
+                        }
+                    }
+                } header: {
+                    Text("我的具体信用卡（\(walletStore.heldCards.count)）")
+                } footer: {
+                    Text("卡片名称仅保存在本机 UserDefaults，不收集卡号，不上传至任何服务器。")
+                }
+
+                Section("关注卡组织与银行（推荐加权）") {
                     ForEach(Institution.allCases) { institution in
                         Button {
                             walletStore.toggleInstitution(institution)
@@ -30,10 +88,11 @@ struct WalletView: View {
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                                 Spacer()
-                                Image(systemName: walletStore.isHeld(institution) ? "checkmark.circle.fill" : "circle")
-                                    .foregroundStyle(walletStore.isHeld(institution) ? Color.accentColor : Color.secondary)
+                                Image(systemName: walletStore.heldInstitutions.contains(institution) ? "checkmark.circle.fill" : "circle")
+                                    .foregroundStyle(walletStore.heldInstitutions.contains(institution) ? Color.accentColor : Color.secondary)
                             }
                         }
+                        .buttonStyle(.plain)
                     }
                 }
 
@@ -131,6 +190,9 @@ struct WalletView: View {
                 }
             }
             .navigationTitle("我的卡包")
+            .sheet(isPresented: $showAddCardSheet) {
+                AddCardSheet()
+            }
             .alert("远程更新地址（HTTPS）", isPresented: $showFeedEditor) {
                 TextField("https://...", text: $draftFeedURL)
                     .disableURLAutoCapitalization()

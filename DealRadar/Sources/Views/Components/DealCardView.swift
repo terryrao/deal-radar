@@ -98,7 +98,7 @@ struct DealCardView: View {
         switch reason {
         case .endingSoon: .orange
         case .nearbyHotspot, .cityMatch, .crossBorderMatch: .blue
-        case .heldInstitution: .teal
+        case .heldInstitution, .matchedCard: .teal
         case .highValue: .red
         case .scenarioMatch, .timeOfDayBoost: .indigo
         case .nationwideAvailable: .secondary

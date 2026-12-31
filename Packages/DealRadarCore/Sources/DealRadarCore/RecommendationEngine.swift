@@ -44,6 +44,8 @@ public struct RecommendationInput: Equatable, Sendable {
     public var location: UserLocationContext
     public var strictCityMatch: Bool
     public var heldInstitutions: Set<Institution>
+    public var heldCards: [UserCard]
+    public var selectedCardFilter: UserCard?
     public var onlyHeldInstitutions: Bool
     public var benefitFilter: BenefitFilter
     public var searchQuery: String
@@ -55,6 +57,8 @@ public struct RecommendationInput: Equatable, Sendable {
         location: UserLocationContext = .nationwide,
         strictCityMatch: Bool = true,
         heldInstitutions: Set<Institution> = [],
+        heldCards: [UserCard] = [],
+        selectedCardFilter: UserCard? = nil,
         onlyHeldInstitutions: Bool = false,
         benefitFilter: BenefitFilter = .all,
         searchQuery: String = "",
@@ -65,6 +69,8 @@ public struct RecommendationInput: Equatable, Sendable {
         self.location = location
         self.strictCityMatch = strictCityMatch
         self.heldInstitutions = heldInstitutions
+        self.heldCards = heldCards
+        self.selectedCardFilter = selectedCardFilter
         self.onlyHeldInstitutions = onlyHeldInstitutions
         self.benefitFilter = benefitFilter
         self.searchQuery = searchQuery
@@ -81,6 +87,7 @@ public enum RecommendationReason: Equatable, Sendable {
     case scenarioMatch(ConsumptionScenario)
     case timeOfDayBoost(ConsumptionScenario)
     case heldInstitution(Institution)
+    case matchedCard(String)
     case highValue(String)
     case endingSoon(days: Int)
 
@@ -103,6 +110,8 @@ public enum RecommendationReason: Equatable, Sendable {
             return "当前时段\(scenario.displayName)"
         case .heldInstitution(let institution):
             return "已持有\(institution.shortName)"
+        case .matchedCard(let name):
+            return "适用 \(name)"
         case .highValue(let label):
             return label
         case .endingSoon(let days):
@@ -145,8 +154,20 @@ public enum RecommendationEngine {
             if let targetScenario = input.scenario, !deal.scenarios.contains(targetScenario) {
                 continue
             }
-            if input.onlyHeldInstitutions, !input.heldInstitutions.contains(deal.institution) {
-                continue
+            if let selectedCard = input.selectedCardFilter {
+                if !CardDealMatcher.matches(deal: deal, card: selectedCard) {
+                    continue
+                }
+            } else if input.onlyHeldInstitutions {
+                if !input.heldCards.isEmpty {
+                    let matchesAnyCard = !CardDealMatcher.matchingCards(for: deal, from: input.heldCards).isEmpty
+                    let matchesLegacyInstitution = input.heldInstitutions.contains(deal.institution)
+                    if !matchesAnyCard && !matchesLegacyInstitution {
+                        continue
+                    }
+                } else if !input.heldInstitutions.contains(deal.institution) {
+                    continue
+                }
             }
             if !input.benefitFilter.matches(deal.benefit) {
                 continue
@@ -205,7 +226,10 @@ public enum RecommendationEngine {
                 candidates.append((55, .timeOfDayBoost(boostScenario)))
             }
 
-            if input.heldInstitutions.contains(deal.institution) {
+            if let matchedCard = input.selectedCardFilter ?? CardDealMatcher.matchingCards(for: deal, from: input.heldCards).first {
+                score += 24.0
+                candidates.append((88, .matchedCard(matchedCard.name)))
+            } else if input.heldInstitutions.contains(deal.institution) {
                 score += 20.0
                 candidates.append((85, .heldInstitution(deal.institution)))
             }
