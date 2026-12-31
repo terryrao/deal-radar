@@ -10,7 +10,6 @@ struct RootTabView: View {
         case wallet
     }
 
-    @Environment(WalletStore.self) private var walletStore
     @State private var selectedTab: Tab = .radar
 
     var body: some View {
@@ -70,32 +69,27 @@ struct RootTabView: View {
                 macTabButton(
                     tab: .radar,
                     title: "推荐",
-                    symbol: "location.magnifyingglass",
-                    badge: nil
+                    symbol: "location.magnifyingglass"
                 )
                 macTabButton(
                     tab: .hongKongMacau,
                     title: "港澳",
-                    symbol: "building.2.fill",
-                    badge: nil
+                    symbol: "building.2.fill"
                 )
                 macTabButton(
                     tab: .overseas,
                     title: "境外",
-                    symbol: "airplane.departure",
-                    badge: nil
+                    symbol: "airplane.departure"
                 )
                 macTabButton(
                     tab: .institutions,
                     title: "机构",
-                    symbol: "building.columns.fill",
-                    badge: nil
+                    symbol: "building.columns.fill"
                 )
                 macTabButton(
                     tab: .wallet,
                     title: "卡包",
-                    symbol: "creditcard.and.123",
-                    badge: walletStore.heldCards.isEmpty ? nil : walletStore.heldCards.count
+                    symbol: "creditcard.and.123"
                 )
             }
             .padding(.horizontal, 8)
@@ -106,25 +100,14 @@ struct RootTabView: View {
     }
 
     #if os(macOS)
-    private func macTabButton(tab: Tab, title: String, symbol: String, badge: Int?) -> some View {
+    private func macTabButton(tab: Tab, title: String, symbol: String) -> some View {
         let isSelected = selectedTab == tab
         return Button {
             selectedTab = tab
         } label: {
             VStack(spacing: 3) {
-                ZStack(alignment: .topTrailing) {
-                    Image(systemName: symbol)
-                        .font(.system(size: 16, weight: isSelected ? .semibold : .regular))
-                    if let badge {
-                        Text("\(badge)")
-                            .font(.system(size: 9, weight: .bold))
-                            .foregroundStyle(.white)
-                            .padding(.horizontal, 4)
-                            .padding(.vertical, 1)
-                            .background(Color.red, in: Capsule())
-                            .offset(x: 10, y: -6)
-                    }
-                }
+                Image(systemName: symbol)
+                    .font(.system(size: 16, weight: isSelected ? .semibold : .regular))
                 Text(title)
                     .font(.caption2.weight(isSelected ? .semibold : .regular))
             }

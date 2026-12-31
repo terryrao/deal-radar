@@ -8,6 +8,7 @@ struct WalletView: View {
     @State private var draftFeedURL = ""
     @State private var showFeedEditor = false
     @State private var showAddCardSheet = false
+    @State private var isCardStackExpanded = false
 
     private var favoriteActiveDeals: [Deal] {
         catalogStore.allActiveDeals.filter { walletStore.isFavorite($0.id) }
@@ -29,50 +30,52 @@ struct WalletView: View {
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     } else {
-                        ForEach(walletStore.heldCards) { card in
-                            let matchCount = catalogStore.allActiveDeals.filter {
-                                CardDealMatcher.matches(
-                                    deal: $0,
-                                    card: card,
-                                    presets: catalogStore.availableCardPresets
-                                )
-                            }.count
-                            HStack(spacing: 10) {
-                                Text(card.bank.shortName)
-                                    .font(.caption2.weight(.bold))
-                                    .foregroundStyle(.white)
-                                    .padding(.horizontal, 7)
-                                    .padding(.vertical, 4)
-                                    .background(card.bank.brandColor, in: RoundedRectangle(cornerRadius: 6, style: .continuous))
-
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(card.name)
-                                        .font(.subheadline.weight(.medium))
-                                    Text("\(card.network.shortName) · \(card.cardType == .debit ? "借记卡" : card.tier.shortName) · \(matchCount) 项可用优惠")
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
-                                }
-
-                                Spacer()
-
-                                Button(role: .destructive) {
+                        WalletCardStackView(
+                            cards: walletStore.heldCards,
+                            matchCountProvider: { card in
+                                catalogStore.allActiveDeals.filter {
+                                    CardDealMatcher.matches(
+                                        deal: $0,
+                                        card: card,
+                                        presets: catalogStore.availableCardPresets
+                                    )
+                                }.count
+                            },
+                            isExpanded: $isCardStackExpanded,
+                            onRemoveCard: { card in
+                                withAnimation(.spring(response: 0.42, dampingFraction: 0.82)) {
                                     walletStore.removeCard(id: card.id)
-                                } label: {
-                                    Image(systemName: "trash")
-                                        .font(.caption)
+                                    if walletStore.heldCards.isEmpty {
+                                        isCardStackExpanded = false
+                                    }
                                 }
-                                .buttonStyle(.plain)
-                                .foregroundStyle(.secondary)
-                                .accessibilityLabel("移除\(card.name)")
                             }
-                            .padding(.vertical, 2)
-                        }
-                        .onDelete { offsets in
-                            walletStore.removeCards(at: offsets)
-                        }
+                        )
+                        .listRowInsets(EdgeInsets(top: 10, leading: 16, bottom: 10, trailing: 16))
+                        .listRowBackground(Color.clear)
+                        .listRowSeparator(.hidden)
                     }
                 } header: {
-                    Text("我的银行卡（\(walletStore.heldCards.count)）")
+                    HStack {
+                        Text("我的银行卡（\(walletStore.heldCards.count)）")
+                        Spacer()
+                        if !walletStore.heldCards.isEmpty {
+                            Button {
+                                withAnimation(.spring(response: 0.42, dampingFraction: 0.82)) {
+                                    isCardStackExpanded.toggle()
+                                }
+                            } label: {
+                                HStack(spacing: 3) {
+                                    Text(isCardStackExpanded ? "收起" : "展开")
+                                    Image(systemName: isCardStackExpanded ? "chevron.up" : "chevron.down")
+                                        .font(.caption2.weight(.semibold))
+                                }
+                                .font(.caption.weight(.medium))
+                                .foregroundStyle(Color.accentColor)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
                 } footer: {
                     Text("卡片名称仅保存在本机 UserDefaults，不收集卡号，不上传至任何服务器。")
                 }

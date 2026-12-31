@@ -19,6 +19,7 @@
 		746A3E593A702D5948581BA2 /* DealCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34BFF516B0BBA7C09FCCF8B3 /* DealCardView.swift */; };
 		8DF99228C186DAD1AD412233 /* DealRadarCore in Frameworks */ = {isa = PBXBuildFile; productRef = B66D0ACDB4F39FA6EBB32AE4 /* DealRadarCore */; };
 		9D237B84D22ABAD392A2EB9F /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BBA863DBAE4B4B65E127026 /* RootTabView.swift */; };
+		A21691566F775084ECA4D96C /* WalletCardStackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F555F762B07F6FEC70E85EF8 /* WalletCardStackView.swift */; };
 		C4E8E8815D140851037ABE2D /* InstitutionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 451C9953F7E8BE076AD5B713 /* InstitutionsView.swift */; };
 		C9455235B5AE29CC8D19FFC8 /* SafariSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9698F63F3FA7DC36504FEF16 /* SafariSheetView.swift */; };
 		D3DB8E9C54826CE3F237210A /* DealRadarApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F7210C69404176D1D69ACA6 /* DealRadarApp.swift */; };
@@ -49,6 +50,7 @@
 		DBD0E44F43D2A6DDFD43D9A7 /* CatalogService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogService.swift; sourceTree = "<group>"; };
 		E82E61A12EDE6FB134021218 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		E8DE3AB36B157225874589FD /* DealDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DealDetailView.swift; sourceTree = "<group>"; };
+		F555F762B07F6FEC70E85EF8 /* WalletCardStackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletCardStackView.swift; sourceTree = "<group>"; };
 		F76E761F6B04EF60BD619D78 /* PlatformSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformSupport.swift; sourceTree = "<group>"; };
 		F7F6EED082D21C886B700923 /* ColorExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorExtensions.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -160,6 +162,7 @@
 				34BFF516B0BBA7C09FCCF8B3 /* DealCardView.swift */,
 				F76E761F6B04EF60BD619D78 /* PlatformSupport.swift */,
 				9698F63F3FA7DC36504FEF16 /* SafariSheetView.swift */,
+				F555F762B07F6FEC70E85EF8 /* WalletCardStackView.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -250,6 +253,7 @@
 				746A3E593A702D5948581BA2 /* DealCardView.swift in Sources */,
 				5CBBAFA8285D200494CC62E9 /* PlatformSupport.swift in Sources */,
 				C9455235B5AE29CC8D19FFC8 /* SafariSheetView.swift in Sources */,
+				A21691566F775084ECA4D96C /* WalletCardStackView.swift in Sources */,
 				051EE10C48FD6390E15D9B14 /* DealDetailView.swift in Sources */,
 				C4E8E8815D140851037ABE2D /* InstitutionsView.swift in Sources */,
 				1BF3CDC66076B2AFF824F4E8 /* OctopusDealsView.swift in Sources */,
