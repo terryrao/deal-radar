@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T03:51:41Z",
+  "generatedAt": "2026-12-31T04:00:35Z",
   "validForDate": "2026-12-31",
   "timezone": "Asia/Shanghai",
   "sources": [
@@ -11,7 +11,7 @@
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "live_fetched",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T03:50:46Z",
+      "checkedAt": "2026-12-31T03:59:02Z",
       "activeDealCount": 4
     },
     {
@@ -21,7 +21,7 @@
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "blocked_waf",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T03:50:46Z",
+      "checkedAt": "2026-12-31T03:59:02Z",
       "activeDealCount": 3
     },
     {
@@ -29,10 +29,10 @@
       "displayName": "Visa",
       "officialUrl": "https://www.visa.cn/zh_cn/visa-offers-and-perks/",
       "channelType": "official_web_and_bulletin",
-      "fetchStatus": "live_fetched",
+      "fetchStatus": "blocked_waf",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T03:50:46Z",
-      "activeDealCount": 9
+      "checkedAt": "2026-12-31T03:59:02Z",
+      "activeDealCount": 3
     },
     {
       "institution": "boc",
@@ -41,7 +41,7 @@
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "live_fetched",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T03:50:46Z",
+      "checkedAt": "2026-12-31T03:59:02Z",
       "activeDealCount": 3
     },
     {
@@ -51,7 +51,7 @@
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "live_fetched",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T03:50:46Z",
+      "checkedAt": "2026-12-31T03:59:02Z",
       "activeDealCount": 4
     },
     {
@@ -61,7 +61,7 @@
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "live_fetched",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T03:50:46Z",
+      "checkedAt": "2026-12-31T03:59:02Z",
       "activeDealCount": 8
     },
     {
@@ -71,7 +71,7 @@
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "live_fetched",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T03:50:46Z",
+      "checkedAt": "2026-12-31T03:59:02Z",
       "activeDealCount": 10
     }
   ],
@@ -2239,195 +2239,6 @@
       "termsSummary": "金额按消费当日汇率折算展示，部分餐厅须提前订座，以Visa官方商户页面为准。",
       "sourceName": "Visa 中国官网",
       "sourceUrl": "https://www.visa.cn/zh_cn/visa-offers-and-perks/",
-      "verifiedAt": "2026-12-31"
-    },
-    {
-      "id": "visa-pw-806a08333f",
-      "institution": "visa",
-      "title": "在 Lanserhof 尊享免费水疗护理。",
-      "subtitle": "Lanserhof 在 Lanserhof 尊享免费水疗护理。",
-      "benefit": {
-        "kind": "perk",
-        "summary": "免费礼遇"
-      },
-      "scenarios": [
-        "hotelTravel"
-      ],
-      "geo": {
-        "scope": "onlineGlobal",
-        "cities": [],
-        "regionLabel": "境外及全球合作商户",
-        "hotspots": []
-      },
-      "validFrom": "2026-12-31",
-      "validUntil": "2027-01-30",
-      "applicableCards": [
-        "Visa信用卡（全等级）"
-      ],
-      "requiresEnrollment": false,
-      "enrollmentHint": null,
-      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
-      "sourceName": "Visa（自动抓取）",
-      "sourceUrl": "https://www.visa.cn/zh_cn/visa-offers-and-perks/lanserhof/174980",
-      "verifiedAt": "2026-12-31"
-    },
-    {
-      "id": "visa-pw-9c5cbd8da1",
-      "institution": "visa",
-      "title": "使用Visa卡购买“大阪乐游券”限时享8折优惠",
-      "subtitle": "大阪乐游券 (Visa特别优惠版) 使用Visa卡购买“大阪乐游券”限时享8折优惠",
-      "benefit": {
-        "kind": "cashback",
-        "thresholdCny": 0,
-        "ratePercent": 20.0,
-        "summary": "8折"
-      },
-      "scenarios": [
-        "hotelTravel",
-        "crossBorder"
-      ],
-      "geo": {
-        "scope": "onlineGlobal",
-        "cities": [],
-        "regionLabel": "境外及全球合作商户",
-        "hotspots": []
-      },
-      "validFrom": "2026-12-31",
-      "validUntil": "2027-01-30",
-      "applicableCards": [
-        "Visa信用卡（全等级）"
-      ],
-      "requiresEnrollment": false,
-      "enrollmentHint": null,
-      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
-      "sourceName": "Visa（自动抓取）",
-      "sourceUrl": "https://www.visa.cn/zh_cn/visa-offers-and-perks/%E5%A4%A7%E9%98%AA%E4%B9%90%E6%B8%B8%E5%88%B8-visa%E7%89%B9%E5%88%AB%E4%BC%98%E6%83%A0%E7%89%88/181410",
-      "verifiedAt": "2026-12-31"
-    },
-    {
-      "id": "visa-pw-c0ae176d37",
-      "institution": "visa",
-      "title": "在乐天免税店墨尔本及布里斯班机场门店，使用符合资格的Visa Infinite卡消费满A$250即可立减A$50，或使用符合资格的Visa Si",
-      "subtitle": "Lotte Duty Free Australia 在乐天免税店墨尔本及布里斯班机场门店，使用符合资格的Visa Infinite卡消费满A$250即可立减A$50，或使用符合资格的Visa Signature卡消费满A$200即可立减A$20。",
-      "benefit": {
-        "kind": "perk",
-        "summary": "满A$250减A$50"
-      },
-      "scenarios": [
-        "crossBorder"
-      ],
-      "geo": {
-        "scope": "onlineGlobal",
-        "cities": [],
-        "regionLabel": "境外及全球合作商户",
-        "hotspots": []
-      },
-      "validFrom": "2026-12-31",
-      "validUntil": "2027-01-30",
-      "applicableCards": [
-        "Visa无限卡",
-        "Visa御玺卡"
-      ],
-      "requiresEnrollment": false,
-      "enrollmentHint": null,
-      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
-      "sourceName": "Visa（自动抓取）",
-      "sourceUrl": "https://www.visa.cn/zh_cn/visa-offers-and-perks/lotte-duty-free-australia/181552",
-      "verifiedAt": "2026-12-31"
-    },
-    {
-      "id": "visa-pw-c14e5b7444",
-      "institution": "visa",
-      "title": "Visa持卡人可获得购物优惠券以享购物95折优惠",
-      "subtitle": "阪急百货店 Visa持卡人可获得购物优惠券以享购物95折优惠",
-      "benefit": {
-        "kind": "cashback",
-        "thresholdCny": 0,
-        "ratePercent": 5.0,
-        "summary": "95折"
-      },
-      "scenarios": [
-        "supermarket"
-      ],
-      "geo": {
-        "scope": "nationwideMainland",
-        "cities": [],
-        "regionLabel": "全国适用渠道（以官方为准）",
-        "hotspots": []
-      },
-      "validFrom": "2026-12-31",
-      "validUntil": "2027-01-30",
-      "applicableCards": [
-        "Visa信用卡（全等级）"
-      ],
-      "requiresEnrollment": false,
-      "enrollmentHint": null,
-      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
-      "sourceName": "Visa（自动抓取）",
-      "sourceUrl": "https://www.visa.cn/zh_cn/visa-offers-and-perks/%E9%98%AA%E6%80%A5%E7%99%BE%E8%B4%A7%E5%BA%97/177862",
-      "verifiedAt": "2026-12-31"
-    },
-    {
-      "id": "visa-pw-d9701d9730",
-      "institution": "visa",
-      "title": "使用 Visa 卡，在 Chiva-Som 预订康养度假套餐可享九折优惠及免费午餐。",
-      "subtitle": "Chiva-Som 使用 Visa 卡，在 Chiva-Som 预订康养度假套餐可享九折优惠及免费午餐。",
-      "benefit": {
-        "kind": "cashback",
-        "thresholdCny": 0,
-        "ratePercent": 10.0,
-        "summary": "9折"
-      },
-      "scenarios": [
-        "dining",
-        "hotelTravel"
-      ],
-      "geo": {
-        "scope": "onlineGlobal",
-        "cities": [],
-        "regionLabel": "境外及全球合作商户",
-        "hotspots": []
-      },
-      "validFrom": "2026-12-31",
-      "validUntil": "2027-01-30",
-      "applicableCards": [
-        "Visa信用卡（全等级）"
-      ],
-      "requiresEnrollment": false,
-      "enrollmentHint": null,
-      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
-      "sourceName": "Visa（自动抓取）",
-      "sourceUrl": "https://www.visa.cn/zh_cn/visa-offers-and-perks/chiva-som/174326",
-      "verifiedAt": "2026-12-31"
-    },
-    {
-      "id": "visa-pw-fc56a0f1c2",
-      "institution": "visa",
-      "title": "通过 Visa 尊享免费 GHA DISCOVERY 会籍匹配。",
-      "subtitle": "GHA Discovery 通过 Visa 尊享免费 GHA DISCOVERY 会籍匹配。",
-      "benefit": {
-        "kind": "perk",
-        "summary": "免费礼遇"
-      },
-      "scenarios": [
-        "hotelTravel"
-      ],
-      "geo": {
-        "scope": "onlineGlobal",
-        "cities": [],
-        "regionLabel": "境外及全球合作商户",
-        "hotspots": []
-      },
-      "validFrom": "2026-12-31",
-      "validUntil": "2027-01-30",
-      "applicableCards": [
-        "Visa信用卡（全等级）"
-      ],
-      "requiresEnrollment": false,
-      "enrollmentHint": null,
-      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
-      "sourceName": "Visa（自动抓取）",
-      "sourceUrl": "https://www.visa.cn/zh_cn/visa-offers-and-perks/gha-discovery/173472",
       "verifiedAt": "2026-12-31"
     },
     {
