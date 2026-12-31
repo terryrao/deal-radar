@@ -5,9 +5,9 @@
     {
       "institution": "unionpay",
       "displayName": "中国银联",
-      "officialUrl": "https://marketing.unionpayintl.com/offer-promote/?language=zh",
-      "crawlUrl": "https://marketing.unionpayintl.com/offer-promote/?language=zh",
-      "robotsUrl": "https://marketing.unionpayintl.com/robots.txt",
+      "officialUrl": "https://www.unionpayintl.com/cardholderServ/serviceCenter/merchant?language=cn",
+      "crawlUrl": "https://www.unionpayintl.com/cardholderServ/serviceCenter/merchant?language=cn",
+      "robotsUrl": "https://www.unionpayintl.com/robots.txt",
       "allowedDomains": ["unionpayintl.com", "unionpay.com"],
       "channelType": "official_web_and_bulletin",
       "crawlDelaySeconds": 2,

@@ -86,6 +86,11 @@ class PlaywrightCollectorTests(unittest.TestCase):
         geo_sq = pc.infer_geo("民生新加坡航空联名信用卡 新航会籍快升", "cmbc")
         self.assertEqual(geo_sq["scope"], "onlineGlobal")
 
+    def test_detect_broken_spa(self) -> None:
+        self.assertTrue(pc.detect_broken_spa(2, 60, 150))
+        self.assertTrue(pc.detect_broken_spa(0, 0, 20))
+        self.assertFalse(pc.detect_broken_spa(0, 0, 656))
+
 
 if __name__ == "__main__":
     unittest.main()

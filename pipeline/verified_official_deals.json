@@ -32,7 +32,7 @@
     "enrollmentHint": null,
     "termsSummary": "每自然周限享1次，单日名额有限先到先得，具体参与商户及名额以云闪付及银联官方活动页为准。",
     "sourceName": "中国银联官网",
-    "sourceUrl": "https://cn.unionpay.com/",
+    "sourceUrl": "https://cn.unionpay.com/upowhtml/cn/templates/marketingPromotions/marketingPromotions.html",
     "verifiedAt": "2026-12-31"
   },
   {
@@ -61,7 +61,7 @@
     "enrollmentHint": null,
     "termsSummary": "每人每日限享2次，单月累计上限20元；具体开通城市与实时名额以中国银联官方公告为准。",
     "sourceName": "中国银联官网",
-    "sourceUrl": "https://cn.unionpay.com/",
+    "sourceUrl": "https://cn.unionpay.com/upowhtml/cn/templates/marketingPromotions/marketingPromotions.html",
     "verifiedAt": "2026-12-31"
   },
   {
@@ -93,7 +93,7 @@
     "enrollmentHint": "需提前在云闪付App或银联国际官网优计划页面报名并领取电子券。",
     "termsSummary": "活动期间每卡累计返现上限人民币300元，汇率与名额规则以银联国际官方页面为准。",
     "sourceName": "银联国际官网",
-    "sourceUrl": "https://marketing.unionpayintl.com/offer-promote/?language=zh",
+    "sourceUrl": "https://www.unionpayintl.com/cardholderServ/serviceCenter/merchant?language=cn",
     "verifiedAt": "2026-12-31"
   },
   {
@@ -120,7 +120,7 @@
     "enrollmentHint": "需在云闪付App权益精选专区按年/按次预约核销。",
     "termsSummary": "不同发卡行赠送次数与携伴规则存在差异，以银联国际权益页面及发卡行公告为准。",
     "sourceName": "银联国际官网",
-    "sourceUrl": "https://marketing.unionpayintl.com/offer-promote/?language=zh",
+    "sourceUrl": "https://www.unionpayintl.com/cardholderServ/serviceCenter/merchant?language=cn",
     "verifiedAt": "2026-12-31"
   },
   {

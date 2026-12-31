@@ -118,6 +118,10 @@ def detect_waf_or_login(status: int | None, title: str, body_text: str) -> bool:
     return any(marker.lower() in combined for marker in WAF_OR_LOGIN_MARKERS)
 
 
+def detect_broken_spa(api_5xx_count: int, skeleton_count: int, visible_text_len: int) -> bool:
+    return (api_5xx_count > 0 and (skeleton_count >= 10 or visible_text_len < 300)) or visible_text_len < 40
+
+
 def is_promotional_item(title: str, subtitle: str, url: str) -> bool:
     clean_title = title.strip()
     if len(clean_title) < 4 or not is_valid_https_url(url):
@@ -565,19 +569,42 @@ def _extract_cmb(page: Any, source: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 def _extract_generic(page: Any, source: dict[str, Any]) -> list[dict[str, Any]]:
-    resp = page.goto(source["crawlUrl"], wait_until="domcontentloaded", timeout=25000)
+    api_5xx_count = 0
+
+    def on_response(resp: Any) -> None:
+        nonlocal api_5xx_count
+        if resp.status >= 500:
+            api_5xx_count += 1
+
+    page.on("response", on_response)
     try:
-        page.wait_for_load_state("networkidle", timeout=8000)
-    except Exception:
-        pass
-    page.wait_for_timeout(1500)
-    status = resp.status if resp else None
-    title = page.title() or ""
-    body = page.evaluate("() => document.body?.innerText || ''")
+        resp = page.goto(source["crawlUrl"], wait_until="domcontentloaded", timeout=25000)
+        try:
+            page.wait_for_load_state("networkidle", timeout=8000)
+        except Exception:
+            pass
+        page.wait_for_timeout(1500)
+        status = resp.status if resp else None
+        title = page.title() or ""
+        body = page.evaluate("() => document.body?.innerText || ''")
+        skeleton_count = page.evaluate(
+            "() => document.querySelectorAll('[class*=\"skeleton\"]').length"
+        )
+        visible_text_len = page.evaluate(
+            "() => (document.body?.innerText || '').trim().length"
+        )
+    finally:
+        try:
+            page.remove_listener("response", on_response)
+        except Exception:
+            pass
+
     if status in (404, 410) or detect_soft_404(title, body):
         raise RuntimeError("BROKEN_LINK")
     if detect_waf_or_login(status, title, body):
         raise RuntimeError("BLOCKED_WAF")
+    if detect_broken_spa(api_5xx_count, skeleton_count, visible_text_len):
+        raise RuntimeError("BROKEN_LINK")
 
     return page.evaluate(
         """() => {
