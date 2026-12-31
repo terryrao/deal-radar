@@ -22,7 +22,7 @@ struct DealCardView: View {
                     .foregroundStyle(.secondary)
                     .padding(.horizontal, 6)
                     .padding(.vertical, 3)
-                    .background(Color(.tertiarySystemFill), in: Capsule())
+                    .background(Color.appChipFill, in: Capsule())
 
                 if isHeld {
                     Image(systemName: "creditcard.fill")
@@ -87,10 +87,10 @@ struct DealCardView: View {
             }
         }
         .padding(14)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .background(Color.appCardBackground, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .strokeBorder(Color(.separator).opacity(0.18), lineWidth: 0.5)
+                .strokeBorder(Color.appSeparator.opacity(0.18), lineWidth: 0.5)
         )
     }
 

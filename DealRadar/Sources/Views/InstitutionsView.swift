@@ -69,7 +69,7 @@ struct InstitutionsView: View {
                     .foregroundStyle(.secondary)
                     .padding(.horizontal, 8)
                     .padding(.vertical, 4)
-                    .background(Color(.tertiarySystemFill), in: Capsule())
+                    .background(Color.appChipFill, in: Capsule())
             }
             .padding(.vertical, 2)
         }
@@ -121,7 +121,7 @@ struct InstitutionDetailView: View {
                 .pickerStyle(.segmented)
 
                 Button {
-                    officialSheetURL = institution.officialHomeURL
+                    PlatformBrowser.open(institution.officialHomeURL, sheetBinding: $officialSheetURL)
                 } label: {
                     Label("打开\(institution.displayName)官方活动页", systemImage: "safari")
                         .font(.subheadline.weight(.medium))
@@ -146,12 +146,9 @@ struct InstitutionDetailView: View {
             }
             .padding(16)
         }
-        .background(Color(.systemGroupedBackground))
+        .background(Color.appGroupedBackground)
         .navigationTitle(institution.displayName)
-        .sheet(item: $officialSheetURL) { url in
-            SafariSheetView(url: url)
-                .ignoresSafeArea()
-        }
+        .officialBrowserSheet(url: $officialSheetURL)
     }
 }
 

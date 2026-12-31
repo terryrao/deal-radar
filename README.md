@@ -30,6 +30,16 @@ scripts/                   确定性图标生成与 Xcode 工程生成脚本
 .github/workflows/         每日自动更新工作流
 ```
 
+## 在 Mac 上直接运行验证
+
+工程同时支持 iOS 17+ 与 macOS 14+。在本机 Mac 上未安装 iOS 模拟器运行时，可以直接编译并启动原生 macOS 窗口验证全部功能。
+
+```bash
+./scripts/run_mac.sh
+```
+
+也可以在 Xcode 中打开 `DealRadar.xcodeproj`，将顶部运行目标切换为 `My Mac` 后按 `⌘R` 运行。
+
 ## 安装到 iPhone
 
 1. 在 macOS 上安装 Xcode，打开 `DealRadar.xcodeproj`。

@@ -26,7 +26,8 @@ SCHEME_PATH = (
 
 BUNDLE_ID = "com.terryrao.dealradar"
 APP_NAME = "DealRadar"
-DEPLOYMENT_TARGET = "17.0"
+IOS_DEPLOYMENT_TARGET = "17.0"
+MACOS_DEPLOYMENT_TARGET = "14.0"
 
 
 def oid(key: str) -> str:
@@ -316,10 +317,11 @@ def generate_pbxproj() -> str:
 \t\t\t\tGCC_DYNAMIC_NO_PIC = NO;
 \t\t\t\tGCC_NO_COMMON_BLOCKS = YES;
 \t\t\t\tGCC_OPTIMIZATION_LEVEL = 0;
-\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = {DEPLOYMENT_TARGET};
+\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = {IOS_DEPLOYMENT_TARGET};
+\t\t\t\tMACOSX_DEPLOYMENT_TARGET = {MACOS_DEPLOYMENT_TARGET};
 \t\t\t\tMTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 \t\t\t\tONLY_ACTIVE_ARCH = YES;
-\t\t\t\tSDKROOT = iphoneos;
+\t\t\t\tSDKROOT = auto;
 \t\t\t\tSWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 \t\t\t\tSWIFT_OPTIMIZATION_LEVEL = "-Onone";
 \t\t\t}};
@@ -336,9 +338,10 @@ def generate_pbxproj() -> str:
 \t\t\t\tENABLE_NS_ASSERTIONS = NO;
 \t\t\t\tENABLE_STRICT_OBJC_MSGSEND = YES;
 \t\t\t\tGCC_NO_COMMON_BLOCKS = YES;
-\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = {DEPLOYMENT_TARGET};
+\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = {IOS_DEPLOYMENT_TARGET};
+\t\t\t\tMACOSX_DEPLOYMENT_TARGET = {MACOS_DEPLOYMENT_TARGET};
 \t\t\t\tMTL_ENABLE_DEBUG_INFO = NO;
-\t\t\t\tSDKROOT = iphoneos;
+\t\t\t\tSDKROOT = auto;
 \t\t\t\tSWIFT_COMPILATION_MODE = wholemodule;
 \t\t\t\tSWIFT_OPTIMIZATION_LEVEL = "-O";
 \t\t\t\tVALIDATE_PRODUCT = YES;
@@ -352,9 +355,11 @@ def generate_pbxproj() -> str:
 \t\t\t\tASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 \t\t\t\tCODE_SIGN_STYLE = Automatic;
 \t\t\t\tCURRENT_PROJECT_VERSION = 1;
+\t\t\t\tENABLE_APP_SANDBOX = NO;
 \t\t\t\tENABLE_PREVIEWS = YES;
 \t\t\t\tGENERATE_INFOPLIST_FILE = NO;
 \t\t\t\tINFOPLIST_FILE = DealRadar/Info.plist;
+\t\t\t\t"INFOPLIST_KEY_LSRequiresIPhoneOS[sdk=iphone*]" = YES;
 \t\t\t\tLD_RUNPATH_SEARCH_PATHS = (
 \t\t\t\t\t"$(inherited)",
 \t\t\t\t\t"@executable_path/Frameworks",
@@ -362,7 +367,7 @@ def generate_pbxproj() -> str:
 \t\t\t\tMARKETING_VERSION = 1.0.0;
 \t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = {BUNDLE_ID};
 \t\t\t\tPRODUCT_NAME = "$(TARGET_NAME)";
-\t\t\t\tSUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+\t\t\t\tSUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
 \t\t\t\tSUPPORTS_MACCATALYST = NO;
 \t\t\t\tSWIFT_EMIT_LOC_STRINGS = YES;
 \t\t\t\tSWIFT_STRICT_CONCURRENCY = complete;
@@ -378,9 +383,11 @@ def generate_pbxproj() -> str:
 \t\t\t\tASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 \t\t\t\tCODE_SIGN_STYLE = Automatic;
 \t\t\t\tCURRENT_PROJECT_VERSION = 1;
+\t\t\t\tENABLE_APP_SANDBOX = NO;
 \t\t\t\tENABLE_PREVIEWS = YES;
 \t\t\t\tGENERATE_INFOPLIST_FILE = NO;
 \t\t\t\tINFOPLIST_FILE = DealRadar/Info.plist;
+\t\t\t\t"INFOPLIST_KEY_LSRequiresIPhoneOS[sdk=iphone*]" = YES;
 \t\t\t\tLD_RUNPATH_SEARCH_PATHS = (
 \t\t\t\t\t"$(inherited)",
 \t\t\t\t\t"@executable_path/Frameworks",
@@ -388,7 +395,7 @@ def generate_pbxproj() -> str:
 \t\t\t\tMARKETING_VERSION = 1.0.0;
 \t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = {BUNDLE_ID};
 \t\t\t\tPRODUCT_NAME = "$(TARGET_NAME)";
-\t\t\t\tSUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+\t\t\t\tSUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
 \t\t\t\tSUPPORTS_MACCATALYST = NO;
 \t\t\t\tSWIFT_EMIT_LOC_STRINGS = YES;
 \t\t\t\tSWIFT_STRICT_CONCURRENCY = complete;

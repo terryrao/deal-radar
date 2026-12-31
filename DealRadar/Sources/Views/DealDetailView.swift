@@ -43,7 +43,7 @@ struct DealDetailView: View {
                                         .font(.caption.weight(.medium))
                                         .padding(.horizontal, 9)
                                         .padding(.vertical, 5)
-                                        .background(Color(.tertiarySystemFill), in: Capsule())
+                                        .background(Color.appChipFill, in: Capsule())
                                 }
                             }
                         }
@@ -112,7 +112,7 @@ struct DealDetailView: View {
                 }
 
                 Button {
-                    activeSafariURL = deal.sourceURL
+                    PlatformBrowser.open(deal.sourceURL, sheetBinding: $activeSafariURL)
                 } label: {
                     Label("前往官方活动页核验与参与", systemImage: "safari.fill")
                         .font(.headline)
@@ -124,11 +124,11 @@ struct DealDetailView: View {
             }
             .padding(16)
         }
-        .background(Color(.systemGroupedBackground))
+        .background(Color.appGroupedBackground)
         .navigationTitle("优惠详情")
-        .navigationBarTitleDisplayMode(.inline)
+        .inlineNavigationTitle()
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
+            ToolbarItem(placement: PlatformToolbar.trailing) {
                 Button {
                     walletStore.toggleFavorite(deal.id)
                 } label: {
@@ -137,10 +137,7 @@ struct DealDetailView: View {
                 .accessibilityLabel("收藏活动")
             }
         }
-        .sheet(item: $activeSafariURL) { url in
-            SafariSheetView(url: url)
-                .ignoresSafeArea()
-        }
+        .officialBrowserSheet(url: $activeSafariURL)
     }
 
     private var summaryHeader: some View {
@@ -169,7 +166,7 @@ struct DealDetailView: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .background(Color.appCardBackground, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 
     private func infoCard<Content: View>(title: String, @ViewBuilder content: () -> Content) -> some View {
@@ -181,6 +178,6 @@ struct DealDetailView: View {
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .background(Color.appCardBackground, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 }

@@ -133,7 +133,7 @@ struct WalletView: View {
             .navigationTitle("我的卡包")
             .alert("远程更新地址（HTTPS）", isPresented: $showFeedEditor) {
                 TextField("https://...", text: $draftFeedURL)
-                    .textInputAutocapitalization(.never)
+                    .disableURLAutoCapitalization()
                     .autocorrectionDisabled()
                 Button("保存") {
                     catalogStore.saveFeedURL(draftFeedURL)

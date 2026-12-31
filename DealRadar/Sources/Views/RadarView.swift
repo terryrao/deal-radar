@@ -63,11 +63,11 @@ struct RadarView: View {
                 .padding(.horizontal, 16)
                 .padding(.vertical, 10)
             }
-            .background(Color(.systemGroupedBackground))
+            .background(Color.appGroupedBackground)
             .navigationTitle("卡惠雷达")
             .searchable(text: $searchQuery, prompt: "搜银行、商圈、满减或返现")
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
+                ToolbarItem(placement: PlatformToolbar.leading) {
                     Button {
                         showLocationSheet = true
                     } label: {
@@ -81,7 +81,7 @@ struct RadarView: View {
                         }
                     }
                 }
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItem(placement: PlatformToolbar.trailing) {
                     Button {
                         Task { await catalogStore.refresh(force: true) }
                     } label: {
@@ -162,7 +162,7 @@ struct RadarView: View {
                 .padding(.vertical, 7)
                 .foregroundStyle(isSelected ? Color.white : Color.primary)
                 .background(
-                    isSelected ? Color.accentColor : Color(.secondarySystemGroupedBackground),
+                    isSelected ? Color.accentColor : Color.appCardBackground,
                     in: Capsule()
                 )
         }
@@ -274,13 +274,17 @@ private struct LocationPickerSheet: View {
                 }
             }
             .navigationTitle("选择城市与位置")
-            .navigationBarTitleDisplayMode(.inline)
+            .inlineNavigationTitle()
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("完成") { dismiss() }
                 }
             }
         }
+        #if os(iOS)
         .presentationDetents([.medium, .large])
+        #else
+        .frame(minWidth: 360, minHeight: 460)
+        #endif
     }
 }

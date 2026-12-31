@@ -13,6 +13,7 @@
 		1E566D9E31D89FADE83ECF93 /* BundledCatalog.json in Resources */ = {isa = PBXBuildFile; fileRef = AD05592B977320D34AB2D9AA /* BundledCatalog.json */; };
 		2361C90495D2A658BE18F902 /* ColorExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7F6EED082D21C886B700923 /* ColorExtensions.swift */; };
 		3CEDE5281928220B788D3C7B /* WalletView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7411D814D8AAE528979935A4 /* WalletView.swift */; };
+		5CBBAFA8285D200494CC62E9 /* PlatformSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = F76E761F6B04EF60BD619D78 /* PlatformSupport.swift */; };
 		6822282D793A3C3861EB6D07 /* WalletStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D3C5654D198C8E09FB53748 /* WalletStore.swift */; };
 		746A3E593A702D5948581BA2 /* DealCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34BFF516B0BBA7C09FCCF8B3 /* DealCardView.swift */; };
 		8DF99228C186DAD1AD412233 /* DealRadarCore in Frameworks */ = {isa = PBXBuildFile; productRef = B66D0ACDB4F39FA6EBB32AE4 /* DealRadarCore */; };
@@ -42,6 +43,7 @@
 		DBD0E44F43D2A6DDFD43D9A7 /* CatalogService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogService.swift; sourceTree = "<group>"; };
 		E82E61A12EDE6FB134021218 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		E8DE3AB36B157225874589FD /* DealDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DealDetailView.swift; sourceTree = "<group>"; };
+		F76E761F6B04EF60BD619D78 /* PlatformSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformSupport.swift; sourceTree = "<group>"; };
 		F7F6EED082D21C886B700923 /* ColorExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorExtensions.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -147,6 +149,7 @@
 			children = (
 				F7F6EED082D21C886B700923 /* ColorExtensions.swift */,
 				34BFF516B0BBA7C09FCCF8B3 /* DealCardView.swift */,
+				F76E761F6B04EF60BD619D78 /* PlatformSupport.swift */,
 				9698F63F3FA7DC36504FEF16 /* SafariSheetView.swift */,
 			);
 			path = Components;
@@ -235,6 +238,7 @@
 				6822282D793A3C3861EB6D07 /* WalletStore.swift in Sources */,
 				2361C90495D2A658BE18F902 /* ColorExtensions.swift in Sources */,
 				746A3E593A702D5948581BA2 /* DealCardView.swift in Sources */,
+				5CBBAFA8285D200494CC62E9 /* PlatformSupport.swift in Sources */,
 				C9455235B5AE29CC8D19FFC8 /* SafariSheetView.swift in Sources */,
 				051EE10C48FD6390E15D9B14 /* DealDetailView.swift in Sources */,
 				C4E8E8815D140851037ABE2D /* InstitutionsView.swift in Sources */,
@@ -261,9 +265,10 @@
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				ONLY_ACTIVE_ARCH = YES;
-				SDKROOT = iphoneos;
+				SDKROOT = auto;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -281,8 +286,9 @@
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_NO_COMMON_BLOCKS = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
-				SDKROOT = iphoneos;
+				SDKROOT = auto;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				VALIDATE_PRODUCT = YES;
@@ -296,9 +302,11 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = NO;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = DealRadar/Info.plist;
+				"INFOPLIST_KEY_LSRequiresIPhoneOS[sdk=iphone*]" = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -306,7 +314,7 @@
 				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.terryrao.dealradar;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
 				SUPPORTS_MACCATALYST = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_STRICT_CONCURRENCY = complete;
@@ -322,9 +330,11 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = NO;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = DealRadar/Info.plist;
+				"INFOPLIST_KEY_LSRequiresIPhoneOS[sdk=iphone*]" = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -332,7 +342,7 @@
 				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.terryrao.dealradar;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
 				SUPPORTS_MACCATALYST = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_STRICT_CONCURRENCY = complete;

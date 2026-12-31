@@ -63,10 +63,20 @@ public final class LocationService: NSObject {
         switch authStatus {
         case .notDetermined:
             status = .locating
+            #if os(iOS)
             manager.requestWhenInUseAuthorization()
+            #else
+            manager.requestLocation()
+            #endif
+        #if os(iOS)
         case .authorizedWhenInUse, .authorizedAlways:
             status = .locating
             manager.requestLocation()
+        #else
+        case .authorizedAlways, .authorized:
+            status = .locating
+            manager.requestLocation()
+        #endif
         case .denied, .restricted:
             status = .denied
         @unknown default:
@@ -130,10 +140,17 @@ extension LocationService: CLLocationManagerDelegate {
         let auth = manager.authorizationStatus
         Task { @MainActor in
             switch auth {
+            #if os(iOS)
             case .authorizedWhenInUse, .authorizedAlways:
                 if self.status == .locating {
                     self.manager.requestLocation()
                 }
+            #else
+            case .authorizedAlways, .authorized:
+                if self.status == .locating {
+                    self.manager.requestLocation()
+                }
+            #endif
             case .denied, .restricted:
                 self.status = .denied
             default:
