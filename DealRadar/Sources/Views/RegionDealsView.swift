@@ -51,6 +51,9 @@ struct RegionDealsView: View {
         NavigationStack {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 14) {
+                    #if os(macOS)
+                    MacInlineSearchBar(text: $searchQuery, prompt: "搜商户、银行、卡名或返现")
+                    #endif
                     headerBanner
                     if region == .hongKongMacau {
                         NavigationLink {
@@ -104,7 +107,7 @@ struct RegionDealsView: View {
             }
             .background(Color.appGroupedBackground)
             .navigationTitle(region.navigationTitle)
-            .searchable(text: $searchQuery, prompt: "搜商户、银行、卡名或返现")
+            .iosSearchable(text: $searchQuery, prompt: "搜商户、银行、卡名或返现")
             .toolbar {
                 ToolbarItem(placement: PlatformToolbar.trailing) {
                     Button {
@@ -112,6 +115,7 @@ struct RegionDealsView: View {
                     } label: {
                         if catalogStore.isRefreshing {
                             ProgressView()
+                                .controlSize(.small)
                         } else {
                             Image(systemName: "arrow.clockwise")
                         }

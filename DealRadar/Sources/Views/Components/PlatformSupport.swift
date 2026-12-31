@@ -99,4 +99,49 @@ extension View {
         self
         #endif
     }
+
+    @ViewBuilder
+    func iosSearchable(text: Binding<String>, prompt: String) -> some View {
+        #if os(iOS)
+        self.searchable(text: text, prompt: prompt)
+        #else
+        self
+        #endif
+    }
 }
+
+#if os(macOS)
+struct MacInlineSearchBar: View {
+    @Binding var text: String
+    let prompt: String
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "magnifyingglass")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+            TextField(prompt, text: $text)
+                .textFieldStyle(.plain)
+                .font(.subheadline)
+            if !text.isEmpty {
+                Button {
+                    text = ""
+                } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("清除搜索")
+            }
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+        .background(Color.appCardBackground, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                .stroke(Color.appSeparator.opacity(0.45), lineWidth: 0.75)
+        }
+    }
+}
+#endif

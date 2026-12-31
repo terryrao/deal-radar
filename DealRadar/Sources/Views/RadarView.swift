@@ -37,6 +37,9 @@ struct RadarView: View {
         NavigationStack {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 14) {
+                    #if os(macOS)
+                    MacInlineSearchBar(text: $searchQuery, prompt: "搜银行、卡名、商圈、满减或返现")
+                    #endif
                     headerStatusBar
                     regionSwitcher
                     scenarioStrip
@@ -79,7 +82,7 @@ struct RadarView: View {
             }
             .background(Color.appGroupedBackground)
             .navigationTitle("卡惠雷达")
-            .searchable(text: $searchQuery, prompt: "搜银行、卡名、商圈、满减或返现")
+            .iosSearchable(text: $searchQuery, prompt: "搜银行、卡名、商圈、满减或返现")
             .toolbar {
                 ToolbarItem(placement: PlatformToolbar.leading) {
                     Button {
@@ -101,6 +104,7 @@ struct RadarView: View {
                     } label: {
                         if catalogStore.isRefreshing {
                             ProgressView()
+                                .controlSize(.small)
                         } else {
                             Image(systemName: "arrow.clockwise")
                         }
