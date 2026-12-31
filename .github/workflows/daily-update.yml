@@ -1,0 +1,53 @@
+name: Daily Catalog Update
+
+on:
+  schedule:
+    # 22:00 UTC == 06:00 Asia/Shanghai
+    - cron: "0 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run pipeline unit tests
+        run: python3 -m unittest discover -s pipeline/tests -v
+
+      - name: Refresh daily deal catalog
+        run: python3 pipeline/update_catalog.py
+
+      - name: Verify no expired deals remain
+        run: |
+          python3 -c '
+          import datetime as dt, json
+          from zoneinfo import ZoneInfo
+          today = dt.datetime.now(ZoneInfo("Asia/Shanghai")).date().isoformat()
+          catalog = json.load(open("data/catalog.json", encoding="utf-8"))
+          assert catalog["schemaVersion"] == 1
+          expired = [d["id"] for d in catalog["deals"] if d["validUntil"] < today]
+          assert not expired, f"Expired deals found: {expired}"
+          print(f"Verified {len(catalog[\"deals\"])} active deals for {today}")
+          '
+
+      - name: Commit updated catalog if changed
+        run: |
+          if git diff --quiet -- data/catalog.json DealRadar/Resources/BundledCatalog.json data/update-report.json; then
+            echo "No catalog changes to commit."
+            exit 0
+          fi
+          git config user.name "deal-radar-bot[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/catalog.json DealRadar/Resources/BundledCatalog.json data/update-report.json
+          git commit -m "chore(catalog): daily update $(TZ=Asia/Shanghai date +%F)"
+          git push
