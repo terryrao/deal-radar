@@ -19,6 +19,12 @@ struct InstitutionsView: View {
                         institutionRow(institution)
                     }
                 }
+
+                Section("港澳出行平台（1）") {
+                    ForEach(Institution.partners) { institution in
+                        institutionRow(institution)
+                    }
+                }
             }
             .navigationTitle("卡组织与银行")
         }

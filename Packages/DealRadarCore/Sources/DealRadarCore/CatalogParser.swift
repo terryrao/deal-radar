@@ -286,12 +286,20 @@ public enum CatalogParser {
         else {
             return nil
         }
+        let cardType: CardType
+        if let rawType = raw.cardType {
+            guard let parsed = CardType(rawValue: rawType) else { return nil }
+            cardType = parsed
+        } else {
+            cardType = .credit
+        }
         return CardPreset(
             id: id,
             bank: bank,
             network: network,
             name: name,
             tier: tier,
+            cardType: cardType,
             aliases: raw.aliases ?? [],
             keywords: raw.keywords ?? []
         )
@@ -313,6 +321,7 @@ public enum CatalogParser {
         let network: String
         let name: String
         let tier: String
+        let cardType: String?
         let aliases: [String]?
         let keywords: [String]?
     }

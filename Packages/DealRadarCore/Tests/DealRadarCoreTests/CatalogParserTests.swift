@@ -20,17 +20,19 @@ struct CatalogParserTests {
         #expect(result.catalog.schemaVersion == 1)
         #expect(result.droppedDealCount == 0)
         #expect(result.catalog.deals.count >= 21)
-        #expect(result.catalog.sources.count == 7)
+        #expect(result.catalog.sources.count == 8)
 
         let institutionsPresent = Set(result.catalog.deals.map(\.institution))
         #expect(institutionsPresent == Set(Institution.allCases))
 
-        #expect(result.catalog.cardPresets.count >= 45)
+        #expect(result.catalog.cardPresets.count >= 52)
         let byBank = Dictionary(grouping: result.catalog.cardPresets, by: \.bank)
-        #expect((byBank[.boc]?.count ?? 0) >= 15)
-        #expect((byBank[.cmb]?.count ?? 0) >= 10)
-        #expect((byBank[.cmbc]?.count ?? 0) >= 9)
-        #expect((byBank[.hsbcHK]?.count ?? 0) >= 8)
+        #expect((byBank[.boc]?.count ?? 0) >= 18)
+        #expect((byBank[.cmb]?.count ?? 0) >= 11)
+        #expect((byBank[.cmbc]?.count ?? 0) >= 10)
+        #expect((byBank[.hsbcHK]?.count ?? 0) >= 10)
+        let bocDebit = result.catalog.cardPresets.first { $0.id == "boc-unionpay-debit" }
+        #expect(bocDebit?.cardType == .debit)
     }
 
     @Test("Parses dynamically injected card presets and falls back when absent")

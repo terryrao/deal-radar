@@ -1,5 +1,26 @@
 import Foundation
 
+public enum CardType: String, Codable, Sendable, CaseIterable, Identifiable {
+    case credit
+    case debit
+
+    public var id: String { rawValue }
+
+    public var displayName: String {
+        switch self {
+        case .credit: "信用卡"
+        case .debit: "借记卡（储蓄卡）"
+        }
+    }
+
+    public var shortName: String {
+        switch self {
+        case .credit: "信用卡"
+        case .debit: "借记卡"
+        }
+    }
+}
+
 public enum CardTier: String, Codable, Sendable, CaseIterable, Comparable, Identifiable {
     case standard
     case platinum
@@ -46,6 +67,7 @@ public struct CardPreset: Identifiable, Hashable, Sendable {
     public let network: Institution
     public let name: String
     public let tier: CardTier
+    public let cardType: CardType
     public let aliases: [String]
     public let keywords: [String]
 
@@ -55,6 +77,7 @@ public struct CardPreset: Identifiable, Hashable, Sendable {
         network: Institution,
         name: String,
         tier: CardTier,
+        cardType: CardType = .credit,
         aliases: [String] = [],
         keywords: [String] = []
     ) {
@@ -63,6 +86,7 @@ public struct CardPreset: Identifiable, Hashable, Sendable {
         self.network = network
         self.name = name
         self.tier = tier
+        self.cardType = cardType
         self.aliases = aliases
         self.keywords = keywords
     }
@@ -74,7 +98,18 @@ public struct UserCard: Identifiable, Hashable, Codable, Sendable {
     public let network: Institution
     public let name: String
     public let tier: CardTier
+    public let cardType: CardType
     public let presetID: String?
+
+    enum CodingKeys: String, CodingKey {
+        case id
+        case bank
+        case network
+        case name
+        case tier
+        case cardType
+        case presetID
+    }
 
     public init(
         id: String = UUID().uuidString,
@@ -82,6 +117,7 @@ public struct UserCard: Identifiable, Hashable, Codable, Sendable {
         network: Institution,
         name: String,
         tier: CardTier,
+        cardType: CardType = .credit,
         presetID: String? = nil
     ) {
         self.id = id
@@ -89,7 +125,19 @@ public struct UserCard: Identifiable, Hashable, Codable, Sendable {
         self.network = network
         self.name = name.trimmingCharacters(in: .whitespacesAndNewlines)
         self.tier = tier
+        self.cardType = cardType
         self.presetID = presetID
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(String.self, forKey: .id)
+        bank = try container.decode(Institution.self, forKey: .bank)
+        network = try container.decode(Institution.self, forKey: .network)
+        name = try container.decode(String.self, forKey: .name)
+        tier = try container.decode(CardTier.self, forKey: .tier)
+        cardType = try container.decodeIfPresent(CardType.self, forKey: .cardType) ?? .credit
+        presetID = try container.decodeIfPresent(String.self, forKey: .presetID)
     }
 
     public var shortLabel: String { name }
@@ -99,17 +147,20 @@ public struct InferredCardAttributes: Equatable, Sendable {
     public let bank: Institution?
     public let network: Institution?
     public let tier: CardTier
+    public let cardType: CardType
     public let matchedPreset: CardPreset?
 
     public init(
         bank: Institution?,
         network: Institution?,
         tier: CardTier,
+        cardType: CardType = .credit,
         matchedPreset: CardPreset?
     ) {
         self.bank = bank
         self.network = network
         self.tier = tier
+        self.cardType = cardType
         self.matchedPreset = matchedPreset
     }
 }
@@ -285,6 +336,78 @@ public enum CardCatalog {
             aliases: ["民生万事达", "民生世界卡"],
             keywords: ["世界卡"]
         ),
+
+        // Mainstream debit cards
+        CardPreset(
+            id: "boc-unionpay-debit",
+            bank: .boc,
+            network: .unionpay,
+            name: "中国银行长城银联借记卡",
+            tier: .standard,
+            cardType: .debit,
+            aliases: ["中行借记卡", "中行银联借记卡", "中国银行借记卡", "中行储蓄卡", "长城借记卡"],
+            keywords: ["借记卡", "储蓄卡", "长城借记"]
+        ),
+        CardPreset(
+            id: "boc-crossborder-debit-mc",
+            bank: .boc,
+            network: .mastercard,
+            name: "中行长城跨境通国际借记卡（万事达）",
+            tier: .standard,
+            cardType: .debit,
+            aliases: ["中行跨境通", "跨境通借记卡", "中行跨境通借记卡"],
+            keywords: ["跨境通", "借记卡"]
+        ),
+        CardPreset(
+            id: "boc-crossborder-debit-visa",
+            bank: .boc,
+            network: .visa,
+            name: "中行长城跨境通国际借记卡（Visa）",
+            tier: .standard,
+            cardType: .debit,
+            aliases: ["跨境通Visa", "中行跨境通Visa"],
+            keywords: ["跨境通", "借记卡"]
+        ),
+        CardPreset(
+            id: "cmb-unionpay-debit",
+            bank: .cmb,
+            network: .unionpay,
+            name: "招商银行一卡通银联借记卡",
+            tier: .standard,
+            cardType: .debit,
+            aliases: ["招行一卡通", "招行借记卡", "招商银行借记卡", "招行储蓄卡"],
+            keywords: ["一卡通", "借记卡", "储蓄卡"]
+        ),
+        CardPreset(
+            id: "cmbc-unionpay-debit",
+            bank: .cmbc,
+            network: .unionpay,
+            name: "民生银行银联借记卡",
+            tier: .standard,
+            cardType: .debit,
+            aliases: ["民生借记卡", "民生银行借记卡", "民生储蓄卡"],
+            keywords: ["借记卡", "储蓄卡"]
+        ),
+        CardPreset(
+            id: "hsbc-hk-unionpay-debit",
+            bank: .hsbcHK,
+            network: .unionpay,
+            name: "香港汇丰银联自动柜员机卡 / 扣账卡",
+            tier: .standard,
+            cardType: .debit,
+            aliases: ["汇丰提款卡", "汇丰银联借记卡", "汇丰扣账卡", "香港汇丰借记卡"],
+            keywords: ["提款卡", "扣账卡", "借记卡"]
+        ),
+        CardPreset(
+            id: "hsbc-hk-mc-debit",
+            bank: .hsbcHK,
+            network: .mastercard,
+            name: "香港汇丰万事达卡扣账卡（蓝狮子）",
+            tier: .standard,
+            cardType: .debit,
+            aliases: ["汇丰蓝狮子", "蓝狮子", "汇丰万事达扣账卡", "HSBC Mastercard Debit"],
+            keywords: ["蓝狮子", "扣账卡", "借记卡"]
+        ),
     ]
 
     public static func preset(withID id: String?, in presets: [CardPreset] = allPresets) -> CardPreset? {
@@ -332,12 +455,14 @@ public enum CardCatalog {
 
         let bank = matchedPreset?.bank ?? detectBank(in: normalized) ?? fallbackBank
         let network = matchedPreset?.network ?? detectNetwork(in: normalized) ?? fallbackNetwork
-        let tier = detectTier(in: normalized) ?? matchedPreset?.tier ?? .standard
+        let cardType = detectCardType(in: text.lowercased()) ?? matchedPreset?.cardType ?? .credit
+        let tier = cardType == .debit ? .standard : (detectTier(in: normalized) ?? matchedPreset?.tier ?? .standard)
 
         return InferredCardAttributes(
             bank: bank,
             network: network,
             tier: tier,
+            cardType: cardType,
             matchedPreset: matchedPreset
         )
     }
@@ -347,11 +472,13 @@ public enum CardCatalog {
         bank: Institution,
         network: Institution,
         tier: CardTier,
+        cardType: CardType = .credit,
         preset: CardPreset? = nil,
         in availablePresets: [CardPreset] = allPresets
     ) -> UserCard {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        let resolvedName = trimmed.isEmpty ? (preset?.name ?? "\(bank.shortName)\(network.shortName)信用卡") : trimmed
+        let suffix = cardType == .debit ? "借记卡" : "信用卡"
+        let resolvedName = trimmed.isEmpty ? (preset?.name ?? "\(bank.shortName)\(network.shortName)\(suffix)") : trimmed
         let resolvedPresetID: String?
         if let preset {
             resolvedPresetID = preset.id
@@ -362,7 +489,7 @@ public enum CardCatalog {
                 fallbackNetwork: network,
                 in: availablePresets
             )
-            if let matched = inferred.matchedPreset, matched.bank == bank, matched.network == network {
+            if let matched = inferred.matchedPreset, matched.bank == bank, matched.network == network, matched.cardType == cardType {
                 resolvedPresetID = matched.id
             } else {
                 resolvedPresetID = nil
@@ -373,7 +500,8 @@ public enum CardCatalog {
             bank: bank,
             network: network,
             name: resolvedName,
-            tier: tier,
+            tier: cardType == .debit ? .standard : tier,
+            cardType: cardType,
             presetID: resolvedPresetID
         )
     }
@@ -381,6 +509,10 @@ public enum CardCatalog {
     private static func matchScore(preset: CardPreset, normalizedQuery: String, rawQuery: String) -> Int {
         let normalizedName = normalize(preset.name)
         let normalizedAliases = preset.aliases.map(normalize)
+        let detectedCardType = detectCardType(in: rawQuery.lowercased())
+        if let detectedCardType, preset.cardType != detectedCardType {
+            return 0
+        }
 
         if normalizedName == normalizedQuery || normalizedAliases.contains(normalizedQuery) {
             return 100
@@ -396,6 +528,9 @@ public enum CardCatalog {
         var score = 0
         let detectedBank = detectBank(in: normalizedQuery)
         let detectedNetwork = detectNetwork(in: normalizedQuery)
+        if let detectedCardType, preset.cardType == detectedCardType {
+            score += 25
+        }
         if let detectedBank {
             if preset.bank != detectedBank { return 0 }
             score += 30
@@ -441,6 +576,17 @@ public enum CardCatalog {
         }
         if normalized.contains("visa") || normalized.contains("维萨") || normalized.contains("御玺") || normalized.contains("无限") || normalized.contains("signature") {
             return .visa
+        }
+        return nil
+    }
+
+    private static func detectCardType(in rawLowercased: String) -> CardType? {
+        let debitMarkers = ["借记卡", "储蓄卡", "扣账卡", "提款卡", "一卡通", "跨境通", "蓝狮子", "debit"]
+        if debitMarkers.contains(where: { rawLowercased.contains($0) }) {
+            return .debit
+        }
+        if rawLowercased.contains("信用卡") || rawLowercased.contains("credit") {
+            return .credit
         }
         return nil
     }
@@ -503,6 +649,8 @@ public enum CardDealMatcher {
         case .cardNetwork:
             guard card.network == deal.institution else { return false }
             return deal.applicableCards.contains { matchesNetworkRule($0, card: card) }
+        case .partner:
+            return deal.applicableCards.contains { matchesPartnerRule($0, card: card) }
         }
     }
 
@@ -514,7 +662,19 @@ public enum CardDealMatcher {
         cards.filter { matches(deal: deal, card: $0, presets: presets) }
     }
 
+    private static func ruleAllowsCardType(_ rule: String, cardType: CardType) -> Bool {
+        let hasDebit = rule.contains("借记卡") || rule.contains("储蓄卡") || rule.contains("扣账卡")
+        let hasCredit = rule.contains("信用卡")
+        switch cardType {
+        case .credit:
+            return !(hasDebit && !hasCredit)
+        case .debit:
+            return hasDebit || ((rule.contains("银联卡") || rule.contains("双币卡")) && !hasCredit)
+        }
+    }
+
     private static func matchesBankRule(_ rule: String, card: UserCard, presets: [CardPreset]) -> Bool {
+        guard ruleAllowsCardType(rule, cardType: card.cardType) else { return false }
         let normalizedRule = CardCatalog.normalize(rule)
         let cardSearchCorpus = cardCorpus(for: card, presets: presets)
 
@@ -559,9 +719,53 @@ public enum CardDealMatcher {
     }
 
     private static func matchesNetworkRule(_ rule: String, card: UserCard) -> Bool {
+        guard ruleAllowsCardType(rule, cardType: card.cardType) else { return false }
         let normalizedRule = CardCatalog.normalize(rule)
+        if normalizedRule.contains("中国大陆") && card.bank == .hsbcHK {
+            return false
+        }
         let minTier = requiredTier(for: normalizedRule)
         return card.tier >= minTier
+    }
+
+    private static func matchesPartnerRule(_ rule: String, card: UserCard) -> Bool {
+        guard ruleAllowsCardType(rule, cardType: card.cardType) else { return false }
+        if rule.contains("中银香港") {
+            return false
+        }
+        let normalizedRule = CardCatalog.normalize(rule)
+        let allowedNetworks = mentionedNetworks(in: normalizedRule)
+
+        let mentionedBank: Institution?
+        if rule.contains("汇丰") {
+            mentionedBank = .hsbcHK
+        } else if rule.contains("中国银行") || rule.contains("中行") {
+            mentionedBank = .boc
+        } else if rule.contains("招行") || rule.contains("招商") {
+            mentionedBank = .cmb
+        } else if rule.contains("民生") {
+            mentionedBank = .cmbc
+        } else {
+            mentionedBank = nil
+        }
+
+        if let mentionedBank {
+            guard card.bank == mentionedBank else { return false }
+            if !allowedNetworks.isEmpty && !allowedNetworks.contains(card.network) {
+                return false
+            }
+            return true
+        }
+
+        if !allowedNetworks.isEmpty {
+            guard allowedNetworks.contains(card.network) else { return false }
+            if normalizedRule.contains("中国大陆") && card.bank == .hsbcHK {
+                return false
+            }
+            return true
+        }
+
+        return false
     }
 
     private static func isBankWideRule(_ rule: String) -> Bool {

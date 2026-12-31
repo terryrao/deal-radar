@@ -91,6 +91,47 @@ class PlaywrightCollectorTests(unittest.TestCase):
         self.assertTrue(pc.detect_broken_spa(0, 0, 20))
         self.assertFalse(pc.detect_broken_spa(0, 0, 656))
 
+    def test_hk_octopus_benefit_and_filters(self) -> None:
+        b1 = pc.extract_benefit_from_text("【香港地区】充值八达通卡立减HK$25")
+        self.assertEqual(b1["kind"], "perk")
+        self.assertEqual(b1["summary"], "立减HK$25")
+
+        b2 = pc.extract_benefit_from_text("以汇丰信用卡申请自动增值服务可享高达$200签账回赠！")
+        self.assertEqual(b2["kind"], "perk")
+        self.assertEqual(b2["summary"], "回赠HK$200")
+
+        self.assertTrue(pc.is_unsupported_bank_promo("广发信用卡银联手机Pay境外支付笔笔1%返现"))
+        self.assertTrue(pc.is_unsupported_bank_promo("全新Citi八达通信用卡客户专享"))
+        self.assertFalse(pc.is_unsupported_bank_promo("【香港地区】充值八达通卡立减HK$25", "中国大陆发行的银联卡"))
+
+        geo = pc.infer_geo("用八达通卡申请自动增值服务可享$100", "octopus")
+        self.assertEqual(geo["scope"], "hongKongMacau")
+        self.assertEqual(geo["cities"], ["香港"])
+
+        source = {
+            "institution": "unionpay",
+            "displayName": "中国银联",
+            "allowedDomains": ["unionpayintl.com"],
+        }
+        deal = pc.normalize_raw_item_to_deal(
+            {
+                "title": "【香港地区】充值八达通卡立减HK$25",
+                "subtitle": "以中国境内发行的银联卡在Apple钱包充值八达通",
+                "url": "https://www.unionpayintl.com/cardholderServ/serviceCenter/merchant/1262320294218?type=1",
+                "validFrom": "2026-12-24",
+                "validUntil": "2027-02-14",
+                "cardTypes": ["中国大陆发行的银联卡（含借记卡与信用卡）"],
+                "locations": ["香港"],
+            },
+            source,
+            dt.date(2026, 12, 31),
+        )
+        self.assertIsNotNone(deal)
+        assert deal is not None
+        self.assertEqual(deal["validFrom"], "2026-12-24")
+        self.assertEqual(deal["validUntil"], "2027-02-14")
+        self.assertEqual(deal["benefit"]["summary"], "立减HK$25")
+
 
 if __name__ == "__main__":
     unittest.main()

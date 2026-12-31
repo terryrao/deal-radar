@@ -35,11 +35,13 @@ VALID_INSTITUTIONS = {
     "cmb",
     "cmbc",
     "hsbc_hk",
+    "octopus",
 }
 
 VALID_BANKS = {"boc", "cmb", "cmbc", "hsbc_hk"}
 VALID_NETWORKS = {"unionpay", "mastercard", "visa"}
 VALID_TIERS = {"standard", "platinum", "signature", "diamond"}
+VALID_CARD_TYPES = {"credit", "debit"}
 
 VALID_SCENARIOS = {
     "dining",
@@ -365,6 +367,9 @@ def validate_card_preset(preset: Any) -> tuple[bool, str]:
         return False, f"invalid card preset network: {preset.get('network')!r}"
     if preset.get("tier") not in VALID_TIERS:
         return False, f"invalid card preset tier: {preset.get('tier')!r}"
+    card_type = preset.get("cardType")
+    if card_type is not None and card_type not in VALID_CARD_TYPES:
+        return False, f"invalid card preset cardType: {card_type!r}"
     name = preset.get("name")
     if not isinstance(name, str) or not name.strip():
         return False, "card preset name must be a non-empty string"
@@ -544,6 +549,7 @@ def build_catalog(
                 "network": preset["network"],
                 "name": preset["name"].strip(),
                 "tier": preset["tier"],
+                "cardType": preset.get("cardType") or "credit",
                 "aliases": [a.strip() for a in preset.get("aliases", []) if a.strip()],
                 "keywords": [k.strip() for k in preset.get("keywords", []) if k.strip()],
             }

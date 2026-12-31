@@ -52,6 +52,7 @@ struct CardDealMatcherTests {
         #expect(matchedIDs.contains("unionpay-hk-uplan-cashback-5pct"))
         #expect(matchedIDs.contains("unionpay-diamond-airport-lounge"))
         #expect(matchedIDs.count == 5)
+        #expect(!matchedIDs.contains("unionpay-hk-octopus-applepay-500-25"))
 
         // Must NOT match other HSBC cards, Visa, Mastercard, or other banks
         #expect(!matchedIDs.contains("hsbc-hk-red-online-4pct"))
@@ -125,5 +126,88 @@ struct CardDealMatcherTests {
         )
         #expect(ranked.count == 5)
         #expect(ranked.allSatisfy { $0.reasons.contains(.matchedCard(card.name)) })
+    }
+
+    @Test("BOC debit card matches mainland UnionPay Octopus offer and excludes credit-only deals")
+    func bocDebitMatchesOctopusAndExcludesCreditOnly() throws {
+        let catalog = try loadRealCatalog()
+        let deals = catalog.deals.filter { !$0.id.rawValue.contains("-pw-") }
+        let presets = catalog.cardPresets
+
+        let inferred = CardCatalog.inferAttributes(fromText: "中行借记卡", in: presets)
+        #expect(inferred.matchedPreset?.id == "boc-unionpay-debit")
+        #expect(inferred.bank == .boc)
+        #expect(inferred.network == .unionpay)
+        #expect(inferred.cardType == .debit)
+
+        let card = CardCatalog.makeUserCard(
+            name: "中行借记卡",
+            bank: inferred.bank!,
+            network: inferred.network!,
+            tier: inferred.tier,
+            cardType: inferred.cardType,
+            preset: inferred.matchedPreset,
+            in: presets
+        )
+
+        let matchedIDs = Set(deals.filter { CardDealMatcher.matches(deal: $0, card: card, presets: presets) }.map(\.id.rawValue))
+        #expect(matchedIDs.contains("unionpay-hk-octopus-applepay-500-25"))
+        #expect(!matchedIDs.contains("unionpay-dining-weekend-100-30"))
+        #expect(!matchedIDs.contains("boc-supermarket-weekend-100-20"))
+    }
+
+    @Test("Legacy UserCard JSON without cardType decodes as credit")
+    func legacyUserCardDecodesAsCredit() throws {
+        let legacyJSON = """
+        {
+          "id": "preset:hsbc-pulse-unionpay",
+          "bank": "hsbc_hk",
+          "network": "unionpay",
+          "name": "汇丰 Pulse 银联双币钻石信用卡",
+          "tier": "diamond",
+          "presetID": "hsbc-pulse-unionpay"
+        }
+        """
+        let decoded = try JSONDecoder().decode(UserCard.self, from: Data(legacyJSON.utf8))
+        #expect(decoded.cardType == .credit)
+    }
+
+    @Test("isOctopusRelated identifies Octopus and UnionPay Octopus deals and partner matching")
+    func octopusRelatedAndPartnerMatching() throws {
+        let deals = try loadRealCatalogDeals()
+        let byID = Dictionary(uniqueKeysWithValues: deals.map { ($0.id.rawValue, $0) })
+
+        let upOctopus = try #require(byID["unionpay-hk-octopus-applepay-500-25"])
+        let octAAVS = try #require(byID["octopus-aavs-welcome-100"])
+        let cmbDining = try #require(byID["cmb-wednesday-dining-100-50"])
+        #expect(upOctopus.isOctopusRelated)
+        #expect(octAAVS.isOctopusRelated)
+        #expect(!cmbDining.isOctopusRelated)
+
+        let hsbcCard = CardCatalog.makeUserCard(
+            name: "汇丰 Pulse 银联双币钻石信用卡",
+            bank: .hsbcHK,
+            network: .unionpay,
+            tier: .diamond
+        )
+        let hsbcAAVSDeal = Deal(
+            id: DealID("octopus-hsbc-aavs-test")!,
+            institution: .octopus,
+            title: "以汇丰信用卡申请自动增值服务可享高达$200签账回赠！",
+            subtitle: "八达通自动增值",
+            benefit: .perk(estimatedValueCny: 184, summary: "回赠HK$200"),
+            scenarios: [.commute, .crossBorder],
+            geo: GeoCoverage(scope: .hongKongMacau, cities: ["香港"], regionLabel: "中国香港", hotspots: []),
+            validity: ValidityWindow(validFrom: CalendarDay(isoString: "2026-12-01")!, validUntil: CalendarDay(isoString: "2027-03-31")!)!,
+            applicableCards: ["香港汇丰信用卡"],
+            requiresEnrollment: false,
+            enrollmentHint: nil,
+            termsSummary: "以官网为准。",
+            sourceName: "香港八达通",
+            sourceURL: URL(string: "https://www.octopus.com.hk/sc/consumer/latest-promotions/hsbc.html")!,
+            verifiedAt: CalendarDay(isoString: "2026-12-31")!
+        )
+        #expect(CardDealMatcher.matches(deal: hsbcAAVSDeal, card: hsbcCard))
+        #expect(!CardDealMatcher.matches(deal: upOctopus, card: hsbcCard))
     }
 }

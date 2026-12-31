@@ -14,6 +14,10 @@ struct RegionDealsView: View {
     @State private var searchQuery = ""
     @State private var showAddCardSheet = false
 
+    private var octopusDealsCount: Int {
+        catalogStore.allActiveDeals.filter(\.isOctopusRelated).count
+    }
+
     private var availableInstitutions: [Institution] {
         let present = Set(
             catalogStore.allActiveDeals
@@ -48,6 +52,14 @@ struct RegionDealsView: View {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 14) {
                     headerBanner
+                    if region == .hongKongMacau {
+                        NavigationLink {
+                            OctopusDealsView()
+                        } label: {
+                            octopusEntryCard
+                        }
+                        .buttonStyle(.plain)
+                    }
                     institutionStrip
                     filterControls
 
@@ -134,6 +146,42 @@ struct RegionDealsView: View {
             }
 
             Spacer()
+        }
+        .padding(12)
+        .background(Color.appCardBackground, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+    }
+
+    private var octopusEntryCard: some View {
+        HStack(spacing: 12) {
+            Image(systemName: "wave.3.right.circle.fill")
+                .font(.title2.weight(.semibold))
+                .foregroundStyle(.white)
+                .frame(width: 42, height: 42)
+                .background(Institution.octopus.brandColor, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text("八达通充值与回赠专区")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.primary)
+                Text("银联 Apple Pay / 华为钱包充值立减、自动增值与官方回赠（支持大陆银联借记卡）")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
+            }
+
+            Spacer(minLength: 6)
+
+            HStack(spacing: 4) {
+                Text("\(octopusDealsCount) 项")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(Institution.octopus.brandColor)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 4)
+                    .background(Institution.octopus.brandColor.opacity(0.12), in: Capsule())
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.secondary)
+            }
         }
         .padding(12)
         .background(Color.appCardBackground, in: RoundedRectangle(cornerRadius: 14, style: .continuous))

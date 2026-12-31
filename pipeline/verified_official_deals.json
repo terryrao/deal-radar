@@ -786,5 +786,59 @@
     "sourceName": "中国银行官网",
     "sourceUrl": "https://www.boc.cn/bcservice/bi3/",
     "verifiedAt": "2026-11-01"
+  },
+  {
+    "id": "unionpay-hk-octopus-applepay-500-25",
+    "institution": "unionpay",
+    "title": "【香港地区】充值八达通卡立减HK$25",
+    "subtitle": "以中国大陆发行的银联借记卡或信用卡在 Apple 钱包充值手机八达通，单笔满HK$500立减HK$25",
+    "benefit": {
+      "kind": "perk",
+      "estimatedValueCny": 23,
+      "summary": "满HK$500减25"
+    },
+    "scenarios": ["commute", "crossBorder"],
+    "geo": {
+      "scope": "hongKongMacau",
+      "cities": ["香港"],
+      "regionLabel": "中国香港 Apple 钱包八达通充值",
+      "hotspots": []
+    },
+    "validFrom": "2026-12-24",
+    "validUntil": "2027-02-14",
+    "applicableCards": ["中国大陆发行的银联卡（含借记卡与信用卡）"],
+    "requiresEnrollment": false,
+    "enrollmentHint": null,
+    "termsSummary": "需在 iPhone 或 Apple Watch 设置中将中国大陆发行的银联卡设为默认卡并通过 Apple 钱包充值（不含旅客八达通 App），名额有限先到先得，以银联国际官方页面为准。",
+    "sourceName": "银联国际官网",
+    "sourceUrl": "https://www.unionpayintl.com/cardholderServ/serviceCenter/merchant/1262320294218?type=1",
+    "verifiedAt": "2026-12-31"
+  },
+  {
+    "id": "octopus-aavs-welcome-100",
+    "institution": "octopus",
+    "title": "八达通新申请自动增值服务享HK$100回赠",
+    "subtitle": "指定银行信用卡申请八达通自动增值服务（AAVS）并完成首次自动增值享推广回赠",
+    "benefit": {
+      "kind": "perk",
+      "estimatedValueCny": 92,
+      "summary": "回赠HK$100"
+    },
+    "scenarios": ["commute", "crossBorder"],
+    "geo": {
+      "scope": "hongKongMacau",
+      "cities": ["香港"],
+      "regionLabel": "中国香港八达通自动增值服务",
+      "hotspots": []
+    },
+    "validFrom": "2026-11-01",
+    "validUntil": "2027-03-31",
+    "applicableCards": ["香港八达通 / 手机八达通（不限发卡行）"],
+    "requiresEnrollment": true,
+    "enrollmentHint": "需于八达通官方推广页面完成登记并按条款于限期内完成首次自动增值。",
+    "termsSummary": "各合作发卡行回赠金额与名额独立计算，具体日期及适用卡种以香港八达通官网最新优惠页为准。",
+    "sourceName": "香港八达通官网",
+    "sourceUrl": "https://www.octopus.com.hk/sc/consumer/latest-promotions/index.html",
+    "verifiedAt": "2026-12-31"
   }
 ]

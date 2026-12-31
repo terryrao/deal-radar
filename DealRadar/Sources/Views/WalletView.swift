@@ -20,12 +20,12 @@ struct WalletView: View {
                     Button {
                         showAddCardSheet = true
                     } label: {
-                        Label("添加具体信用卡（输入卡名或下拉选择）", systemImage: "plus.circle.fill")
+                        Label("添加具体银行卡（信用卡 / 借记卡）", systemImage: "plus.circle.fill")
                             .font(.subheadline.weight(.semibold))
                     }
 
                     if walletStore.heldCards.isEmpty {
-                        Text("尚未添加具体信用卡。例如输入「汇丰银联双币信用卡」，即可在推荐页一键过滤该卡可用优惠。")
+                        Text("尚未添加具体银行卡。例如输入「汇丰银联双币信用卡」或「中行借记卡」，即可一键过滤可用优惠。")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     } else {
@@ -48,7 +48,7 @@ struct WalletView: View {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(card.name)
                                         .font(.subheadline.weight(.medium))
-                                    Text("\(card.network.shortName) · \(card.tier.shortName) · \(matchCount) 项可用优惠")
+                                    Text("\(card.network.shortName) · \(card.cardType == .debit ? "借记卡" : card.tier.shortName) · \(matchCount) 项可用优惠")
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
                                 }
@@ -72,13 +72,13 @@ struct WalletView: View {
                         }
                     }
                 } header: {
-                    Text("我的具体信用卡（\(walletStore.heldCards.count)）")
+                    Text("我的银行卡（\(walletStore.heldCards.count)）")
                 } footer: {
                     Text("卡片名称仅保存在本机 UserDefaults，不收集卡号，不上传至任何服务器。")
                 }
 
                 Section("关注卡组织与银行（推荐加权）") {
-                    ForEach(Institution.allCases) { institution in
+                    ForEach(Institution.cardNetworks + Institution.banks) { institution in
                         Button {
                             walletStore.toggleInstitution(institution)
                         } label: {

@@ -38,11 +38,13 @@ public struct DealID: Hashable, Codable, Sendable, CustomStringConvertible {
 public enum InstitutionKind: String, Codable, Sendable, CaseIterable {
     case cardNetwork
     case bank
+    case partner
 
     public var displayName: String {
         switch self {
         case .cardNetwork: "卡组织"
         case .bank: "银行"
+        case .partner: "出行与支付平台"
         }
     }
 }
@@ -55,11 +57,13 @@ public enum Institution: String, Codable, Sendable, CaseIterable, Identifiable {
     case cmb
     case cmbc
     case hsbcHK = "hsbc_hk"
+    case octopus
 
     public var id: String { rawValue }
 
     public static let cardNetworks: [Institution] = [.unionpay, .mastercard, .visa]
     public static let banks: [Institution] = [.boc, .cmb, .cmbc, .hsbcHK]
+    public static let partners: [Institution] = [.octopus]
 
     public var kind: InstitutionKind {
         switch self {
@@ -67,6 +71,8 @@ public enum Institution: String, Codable, Sendable, CaseIterable, Identifiable {
             .cardNetwork
         case .boc, .cmb, .cmbc, .hsbcHK:
             .bank
+        case .octopus:
+            .partner
         }
     }
 
@@ -79,6 +85,7 @@ public enum Institution: String, Codable, Sendable, CaseIterable, Identifiable {
         case .cmb: "招商银行"
         case .cmbc: "民生银行"
         case .hsbcHK: "香港汇丰银行"
+        case .octopus: "香港八达通"
         }
     }
 
@@ -91,6 +98,7 @@ public enum Institution: String, Codable, Sendable, CaseIterable, Identifiable {
         case .cmb: "招行"
         case .cmbc: "民生"
         case .hsbcHK: "汇丰HK"
+        case .octopus: "八达通"
         }
     }
 
@@ -103,6 +111,7 @@ public enum Institution: String, Codable, Sendable, CaseIterable, Identifiable {
         case .cmb: "C8102E"
         case .cmbc: "007A5E"
         case .hsbcHK: "DB0011"
+        case .octopus: "F58220"
         }
     }
 
@@ -115,6 +124,7 @@ public enum Institution: String, Codable, Sendable, CaseIterable, Identifiable {
         case .cmb: URL(string: "https://cc.cmbchina.com/")!
         case .cmbc: URL(string: "https://creditcard.cmbc.com.cn/")!
         case .hsbcHK: URL(string: "https://www.redhotoffers.hsbc.com.hk/sc/")!
+        case .octopus: URL(string: "https://www.octopus.com.hk/sc/consumer/latest-promotions/index.html")!
         }
     }
 }
@@ -449,16 +459,25 @@ public struct Deal: Equatable, Sendable, Identifiable {
     public let sourceURL: URL
     public let verifiedAt: CalendarDay
 
+    public var isOctopusRelated: Bool {
+        if institution == .octopus { return true }
+        let text = "\(title) \(subtitle) \(geo.regionLabel) \(termsSummary)".lowercased()
+        return text.contains("八达通") || text.contains("octopus") || text.contains("乐悠咭")
+    }
+
     public var regions: Set<DealRegion> {
         var result = Set<DealRegion>()
         let text = "\(title) \(subtitle) \(geo.regionLabel)".lowercased()
         let hkMacauCities: Set<String> = ["香港", "澳门"]
 
-        if geo.scope == .hongKongMacau
+        if institution == .octopus
+            || geo.scope == .hongKongMacau
             || geo.cities.contains(where: { hkMacauCities.contains($0) })
             || text.contains("港澳")
             || text.contains("香港")
             || text.contains("澳门")
+            || text.contains("八达通")
+            || text.contains("乐悠咭")
         {
             result.insert(.hongKongMacau)
         }

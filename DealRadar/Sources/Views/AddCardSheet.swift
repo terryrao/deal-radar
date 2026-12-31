@@ -12,6 +12,7 @@ struct AddCardSheet: View {
     @State private var selectedPresetID: String = "custom"
     @State private var cardNameInput: String = ""
     @State private var selectedNetwork: Institution = .unionpay
+    @State private var selectedCardType: CardType = .credit
     @State private var selectedTier: CardTier = .platinum
 
     private var bankPresets: [CardPreset] {
@@ -31,7 +32,8 @@ struct AddCardSheet: View {
             name: cardNameInput,
             bank: selectedBank,
             network: selectedNetwork,
-            tier: selectedTier,
+            tier: selectedCardType == .debit ? .standard : selectedTier,
+            cardType: selectedCardType,
             preset: matchedPreset,
             in: presets
         )
@@ -49,7 +51,7 @@ struct AddCardSheet: View {
         NavigationStack {
             Form {
                 Section("方式一：输入或搜索卡名") {
-                    TextField("如：汇丰银联双币信用卡", text: $cardNameInput)
+                    TextField("如：汇丰银联双币信用卡 或 中行借记卡", text: $cardNameInput)
                         .disableURLAutoCapitalization()
                         .onChange(of: cardNameInput) { _, newValue in
                             handleTextChange(newValue)
@@ -65,7 +67,7 @@ struct AddCardSheet: View {
                                         Text(preset.name)
                                             .font(.subheadline.weight(.medium))
                                             .foregroundStyle(.primary)
-                                        Text("\(preset.bank.displayName) · \(preset.network.shortName) · \(preset.tier.shortName)")
+                                        Text("\(preset.bank.displayName) · \(preset.network.shortName) · \(preset.cardType == .debit ? preset.cardType.shortName : preset.tier.shortName)")
                                             .font(.caption)
                                             .foregroundStyle(.secondary)
                                     }
@@ -92,7 +94,7 @@ struct AddCardSheet: View {
                         }
                     }
 
-                    Picker("具体信用卡", selection: $selectedPresetID) {
+                    Picker("具体银行卡", selection: $selectedPresetID) {
                         Text("自定义卡名...").tag("custom")
                         ForEach(bankPresets) { preset in
                             Text(preset.name).tag(preset.id)
@@ -103,7 +105,19 @@ struct AddCardSheet: View {
                             cardNameInput = preset.name
                             selectedBank = preset.bank
                             selectedNetwork = preset.network
-                            selectedTier = preset.tier
+                            selectedCardType = preset.cardType
+                            selectedTier = preset.cardType == .debit ? .standard : preset.tier
+                        }
+                    }
+
+                    Picker("卡片类型", selection: $selectedCardType) {
+                        ForEach(CardType.allCases) { type in
+                            Text(type.displayName).tag(type)
+                        }
+                    }
+                    .onChange(of: selectedCardType) { _, newType in
+                        if newType == .debit {
+                            selectedTier = .standard
                         }
                     }
 
@@ -113,9 +127,11 @@ struct AddCardSheet: View {
                         }
                     }
 
-                    Picker("卡等级", selection: $selectedTier) {
-                        ForEach(CardTier.allCases) { tier in
-                            Text(tier.displayName).tag(tier)
+                    if selectedCardType == .credit {
+                        Picker("卡等级", selection: $selectedTier) {
+                            ForEach(CardTier.allCases) { tier in
+                                Text(tier.displayName).tag(tier)
+                            }
                         }
                     }
                 }
@@ -158,7 +174,7 @@ struct AddCardSheet: View {
                 }
             }
             .formStyle(.grouped)
-            .navigationTitle("添加我的信用卡")
+            .navigationTitle("添加我的银行卡")
             .inlineNavigationTitle()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -183,7 +199,8 @@ struct AddCardSheet: View {
     private func applyPreset(_ preset: CardPreset) {
         selectedBank = preset.bank
         selectedNetwork = preset.network
-        selectedTier = preset.tier
+        selectedCardType = preset.cardType
+        selectedTier = preset.cardType == .debit ? .standard : preset.tier
         selectedPresetID = preset.id
         cardNameInput = preset.name
     }
@@ -210,7 +227,8 @@ struct AddCardSheet: View {
         if let network = inferred.network {
             selectedNetwork = network
         }
-        selectedTier = inferred.tier
+        selectedCardType = inferred.cardType
+        selectedTier = inferred.cardType == .debit ? .standard : inferred.tier
         selectedPresetID = inferred.matchedPreset?.id ?? "custom"
     }
 }

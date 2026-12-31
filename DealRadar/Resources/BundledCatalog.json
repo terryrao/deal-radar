@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T09:33:23Z",
+  "generatedAt": "2026-12-31T10:20:19Z",
   "validForDate": "2026-12-31",
   "timezone": "Asia/Shanghai",
   "sources": [
@@ -11,8 +11,8 @@
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "live_fetched",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T09:32:27Z",
-      "activeDealCount": 10
+      "checkedAt": "2026-12-31T10:14:48Z",
+      "activeDealCount": 13
     },
     {
       "institution": "mastercard",
@@ -21,7 +21,7 @@
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "blocked_waf",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T09:32:27Z",
+      "checkedAt": "2026-12-31T10:14:48Z",
       "activeDealCount": 3
     },
     {
@@ -31,7 +31,7 @@
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "live_fetched",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T09:32:27Z",
+      "checkedAt": "2026-12-31T10:14:48Z",
       "activeDealCount": 9
     },
     {
@@ -41,7 +41,7 @@
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "live_fetched",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T09:32:27Z",
+      "checkedAt": "2026-12-31T10:14:48Z",
       "activeDealCount": 3
     },
     {
@@ -51,7 +51,7 @@
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "live_fetched",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T09:32:27Z",
+      "checkedAt": "2026-12-31T10:14:48Z",
       "activeDealCount": 4
     },
     {
@@ -61,7 +61,7 @@
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "network_unavailable",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T09:32:27Z",
+      "checkedAt": "2026-12-31T10:14:48Z",
       "activeDealCount": 3
     },
     {
@@ -71,8 +71,18 @@
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "live_fetched",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T09:32:27Z",
+      "checkedAt": "2026-12-31T10:14:48Z",
       "activeDealCount": 10
+    },
+    {
+      "institution": "octopus",
+      "displayName": "香港八达通",
+      "officialUrl": "https://www.octopus.com.hk/sc/consumer/latest-promotions/index.html",
+      "channelType": "official_web_and_bulletin",
+      "fetchStatus": "live_fetched",
+      "robotsAllowed": true,
+      "checkedAt": "2026-12-31T10:14:48Z",
+      "activeDealCount": 9
     }
   ],
   "cardPresets": [
@@ -82,6 +92,7 @@
       "network": "unionpay",
       "name": "中行长城白金信用卡（0001）",
       "tier": "platinum",
+      "cardType": "credit",
       "aliases": [
         "长城白金卡",
         "中行0001",
@@ -99,6 +110,7 @@
       "network": "unionpay",
       "name": "中行长城钻石信用卡",
       "tier": "diamond",
+      "cardType": "credit",
       "aliases": [
         "中行钻石卡",
         "长城钻石卡",
@@ -114,6 +126,7 @@
       "network": "visa",
       "name": "中行长城 Visa 无限信用卡",
       "tier": "diamond",
+      "cardType": "credit",
       "aliases": [
         "中行无限卡",
         "长城Visa无限",
@@ -129,6 +142,7 @@
       "network": "mastercard",
       "name": "中行长城万事达世界之极信用卡",
       "tier": "diamond",
+      "cardType": "credit",
       "aliases": [
         "中行世界之极",
         "长城世界之极",
@@ -144,6 +158,7 @@
       "network": "mastercard",
       "name": "中行长城万事达世界信用卡（莫奈/财富）",
       "tier": "signature",
+      "cardType": "credit",
       "aliases": [
         "中行莫奈",
         "中行世界卡",
@@ -162,6 +177,7 @@
       "network": "visa",
       "name": "中行长城 Visa 御玺信用卡",
       "tier": "signature",
+      "cardType": "credit",
       "aliases": [
         "中行御玺卡",
         "长城Visa御玺",
@@ -177,6 +193,7 @@
       "network": "visa",
       "name": "中行卓隽留学卡（Visa）",
       "tier": "platinum",
+      "cardType": "credit",
       "aliases": [
         "中行卓隽",
         "卓隽留学卡",
@@ -193,6 +210,7 @@
       "network": "mastercard",
       "name": "中行卓隽留学卡（万事达）",
       "tier": "platinum",
+      "cardType": "credit",
       "aliases": [
         "卓隽万事达",
         "中行卓隽万事达"
@@ -207,6 +225,7 @@
       "network": "visa",
       "name": "中行长城全币种国际芯片卡（Visa）",
       "tier": "platinum",
+      "cardType": "credit",
       "aliases": [
         "中行全币种Visa",
         "长城全币种",
@@ -224,6 +243,7 @@
       "network": "mastercard",
       "name": "中行长城全币种国际芯片卡（万事达）",
       "tier": "platinum",
+      "cardType": "credit",
       "aliases": [
         "中行全币种万事达",
         "长城全币种万事达"
@@ -239,6 +259,7 @@
       "network": "unionpay",
       "name": "中行大湾区信用卡（银联）",
       "tier": "platinum",
+      "cardType": "credit",
       "aliases": [
         "中行大湾区",
         "大湾区信用卡",
@@ -254,6 +275,7 @@
       "network": "unionpay",
       "name": "中行爱驾汽车信用卡（银联）",
       "tier": "platinum",
+      "cardType": "credit",
       "aliases": [
         "中行爱驾",
         "爱驾汽车卡",
@@ -270,6 +292,7 @@
       "network": "unionpay",
       "name": "中行数字信用卡（银联）",
       "tier": "platinum",
+      "cardType": "credit",
       "aliases": [
         "中行数字卡",
         "中国银行数字信用卡"
@@ -284,6 +307,7 @@
       "network": "unionpay",
       "name": "中行航司联名白金信用卡（国航/南航/东航）",
       "tier": "platinum",
+      "cardType": "credit",
       "aliases": [
         "中行国航白金",
         "中行南航白金",
@@ -303,6 +327,7 @@
       "network": "unionpay",
       "name": "中行银联白金信用卡",
       "tier": "platinum",
+      "cardType": "credit",
       "aliases": [
         "中行银联白金",
         "中国银行银联卡",
@@ -318,6 +343,7 @@
       "network": "unionpay",
       "name": "中行银联标准/金卡信用卡",
       "tier": "standard",
+      "cardType": "credit",
       "aliases": [
         "中行标准卡",
         "中行金卡",
@@ -334,6 +360,7 @@
       "network": "unionpay",
       "name": "招行经典版白金信用卡",
       "tier": "platinum",
+      "cardType": "credit",
       "aliases": [
         "招行经典白",
         "经典白",
@@ -351,6 +378,7 @@
       "network": "unionpay",
       "name": "招行自由人生白金信用卡",
       "tier": "platinum",
+      "cardType": "credit",
       "aliases": [
         "招行鸟白",
         "自由人生",
@@ -366,6 +394,7 @@
       "network": "mastercard",
       "name": "招行百夫长白金信用卡",
       "tier": "diamond",
+      "cardType": "credit",
       "aliases": [
         "招行百夫长",
         "百夫长白金",
@@ -381,6 +410,7 @@
       "network": "unionpay",
       "name": "招行钻石信用卡",
       "tier": "diamond",
+      "cardType": "credit",
       "aliases": [
         "招行钻石卡",
         "招商银行钻石卡"
@@ -395,6 +425,7 @@
       "network": "visa",
       "name": "招行无限信用卡（Visa）",
       "tier": "diamond",
+      "cardType": "credit",
       "aliases": [
         "招行无限卡",
         "招商银行无限卡"
@@ -409,6 +440,7 @@
       "network": "visa",
       "name": "招行全币种国际信用卡（Visa 御玺）",
       "tier": "signature",
+      "cardType": "credit",
       "aliases": [
         "招行全币种",
         "招行Visa",
@@ -424,6 +456,7 @@
       "network": "mastercard",
       "name": "招行万事达世界信用卡",
       "tier": "signature",
+      "cardType": "credit",
       "aliases": [
         "招行万事达世界",
         "招行世界卡"
@@ -438,6 +471,7 @@
       "network": "unionpay",
       "name": "招行银联白金信用卡（精致版）",
       "tier": "platinum",
+      "cardType": "credit",
       "aliases": [
         "招行精致白",
         "精致版白金"
@@ -453,6 +487,7 @@
       "network": "unionpay",
       "name": "招行 YOUNG 卡 / 联名标准卡",
       "tier": "standard",
+      "cardType": "credit",
       "aliases": [
         "招行YOUNG卡",
         "YOUNG卡",
@@ -469,6 +504,7 @@
       "network": "unionpay",
       "name": "招行 CarCard 汽车信用卡",
       "tier": "standard",
+      "cardType": "credit",
       "aliases": [
         "招行汽车卡",
         "CarCard"
@@ -484,6 +520,7 @@
       "network": "unionpay",
       "name": "招行航司联名信用卡（国航/东航/南航）",
       "tier": "standard",
+      "cardType": "credit",
       "aliases": [
         "招行国航",
         "招行东航",
@@ -503,6 +540,7 @@
       "network": "unionpay",
       "name": "招行银联标准信用卡",
       "tier": "standard",
+      "cardType": "credit",
       "aliases": [
         "招行标准卡",
         "招行银联卡",
@@ -518,6 +556,7 @@
       "network": "unionpay",
       "name": "民生山姆联名信用卡（银联白金）",
       "tier": "platinum",
+      "cardType": "credit",
       "aliases": [
         "民生山姆",
         "山姆联名卡",
@@ -534,6 +573,7 @@
       "network": "mastercard",
       "name": "民生百夫长白金信用卡",
       "tier": "diamond",
+      "cardType": "credit",
       "aliases": [
         "民生百夫长",
         "民生百夫长白金"
@@ -548,6 +588,7 @@
       "network": "unionpay",
       "name": "民生豪华白金信用卡（银联）",
       "tier": "diamond",
+      "cardType": "credit",
       "aliases": [
         "民生豪华白",
         "豪华白金"
@@ -562,6 +603,7 @@
       "network": "unionpay",
       "name": "民生精英白金信用卡（银联）",
       "tier": "platinum",
+      "cardType": "credit",
       "aliases": [
         "民生精英白",
         "精英白金"
@@ -576,6 +618,7 @@
       "network": "unionpay",
       "name": "民生车车信用卡（白金）",
       "tier": "platinum",
+      "cardType": "credit",
       "aliases": [
         "民生车车卡",
         "车车白金"
@@ -590,6 +633,7 @@
       "network": "unionpay",
       "name": "民生女人花信用卡",
       "tier": "standard",
+      "cardType": "credit",
       "aliases": [
         "女人花",
         "民生女人花"
@@ -604,6 +648,7 @@
       "network": "mastercard",
       "name": "民生万事达世界信用卡",
       "tier": "signature",
+      "cardType": "credit",
       "aliases": [
         "民生万事达",
         "民生世界卡"
@@ -618,6 +663,7 @@
       "network": "visa",
       "name": "民生 Visa 全币种御玺信用卡",
       "tier": "signature",
+      "cardType": "credit",
       "aliases": [
         "民生Visa全币种",
         "民生全币种",
@@ -634,6 +680,7 @@
       "network": "unionpay",
       "name": "民生银联白金信用卡",
       "tier": "platinum",
+      "cardType": "credit",
       "aliases": [
         "民生银联白金",
         "民生白金"
@@ -648,6 +695,7 @@
       "network": "unionpay",
       "name": "民生银联标准信用卡",
       "tier": "standard",
+      "cardType": "credit",
       "aliases": [
         "民生银联卡",
         "民生标准卡",
@@ -664,6 +712,7 @@
       "network": "unionpay",
       "name": "汇丰 Pulse 银联双币钻石信用卡",
       "tier": "diamond",
+      "cardType": "credit",
       "aliases": [
         "汇丰银联双币信用卡",
         "汇丰Pulse",
@@ -684,6 +733,7 @@
       "network": "mastercard",
       "name": "汇丰 Red 信用卡（万事达）",
       "tier": "platinum",
+      "cardType": "credit",
       "aliases": [
         "汇丰Red",
         "Red卡",
@@ -701,6 +751,7 @@
       "network": "visa",
       "name": "汇丰 Visa Signature 卡",
       "tier": "signature",
+      "cardType": "credit",
       "aliases": [
         "汇丰VS",
         "Visa Signature",
@@ -718,6 +769,7 @@
       "network": "visa",
       "name": "汇丰 EveryMile 信用卡",
       "tier": "signature",
+      "cardType": "credit",
       "aliases": [
         "汇丰EM",
         "EveryMile",
@@ -733,6 +785,7 @@
       "network": "mastercard",
       "name": "汇丰卓越理财信用卡（Premier Mastercard）",
       "tier": "signature",
+      "cardType": "credit",
       "aliases": [
         "汇丰卓越",
         "汇丰Premier",
@@ -749,6 +802,7 @@
       "network": "visa",
       "name": "汇丰白金 Visa 卡",
       "tier": "platinum",
+      "cardType": "credit",
       "aliases": [
         "汇丰白金Visa",
         "香港汇丰白金"
@@ -763,6 +817,7 @@
       "network": "unionpay",
       "name": "汇丰银联双币信用卡（标准/金卡）",
       "tier": "standard",
+      "cardType": "credit",
       "aliases": [
         "汇丰银联标准卡",
         "汇丰银联金卡",
@@ -779,6 +834,7 @@
       "network": "mastercard",
       "name": "汇丰尊尚万事达世界之极卡",
       "tier": "diamond",
+      "cardType": "credit",
       "aliases": [
         "汇丰尊尚",
         "汇丰世界之极",
@@ -795,6 +851,7 @@
       "network": "visa",
       "name": "汇丰 Visa 金卡 / 普通卡",
       "tier": "standard",
+      "cardType": "credit",
       "aliases": [
         "汇丰Visa金卡",
         "汇丰Visa普卡"
@@ -802,6 +859,133 @@
       "keywords": [
         "金卡",
         "普通卡"
+      ]
+    },
+    {
+      "id": "boc-unionpay-debit",
+      "bank": "boc",
+      "network": "unionpay",
+      "name": "中国银行长城银联借记卡",
+      "tier": "standard",
+      "cardType": "debit",
+      "aliases": [
+        "中行借记卡",
+        "中行银联借记卡",
+        "中国银行借记卡",
+        "中行储蓄卡",
+        "长城借记卡"
+      ],
+      "keywords": [
+        "借记卡",
+        "储蓄卡",
+        "长城借记"
+      ]
+    },
+    {
+      "id": "boc-crossborder-debit-mc",
+      "bank": "boc",
+      "network": "mastercard",
+      "name": "中行长城跨境通国际借记卡（万事达）",
+      "tier": "standard",
+      "cardType": "debit",
+      "aliases": [
+        "中行跨境通",
+        "跨境通借记卡",
+        "中行跨境通借记卡"
+      ],
+      "keywords": [
+        "跨境通",
+        "借记卡"
+      ]
+    },
+    {
+      "id": "boc-crossborder-debit-visa",
+      "bank": "boc",
+      "network": "visa",
+      "name": "中行长城跨境通国际借记卡（Visa）",
+      "tier": "standard",
+      "cardType": "debit",
+      "aliases": [
+        "跨境通Visa",
+        "中行跨境通Visa"
+      ],
+      "keywords": [
+        "跨境通",
+        "借记卡"
+      ]
+    },
+    {
+      "id": "cmb-unionpay-debit",
+      "bank": "cmb",
+      "network": "unionpay",
+      "name": "招商银行一卡通银联借记卡",
+      "tier": "standard",
+      "cardType": "debit",
+      "aliases": [
+        "招行一卡通",
+        "招行借记卡",
+        "招商银行借记卡",
+        "招行储蓄卡"
+      ],
+      "keywords": [
+        "一卡通",
+        "借记卡",
+        "储蓄卡"
+      ]
+    },
+    {
+      "id": "cmbc-unionpay-debit",
+      "bank": "cmbc",
+      "network": "unionpay",
+      "name": "民生银行银联借记卡",
+      "tier": "standard",
+      "cardType": "debit",
+      "aliases": [
+        "民生借记卡",
+        "民生银行借记卡",
+        "民生储蓄卡"
+      ],
+      "keywords": [
+        "借记卡",
+        "储蓄卡"
+      ]
+    },
+    {
+      "id": "hsbc-hk-unionpay-debit",
+      "bank": "hsbc_hk",
+      "network": "unionpay",
+      "name": "香港汇丰银联自动柜员机卡 / 扣账卡",
+      "tier": "standard",
+      "cardType": "debit",
+      "aliases": [
+        "汇丰提款卡",
+        "汇丰银联借记卡",
+        "汇丰扣账卡",
+        "香港汇丰借记卡"
+      ],
+      "keywords": [
+        "提款卡",
+        "扣账卡",
+        "借记卡"
+      ]
+    },
+    {
+      "id": "hsbc-hk-mc-debit",
+      "bank": "hsbc_hk",
+      "network": "mastercard",
+      "name": "香港汇丰万事达卡扣账卡（蓝狮子）",
+      "tier": "standard",
+      "cardType": "debit",
+      "aliases": [
+        "汇丰蓝狮子",
+        "蓝狮子",
+        "汇丰万事达扣账卡",
+        "HSBC Mastercard Debit"
+      ],
+      "keywords": [
+        "蓝狮子",
+        "扣账卡",
+        "借记卡"
       ]
     }
   ],
@@ -1786,6 +1970,304 @@
       "verifiedAt": "2026-12-31"
     },
     {
+      "id": "octopus-aavs-welcome-100",
+      "institution": "octopus",
+      "title": "八达通新申请自动增值服务享HK$100回赠",
+      "subtitle": "指定银行信用卡申请八达通自动增值服务（AAVS）并完成首次自动增值享推广回赠",
+      "benefit": {
+        "kind": "perk",
+        "estimatedValueCny": 92,
+        "summary": "回赠HK$100"
+      },
+      "scenarios": [
+        "commute",
+        "crossBorder"
+      ],
+      "geo": {
+        "scope": "hongKongMacau",
+        "cities": [
+          "香港"
+        ],
+        "regionLabel": "中国香港八达通自动增值服务",
+        "hotspots": []
+      },
+      "validFrom": "2026-11-01",
+      "validUntil": "2027-03-31",
+      "applicableCards": [
+        "香港八达通 / 手机八达通（不限发卡行）"
+      ],
+      "requiresEnrollment": true,
+      "enrollmentHint": "需于八达通官方推广页面完成登记并按条款于限期内完成首次自动增值。",
+      "termsSummary": "各合作发卡行回赠金额与名额独立计算，具体日期及适用卡种以香港八达通官网最新优惠页为准。",
+      "sourceName": "香港八达通官网",
+      "sourceUrl": "https://www.octopus.com.hk/sc/consumer/latest-promotions/index.html",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "octopus-pw-27769c7c15",
+      "institution": "octopus",
+      "title": "新客户以八达通缴交电话费满HK$100，可享HK$10回赠",
+      "subtitle": "新客户以八达通缴交电话费满HK$100，可享HK$10回赠",
+      "benefit": {
+        "kind": "perk",
+        "summary": "回赠HK$10"
+      },
+      "scenarios": [
+        "commute",
+        "crossBorder"
+      ],
+      "geo": {
+        "scope": "hongKongMacau",
+        "cities": [
+          "香港"
+        ],
+        "regionLabel": "中国香港八达通适用渠道",
+        "hotspots": []
+      },
+      "validFrom": "2026-12-31",
+      "validUntil": "2027-01-30",
+      "applicableCards": [
+        "香港八达通 / 手机八达通（不限发卡行）"
+      ],
+      "requiresEnrollment": false,
+      "enrollmentHint": null,
+      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
+      "sourceName": "香港八达通（自动抓取）",
+      "sourceUrl": "https://www.octopus.com.hk/sc/rd/cards/onlineform/promotion/registration/general/index.html?promotionRegRefCode=TELECOM26",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "octopus-pw-3195623b1e",
+      "institution": "octopus",
+      "title": "透过八达通App以优惠价购买快趣充超值充电优惠券",
+      "subtitle": "透过八达通App以优惠价购买快趣充超值充电优惠券",
+      "benefit": {
+        "kind": "perk",
+        "summary": "官方优惠"
+      },
+      "scenarios": [
+        "commute",
+        "ecommerce",
+        "crossBorder"
+      ],
+      "geo": {
+        "scope": "hongKongMacau",
+        "cities": [
+          "香港"
+        ],
+        "regionLabel": "中国香港八达通适用渠道",
+        "hotspots": []
+      },
+      "validFrom": "2026-12-31",
+      "validUntil": "2027-01-30",
+      "applicableCards": [
+        "香港八达通 / 手机八达通（不限发卡行）"
+      ],
+      "requiresEnrollment": false,
+      "enrollmentHint": null,
+      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
+      "sourceName": "香港八达通（自动抓取）",
+      "sourceUrl": "https://www.octopus.com.hk/sc/consumer/latest-promotions/snapcharge.html",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "octopus-pw-94b30bb5f0",
+      "institution": "octopus",
+      "title": "于日本3COINS用八达通App PayPay QR支付，享高达HK$20回赠",
+      "subtitle": "于日本3COINS用八达通App PayPay QR支付，享高达HK$20回赠",
+      "benefit": {
+        "kind": "perk",
+        "summary": "回赠HK$20"
+      },
+      "scenarios": [
+        "commute",
+        "ecommerce",
+        "crossBorder"
+      ],
+      "geo": {
+        "scope": "hongKongMacau",
+        "cities": [
+          "香港"
+        ],
+        "regionLabel": "中国香港八达通适用渠道",
+        "hotspots": []
+      },
+      "validFrom": "2026-12-31",
+      "validUntil": "2027-01-30",
+      "applicableCards": [
+        "香港八达通 / 手机八达通（不限发卡行）"
+      ],
+      "requiresEnrollment": false,
+      "enrollmentHint": null,
+      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
+      "sourceName": "香港八达通（自动抓取）",
+      "sourceUrl": "https://www.octopus.com.hk/sc/rd/cards/onlineform/promotion/registration/general/index.html?promotionRegRefCode=JP3COINS26",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "octopus-pw-9ff14804d4",
+      "institution": "octopus",
+      "title": "学生八达通申请自动增值服务，享高达$150回赠!",
+      "subtitle": "学生八达通申请自动增值服务，享高达$150回赠!",
+      "benefit": {
+        "kind": "perk",
+        "summary": "回赠HK$150"
+      },
+      "scenarios": [
+        "commute",
+        "crossBorder"
+      ],
+      "geo": {
+        "scope": "hongKongMacau",
+        "cities": [
+          "香港"
+        ],
+        "regionLabel": "中国香港八达通适用渠道",
+        "hotspots": []
+      },
+      "validFrom": "2026-12-31",
+      "validUntil": "2027-01-30",
+      "applicableCards": [
+        "香港八达通 / 手机八达通（不限发卡行）"
+      ],
+      "requiresEnrollment": false,
+      "enrollmentHint": null,
+      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
+      "sourceName": "香港八达通（自动抓取）",
+      "sourceUrl": "https://app.octopus.com.hk/reward/promotion/32768f8e-23a0-4cf7-a22d-726732157e06",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "octopus-pw-b296846d4e",
+      "institution": "octopus",
+      "title": "新申请Easy Park自动付款服务享高达$100泊车费回赠",
+      "subtitle": "新申请Easy Park自动付款服务享高达$100泊车费回赠",
+      "benefit": {
+        "kind": "perk",
+        "summary": "回赠HK$100"
+      },
+      "scenarios": [
+        "ecommerce"
+      ],
+      "geo": {
+        "scope": "hongKongMacau",
+        "cities": [
+          "香港"
+        ],
+        "regionLabel": "中国香港八达通适用渠道",
+        "hotspots": []
+      },
+      "validFrom": "2026-12-31",
+      "validUntil": "2027-01-30",
+      "applicableCards": [
+        "香港八达通 / 手机八达通（不限发卡行）"
+      ],
+      "requiresEnrollment": false,
+      "enrollmentHint": null,
+      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
+      "sourceName": "香港八达通（自动抓取）",
+      "sourceUrl": "https://www.octopus.com.hk/sc/rd/cards/onlineform/promotion/registration/general/index.html?promotionRegRefCode=EASYPARKQ4",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "octopus-pw-be05c7b372",
+      "institution": "octopus",
+      "title": "去旅行用八达通App，享高达HK$100回赠（高达10% ）",
+      "subtitle": "去旅行用八达通App，享高达HK$100回赠（高达10% ）",
+      "benefit": {
+        "kind": "perk",
+        "summary": "回赠HK$100"
+      },
+      "scenarios": [
+        "commute",
+        "ecommerce",
+        "crossBorder"
+      ],
+      "geo": {
+        "scope": "hongKongMacau",
+        "cities": [
+          "香港"
+        ],
+        "regionLabel": "中国香港八达通适用渠道",
+        "hotspots": []
+      },
+      "validFrom": "2026-12-31",
+      "validUntil": "2027-01-30",
+      "applicableCards": [
+        "香港八达通 / 手机八达通（不限发卡行）"
+      ],
+      "requiresEnrollment": false,
+      "enrollmentHint": null,
+      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
+      "sourceName": "香港八达通（自动抓取）",
+      "sourceUrl": "https://www.octopus.com.hk/sc/rd/cards/onlineform/promotion/registration/general/index.html?promotionRegRefCode=TRAVELWINT",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "octopus-pw-ea0a8acd98",
+      "institution": "octopus",
+      "title": "成功申请汇丰汇财金卡学生卡及自动增值服务，享高达$300回赠!",
+      "subtitle": "成功申请汇丰汇财金卡学生卡及自动增值服务，享高达$300回赠!",
+      "benefit": {
+        "kind": "perk",
+        "summary": "回赠HK$300"
+      },
+      "scenarios": [
+        "ecommerce"
+      ],
+      "geo": {
+        "scope": "hongKongMacau",
+        "cities": [
+          "香港"
+        ],
+        "regionLabel": "中国香港八达通适用渠道",
+        "hotspots": []
+      },
+      "validFrom": "2026-12-31",
+      "validUntil": "2027-01-30",
+      "applicableCards": [
+        "香港汇丰信用卡"
+      ],
+      "requiresEnrollment": false,
+      "enrollmentHint": null,
+      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
+      "sourceName": "香港八达通（自动抓取）",
+      "sourceUrl": "https://app.octopus.com.hk/reward/promotion/2debc9c2-81fd-47d1-b1bd-cb3f0633a5ea",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "octopus-pw-f692be27a1",
+      "institution": "octopus",
+      "title": "新客户于 SmarTone 交电话费可享HK$15回赠",
+      "subtitle": "新客户于 SmarTone 交电话费可享HK$15回赠",
+      "benefit": {
+        "kind": "perk",
+        "summary": "回赠HK$15"
+      },
+      "scenarios": [
+        "ecommerce"
+      ],
+      "geo": {
+        "scope": "hongKongMacau",
+        "cities": [
+          "香港"
+        ],
+        "regionLabel": "中国香港八达通适用渠道",
+        "hotspots": []
+      },
+      "validFrom": "2026-12-31",
+      "validUntil": "2027-01-30",
+      "applicableCards": [
+        "香港八达通 / 手机八达通（不限发卡行）"
+      ],
+      "requiresEnrollment": false,
+      "enrollmentHint": null,
+      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
+      "sourceName": "香港八达通（自动抓取）",
+      "sourceUrl": "https://www.octopus.com.hk/sc/rd/cards/onlineform/promotion/registration/general/index.html?promotionRegRefCode=TELECOMS26",
+      "verifiedAt": "2026-12-31"
+    },
+    {
       "id": "unionpay-diamond-airport-lounge",
       "institution": "unionpay",
       "title": "银联高端卡境内外机场贵宾厅礼遇",
@@ -1904,6 +2386,40 @@
       "verifiedAt": "2026-12-31"
     },
     {
+      "id": "unionpay-hk-octopus-applepay-500-25",
+      "institution": "unionpay",
+      "title": "【香港地区】充值八达通卡立减HK$25",
+      "subtitle": "以中国大陆发行的银联借记卡或信用卡在 Apple 钱包充值手机八达通，单笔满HK$500立减HK$25",
+      "benefit": {
+        "kind": "perk",
+        "estimatedValueCny": 23,
+        "summary": "满HK$500减25"
+      },
+      "scenarios": [
+        "commute",
+        "crossBorder"
+      ],
+      "geo": {
+        "scope": "hongKongMacau",
+        "cities": [
+          "香港"
+        ],
+        "regionLabel": "中国香港 Apple 钱包八达通充值",
+        "hotspots": []
+      },
+      "validFrom": "2026-12-24",
+      "validUntil": "2027-02-14",
+      "applicableCards": [
+        "中国大陆发行的银联卡（含借记卡与信用卡）"
+      ],
+      "requiresEnrollment": false,
+      "enrollmentHint": null,
+      "termsSummary": "需在 iPhone 或 Apple Watch 设置中将中国大陆发行的银联卡设为默认卡并通过 Apple 钱包充值（不含旅客八达通 App），名额有限先到先得，以银联国际官方页面为准。",
+      "sourceName": "银联国际官网",
+      "sourceUrl": "https://www.unionpayintl.com/cardholderServ/serviceCenter/merchant/1262320294218?type=1",
+      "verifiedAt": "2026-12-31"
+    },
+    {
       "id": "unionpay-hk-uplan-cashback-5pct",
       "institution": "unionpay",
       "title": "银联优计划香港商户笔笔返现5%",
@@ -1960,7 +2476,7 @@
       "id": "unionpay-pw-2d788fa658",
       "institution": "unionpay",
       "title": "2027年初香港地区内卡移动支付8折立减",
-      "subtitle": "2027年初香港地区内卡移动支付8折立减",
+      "subtitle": "香港全境线下商户 活动用户使用银联二维码及银联手机 Pay 在香港线下商户消费，可享 8 折 5 元（港币）封顶的立减优惠，单卡单月最多可享 2 次优惠。",
       "benefit": {
         "kind": "cashback",
         "thresholdCny": 0,
@@ -1978,54 +2494,89 @@
         "regionLabel": "中国香港及指定商户",
         "hotspots": []
       },
-      "validFrom": "2026-12-31",
-      "validUntil": "2027-01-30",
+      "validFrom": "2027-01-01",
+      "validUntil": "2027-03-31",
       "applicableCards": [
-        "银联信用卡（62开头）"
+        "银联卡"
       ],
       "requiresEnrollment": false,
       "enrollmentHint": null,
-      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
+      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；名额、适用商户与细则以官方活动页为准。",
       "sourceName": "中国银联（自动抓取）",
       "sourceUrl": "https://www.unionpayintl.com/cardholderServ/serviceCenter/merchant/1271519734114?type=1",
       "verifiedAt": "2026-12-31"
     },
     {
-      "id": "unionpay-pw-8c4ba4c369",
+      "id": "unionpay-pw-34b2731cd8",
       "institution": "unionpay",
-      "title": "乐天网上免税店优惠券活动",
-      "subtitle": "乐天网上免税店优惠券活动",
+      "title": "【香港地区】指定方式支付的士或云闪付Call 车车费 立减5港元",
+      "subtitle": "于 2027 年 1 月 1 日至 7 月 31 日期间 ， 银联持卡人使用银联手机 Pay 或银联二维码 成功 支付 市区 / 新界 / 大屿山的士车 费，或以云闪付 App 指定应用程 序 Call 车，立减港币 5 元 。 重要事项 / 备注： · 每卡每日可享优惠 1 次",
       "benefit": {
         "kind": "perk",
-        "summary": "官方优惠"
+        "summary": "立减HK$5"
       },
       "scenarios": [
+        "commute",
         "ecommerce",
         "crossBorder"
       ],
       "geo": {
-        "scope": "onlineGlobal",
-        "cities": [],
-        "regionLabel": "境外及全球合作商户",
+        "scope": "hongKongMacau",
+        "cities": [
+          "香港"
+        ],
+        "regionLabel": "中国香港及指定商户",
         "hotspots": []
       },
-      "validFrom": "2026-12-31",
-      "validUntil": "2027-01-30",
+      "validFrom": "2027-01-01",
+      "validUntil": "2027-07-31",
       "applicableCards": [
-        "银联信用卡（62开头）"
+        "银联手机Pay或银联二维码"
       ],
       "requiresEnrollment": false,
       "enrollmentHint": null,
-      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
+      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；名额、适用商户与细则以官方活动页为准。",
       "sourceName": "中国银联（自动抓取）",
-      "sourceUrl": "https://www.unionpayintl.com/cardholderServ/serviceCenter/merchant/1270711991934?type=1",
+      "sourceUrl": "https://www.unionpayintl.com/cardholderServ/serviceCenter/merchant/1269441009754?type=1",
       "verifiedAt": "2026-12-31"
     },
     {
-      "id": "unionpay-pw-b844fc3e4a",
+      "id": "unionpay-pw-593184e6ab",
       "institution": "unionpay",
-      "title": "Oliveyoung 新年立减活动",
-      "subtitle": "Oliveyoung 新年立减活动",
+      "title": "【香港地区】银联 • 景福珠宝即时回赠优惠",
+      "subtitle": "凭银联卡于景福珠宝及 masterpiece by king fook 指定分店购买珠宝产品、足金首饰或摆件，即享 1.5% 即时回赠优惠 * 。 * 不适用于购买金条、金粒、企业礼品、特别折扣货品、维修消费、指定活动之消费及景福金会供款。 详情请浏览： http://www.u",
+      "benefit": {
+        "kind": "perk",
+        "summary": "官方优惠"
+      },
+      "scenarios": [
+        "crossBorder"
+      ],
+      "geo": {
+        "scope": "hongKongMacau",
+        "cities": [
+          "香港"
+        ],
+        "regionLabel": "中国香港及指定商户",
+        "hotspots": []
+      },
+      "validFrom": "2027-01-01",
+      "validUntil": "2027-12-31",
+      "applicableCards": [
+        "银联卡"
+      ],
+      "requiresEnrollment": false,
+      "enrollmentHint": null,
+      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；名额、适用商户与细则以官方活动页为准。",
+      "sourceName": "中国银联（自动抓取）",
+      "sourceUrl": "https://www.unionpayintl.com/cardholderServ/serviceCenter/merchant/1269232317176?type=1",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "unionpay-pw-73a53eb421",
+      "institution": "unionpay",
+      "title": "银联支付享东航升舱优惠（限新加坡始发航班）",
+      "subtitle": "中国东方航空 活动期间，乘坐东航或上航实际承运的新加坡始发至中国大陆指定直达 / 经停航班，并持有效客票的旅客，如符合升舱条件（新加坡机场现场开放值机后相应舱位有空余座位），可前往新加坡樟宜机场东航值机柜台或营业部售票柜台购买地面升舱产品，使用银联卡支付即可享受优惠升舱价格，最高",
       "benefit": {
         "kind": "perk",
         "summary": "官方优惠"
@@ -2034,58 +2585,62 @@
         "ecommerce"
       ],
       "geo": {
-        "scope": "nationwideMainland",
-        "cities": [],
-        "regionLabel": "全国适用渠道（以官方为准）",
+        "scope": "hongKongMacau",
+        "cities": [
+          "香港"
+        ],
+        "regionLabel": "中国香港及指定商户",
         "hotspots": []
       },
-      "validFrom": "2026-12-31",
-      "validUntil": "2027-01-30",
+      "validFrom": "2027-01-01",
+      "validUntil": "2027-12-31",
       "applicableCards": [
-        "银联信用卡（62开头）"
+        "所有银联卡（卡号以62开头）"
       ],
       "requiresEnrollment": false,
       "enrollmentHint": null,
-      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
+      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；名额、适用商户与细则以官方活动页为准。",
       "sourceName": "中国银联（自动抓取）",
-      "sourceUrl": "https://www.unionpayintl.com/cardholderServ/serviceCenter/merchant/1271416533129?type=1",
-      "verifiedAt": "2026-12-31"
-    },
-    {
-      "id": "unionpay-pw-d12f5d7d03",
-      "institution": "unionpay",
-      "title": "携程全球购银联支付额外高额返现（1月）",
-      "subtitle": "携程全球购银联支付额外高额返现（1月）",
-      "benefit": {
-        "kind": "perk",
-        "summary": "官方优惠"
-      },
-      "scenarios": [
-        "ecommerce"
-      ],
-      "geo": {
-        "scope": "onlineGlobal",
-        "cities": [],
-        "regionLabel": "境外及全球合作商户",
-        "hotspots": []
-      },
-      "validFrom": "2026-12-31",
-      "validUntil": "2027-01-30",
-      "applicableCards": [
-        "银联信用卡（62开头）"
-      ],
-      "requiresEnrollment": false,
-      "enrollmentHint": null,
-      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
-      "sourceName": "中国银联（自动抓取）",
-      "sourceUrl": "https://www.unionpayintl.com/cardholderServ/serviceCenter/merchant/12724428110279?type=1",
+      "sourceUrl": "https://www.unionpayintl.com/cardholderServ/serviceCenter/merchant/12728452811008?type=1",
       "verifiedAt": "2026-12-31"
     },
     {
       "id": "unionpay-pw-d589a625d0",
       "institution": "unionpay",
       "title": "招行银联指定高端信用卡笔笔1%返现",
-      "subtitle": "招行银联指定高端信用卡笔笔1%返现",
+      "subtitle": "香港屈臣氏 成功报名后，在活动有效期内，刷招商银行钻石信用卡、自由人生白金信用卡享境外消费笔笔 1% 返现，每卡每自然月最高可享 1000 元人民币返现奖励。 * 单笔消费最低须满 1 元人民币",
+      "benefit": {
+        "kind": "perk",
+        "summary": "官方优惠"
+      },
+      "scenarios": [
+        "crossBorder"
+      ],
+      "geo": {
+        "scope": "hongKongMacau",
+        "cities": [
+          "香港"
+        ],
+        "regionLabel": "中国香港及指定商户",
+        "hotspots": []
+      },
+      "validFrom": "2027-01-01",
+      "validUntil": "2027-03-31",
+      "applicableCards": [
+        "招商银行钻石信用卡、自由人生白金信用卡"
+      ],
+      "requiresEnrollment": true,
+      "enrollmentHint": "请点击下方按钮前往官方活动页查看是否需提前登记。",
+      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；名额、适用商户与细则以官方活动页为准。",
+      "sourceName": "中国银联（自动抓取）",
+      "sourceUrl": "https://www.unionpayintl.com/cardholderServ/serviceCenter/merchant/126629041518?type=1",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "unionpay-pw-eef2e66ed8",
+      "institution": "unionpay",
+      "title": "港澳地区7-Eleven即减HK$/MOP15",
+      "subtitle": "银联卡持卡人凭银联手机 Pay （包括 Apple Pay 、 Samsung Pay 及 Huawei Pay 等）在港澳地区 7-Eleven 参与门店消费满额可享以下即减优惠： 单一消费满 HK$/MOP 100 立减 HK$/MOP 15 （请先登记后享用优惠） 推广期：",
       "benefit": {
         "kind": "perk",
         "summary": "官方优惠"
@@ -2094,28 +2649,63 @@
         "ecommerce"
       ],
       "geo": {
-        "scope": "nationwideMainland",
-        "cities": [],
-        "regionLabel": "全国适用渠道（以官方为准）",
+        "scope": "hongKongMacau",
+        "cities": [
+          "香港"
+        ],
+        "regionLabel": "中国香港及指定商户",
         "hotspots": []
       },
       "validFrom": "2026-12-31",
-      "validUntil": "2027-01-30",
+      "validUntil": "2027-01-07",
       "applicableCards": [
-        "银联信用卡（62开头）"
+        "所有银联卡"
+      ],
+      "requiresEnrollment": true,
+      "enrollmentHint": "请点击下方按钮前往官方活动页查看是否需提前登记。",
+      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；名额、适用商户与细则以官方活动页为准。",
+      "sourceName": "中国银联（自动抓取）",
+      "sourceUrl": "https://www.unionpayintl.com/cardholderServ/serviceCenter/merchant/1272927436134?type=1",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "unionpay-pw-f4b9b92111",
+      "institution": "unionpay",
+      "title": "银联尊享香港崇光百货超过HK$1,500即减优惠",
+      "subtitle": "香港祟光百货 推广期：2027年1月4日至3月2日 参与门店：崇光铜锣湾店及崇光启德店 持卡人凭中国境内发行的银联卡透过实体卡插卡、或绑定银联手机 Pay 及银联二维码于各楼层指定收银处签账满指定金额，即享以下立减优惠： 优惠 单一签账满(HK$) 即减金额(HK$) 1 2,2",
+      "benefit": {
+        "kind": "perk",
+        "summary": "官方优惠"
+      },
+      "scenarios": [
+        "supermarket",
+        "crossBorder"
+      ],
+      "geo": {
+        "scope": "hongKongMacau",
+        "cities": [
+          "香港"
+        ],
+        "regionLabel": "中国香港及指定商户",
+        "hotspots": []
+      },
+      "validFrom": "2027-01-04",
+      "validUntil": "2027-03-02",
+      "applicableCards": [
+        "中国大陆发行的银联卡（含借记卡与信用卡）"
       ],
       "requiresEnrollment": false,
       "enrollmentHint": null,
-      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
+      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；名额、适用商户与细则以官方活动页为准。",
       "sourceName": "中国银联（自动抓取）",
-      "sourceUrl": "https://www.unionpayintl.com/cardholderServ/serviceCenter/merchant/126629041518?type=1",
+      "sourceUrl": "https://www.unionpayintl.com/cardholderServ/serviceCenter/merchant/12699503583?type=1",
       "verifiedAt": "2026-12-31"
     },
     {
       "id": "unionpay-pw-f99168f9f4",
       "institution": "unionpay",
       "title": "Trip.com全球购银联付款回赠活动（1月）",
-      "subtitle": "Trip.com全球购银联付款回赠活动（1月）",
+      "subtitle": "Trip.com全球购回赠 活动时间： 2027 年 1 月 1 日 00:00:00 至 2027 年 1 月 31 日 23:59:59 (GMT+8) ，包括首尾两日（下称「活动期间」）。 参与用户： Trip.com 注册用户（下称「用户」及「您」）。 活动期间，在 Tr",
       "benefit": {
         "kind": "perk",
         "summary": "官方优惠"
@@ -2124,19 +2714,21 @@
         "hotelTravel"
       ],
       "geo": {
-        "scope": "onlineGlobal",
-        "cities": [],
-        "regionLabel": "境外及全球合作商户",
+        "scope": "hongKongMacau",
+        "cities": [
+          "香港"
+        ],
+        "regionLabel": "中国香港及指定商户",
         "hotspots": []
       },
-      "validFrom": "2026-12-31",
-      "validUntil": "2027-01-30",
+      "validFrom": "2027-01-01",
+      "validUntil": "2027-01-31",
       "applicableCards": [
-        "银联信用卡（62开头）"
+        "中国境外（含港澳台地区）发行的银联卡（卡号以62开头）"
       ],
       "requiresEnrollment": false,
       "enrollmentHint": null,
-      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
+      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；名额、适用商户与细则以官方活动页为准。",
       "sourceName": "中国银联（自动抓取）",
       "sourceUrl": "https://www.unionpayintl.com/cardholderServ/serviceCenter/merchant/12721447810932?type=1",
       "verifiedAt": "2026-12-31"

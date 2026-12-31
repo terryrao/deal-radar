@@ -421,5 +421,75 @@
     "tier": "standard",
     "aliases": ["汇丰Visa金卡", "汇丰Visa普卡"],
     "keywords": ["金卡", "普通卡"]
+  },
+  {
+    "id": "boc-unionpay-debit",
+    "bank": "boc",
+    "network": "unionpay",
+    "name": "中国银行长城银联借记卡",
+    "tier": "standard",
+    "cardType": "debit",
+    "aliases": ["中行借记卡", "中行银联借记卡", "中国银行借记卡", "中行储蓄卡", "长城借记卡"],
+    "keywords": ["借记卡", "储蓄卡", "长城借记"]
+  },
+  {
+    "id": "boc-crossborder-debit-mc",
+    "bank": "boc",
+    "network": "mastercard",
+    "name": "中行长城跨境通国际借记卡（万事达）",
+    "tier": "standard",
+    "cardType": "debit",
+    "aliases": ["中行跨境通", "跨境通借记卡", "中行跨境通借记卡"],
+    "keywords": ["跨境通", "借记卡"]
+  },
+  {
+    "id": "boc-crossborder-debit-visa",
+    "bank": "boc",
+    "network": "visa",
+    "name": "中行长城跨境通国际借记卡（Visa）",
+    "tier": "standard",
+    "cardType": "debit",
+    "aliases": ["跨境通Visa", "中行跨境通Visa"],
+    "keywords": ["跨境通", "借记卡"]
+  },
+  {
+    "id": "cmb-unionpay-debit",
+    "bank": "cmb",
+    "network": "unionpay",
+    "name": "招商银行一卡通银联借记卡",
+    "tier": "standard",
+    "cardType": "debit",
+    "aliases": ["招行一卡通", "招行借记卡", "招商银行借记卡", "招行储蓄卡"],
+    "keywords": ["一卡通", "借记卡", "储蓄卡"]
+  },
+  {
+    "id": "cmbc-unionpay-debit",
+    "bank": "cmbc",
+    "network": "unionpay",
+    "name": "民生银行银联借记卡",
+    "tier": "standard",
+    "cardType": "debit",
+    "aliases": ["民生借记卡", "民生银行借记卡", "民生储蓄卡"],
+    "keywords": ["借记卡", "储蓄卡"]
+  },
+  {
+    "id": "hsbc-hk-unionpay-debit",
+    "bank": "hsbc_hk",
+    "network": "unionpay",
+    "name": "香港汇丰银联自动柜员机卡 / 扣账卡",
+    "tier": "standard",
+    "cardType": "debit",
+    "aliases": ["汇丰提款卡", "汇丰银联借记卡", "汇丰扣账卡", "香港汇丰借记卡"],
+    "keywords": ["提款卡", "扣账卡", "借记卡"]
+  },
+  {
+    "id": "hsbc-hk-mc-debit",
+    "bank": "hsbc_hk",
+    "network": "mastercard",
+    "name": "香港汇丰万事达卡扣账卡（蓝狮子）",
+    "tier": "standard",
+    "cardType": "debit",
+    "aliases": ["汇丰蓝狮子", "蓝狮子", "汇丰万事达扣账卡", "HSBC Mastercard Debit"],
+    "keywords": ["蓝狮子", "扣账卡", "借记卡"]
   }
 ]

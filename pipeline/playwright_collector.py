@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import hashlib
+import html as html_lib
 import json
 import re
 import sys
@@ -38,6 +39,33 @@ from update_catalog import (  # noqa: E402
 
 DEFAULT_SNAPSHOT_OUTPUT = REPO_ROOT / "data" / "playwright-snapshot.json"
 MAX_DEALS_PER_SOURCE = 6
+MAX_DEALS_BY_SOURCE = {"unionpay": 10, "octopus": 8}
+
+UNSUPPORTED_BANK_MARKERS = (
+    "广发",
+    "工行",
+    "工商银行",
+    "农行",
+    "农业银行",
+    "中信",
+    "建行",
+    "建设银行",
+    "交行",
+    "交通银行",
+    "浦发",
+    "兴业",
+    "光大",
+    "平安",
+    "邮储",
+    "citi",
+    "大新",
+    "dah-sing",
+    "渣打",
+    "东亚",
+    "恒生",
+    "星展",
+    "安信",
+)
 
 SOFT_404_MARKERS = (
     "页面没有找到",
@@ -99,6 +127,8 @@ PROMO_SIGNAL_KEYWORDS = (
 DATE_FULL_RE = re.compile(r"(\d{4})\s*[年\-/\.]\s*(\d{1,2})\s*[月\-/\.]\s*(\d{1,2})\s*日?")
 MANJIAN_RE = re.compile(r"满\s*(?:人民币|RMB|￥|¥)?\s*(\d+(?:\.\d+)?)\s*(?:元)?\s*(?:立)?减\s*(?:最高)?\s*(?:人民币|RMB|￥|¥)?\s*(\d+(?:\.\d+)?)")
 FOREIGN_MANJIAN_RE = re.compile(r"满\s*([A-Z\$¥￥]{1,3}\d+(?:\.\d+)?)\s*(?:即可)?(?:立)?减\s*([A-Z\$¥￥]{1,3}\d+(?:\.\d+)?)")
+HK_DISCOUNT_RE = re.compile(r"(?:立减|即减|减)\s*(?:HK\$|MOP\$?/?|港元)?\s*(?:HK\$|MOP\$?|\$)?\s*(\d[\d,]*)(?:\s*港元)?")
+HK_REBATE_RE = re.compile(r"(?:回赠|可享|享高达|可赚|赚高达|赏高达)\s*(?:高达)?\s*(?:HK\$|\$)\s*(\d[\d,]*)")
 CASHBACK_PCT_RE = re.compile(r"(?:返现|回赠|返利|立减)[^\d]{0,4}(\d+(?:\.\d+)?)\s*%")
 DISCOUNT_FOLD_RE = re.compile(r"(\d(?:\.\d)?|九|八|七|六|五|95|85|88)\s*折")
 MAX_CAP_RE = re.compile(r"(?:最高|高达|至高)[^\d]{0,6}(?:人民币|RMB|￥|¥|\$)?\s*(\d[\d,]*(?:\.\d+)?)")
@@ -120,6 +150,11 @@ def detect_waf_or_login(status: int | None, title: str, body_text: str) -> bool:
 
 def detect_broken_spa(api_5xx_count: int, skeleton_count: int, visible_text_len: int) -> bool:
     return (api_5xx_count > 0 and (skeleton_count >= 10 or visible_text_len < 300)) or visible_text_len < 40
+
+
+def is_unsupported_bank_promo(title: str, subtitle: str = "") -> bool:
+    combined = f"{title} {subtitle}".lower()
+    return any(marker.lower() in combined for marker in UNSUPPORTED_BANK_MARKERS)
 
 
 def is_promotional_item(title: str, subtitle: str, url: str) -> bool:
@@ -155,6 +190,16 @@ def extract_benefit_from_text(text: str) -> dict[str, Any]:
             "kind": "perk",
             "summary": f"满{fm.group(1)}减{fm.group(2)}",
         }
+
+    if any(token in text for token in ("HK$", "港元", "MOP")):
+        hdm = HK_DISCOUNT_RE.search(text)
+        if hdm:
+            return {"kind": "perk", "summary": f"立减HK${hdm.group(1)}"}
+
+    if "奖赏钱" not in text:
+        hrm = HK_REBATE_RE.search(text)
+        if hrm:
+            return {"kind": "perk", "summary": f"回赠HK${hrm.group(1)}"}
 
     cm = CASHBACK_PCT_RE.search(text)
     if cm:
@@ -260,10 +305,10 @@ def infer_scenarios(text: str, categories: list[str] | None = None) -> list[str]
         ("dining", ("餐饮", "美馔", "餐厅", "午餐", "晚餐", "自助", "美食", "dining", "food")),
         ("coffeeTea", ("咖啡", "茶饮", "下午茶", "星巴克", "瑞幸")),
         ("supermarket", ("超市", "商超", "山姆", "百货", "购物", "shopping", "零售", "百佳", "万宁")),
-        ("commute", ("充电", "加油", "石油", "地铁", "公交", "打车", "出行", "车车", "停车")),
+        ("commute", ("充电", "加油", "石油", "地铁", "公交", "打车", "出行", "车车", "停车", "八达通", "的士", "计程车", "巴士")),
         ("hotelTravel", ("酒店", "度假", "旅游", "机票", "航司", "贵宾室", "水疗", "gha", "trip", "travel", "乐游")),
         ("ecommerce", ("网上", "线上", "电商", "网购", "app", "海淘")),
-        ("crossBorder", ("境外", "海外", "香港", "澳门", "日本", "大阪", "澳洲", "墨尔本", "免税", "外币", "跨境")),
+        ("crossBorder", ("境外", "海外", "香港", "澳门", "日本", "大阪", "澳洲", "墨尔本", "免税", "外币", "跨境", "八达通")),
         ("entertainment", ("影票", "电影", "娱乐", "演出", "视频会员", "entertainment")),
     ]
     for scenario, keywords in rules:
@@ -274,6 +319,13 @@ def infer_scenarios(text: str, categories: list[str] | None = None) -> list[str]
 
 def infer_geo(text: str, institution: str, locations: list[str] | None = None) -> dict[str, Any]:
     blob = f"{text} {' '.join(locations or [])}".lower()
+    if institution == "octopus":
+        return {
+            "scope": "hongKongMacau",
+            "cities": ["香港"],
+            "regionLabel": "中国香港八达通适用渠道",
+            "hotspots": [],
+        }
     if institution == "hsbc_hk" or any(k in blob for k in ("香港", "澳门", "hong kong", "macau", "tsim sha tsui", "central")):
         return {
             "scope": "hongKongMacau",
@@ -334,6 +386,8 @@ def infer_applicable_cards(
         return ["中国银行境内发行信用卡"]
     if institution == "unionpay":
         return ["银联信用卡（62开头）"]
+    if institution == "octopus":
+        return ["香港八达通 / 手机八达通（不限发卡行）"]
     return [f"{display_name}合资格信用卡"]
 
 
@@ -354,7 +408,14 @@ def normalize_raw_item_to_deal(
         return None
 
     combined = f"{title} {subtitle}"
-    valid_from, valid_until, explicit_date = extract_validity_window(combined, reference_date)
+    raw_from = parse_iso_date(raw.get("validFrom"))
+    raw_until = parse_iso_date(raw.get("validUntil"))
+    if raw_from and raw_until and raw_until >= raw_from:
+        valid_from = raw_from.isoformat()
+        valid_until = raw_until.isoformat()
+        explicit_date = True
+    else:
+        valid_from, valid_until, explicit_date = extract_validity_window(combined, reference_date)
     if dt.date.fromisoformat(valid_until) < reference_date:
         return None
 
@@ -624,13 +685,214 @@ def _extract_generic(page: Any, source: dict[str, Any]) -> list[dict[str, Any]]:
     )
 
 
+def _strip_html(value: str) -> str:
+    text = re.sub(r"<[^>]+>", " ", value or "")
+    text = html_lib.unescape(text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def _ms_to_shanghai_date(ms_value: Any) -> str | None:
+    if not isinstance(ms_value, (int, float)) or isinstance(ms_value, bool):
+        return None
+    try:
+        return dt.datetime.fromtimestamp(ms_value / 1000.0, SHANGHAI_TZ).date().isoformat()
+    except (ValueError, OSError, OverflowError):
+        return None
+
+
+def _fetch_unionpay_api_items(
+    referer_url: str,
+    params: dict[str, str],
+) -> list[dict[str, Any]]:
+    api_url = "https://www.unionpayintl.com/cardholderServ/serviceCenter/merchant/getNextPageMerchant"
+    data = urllib.parse.urlencode(params).encode("utf-8")
+    req = urllib.request.Request(
+        api_url,
+        data=data,
+        headers={
+            "User-Agent": "Mozilla/5.0",
+            "Content-Type": "application/x-www-form-urlencoded",
+            "Referer": referer_url,
+        },
+    )
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        payload = json.loads(resp.read().decode("utf-8", errors="replace"))
+    obj_list = payload.get("objList")
+    return obj_list if isinstance(obj_list, list) else []
+
+
+def _normalize_unionpay_api_record(it: dict[str, Any], force_hk: bool) -> dict[str, Any] | None:
+    item_id = it.get("id")
+    if not item_id:
+        return None
+    merchant = str(it.get("merchantName") or "").strip()
+    title = str(it.get("offerTitle") or merchant).strip()
+    intro = str(it.get("applicableCardsIntro") or "").strip()
+    if not title or is_unsupported_bank_promo(title, intro):
+        return None
+    content = _strip_html(str(it.get("offerContent") or ""))
+    subtitle = f"{merchant} {content}".strip() if merchant and merchant not in content else content
+    subtitle = subtitle[:140]
+    url = f"https://www.unionpayintl.com/cardholderServ/serviceCenter/merchant/{item_id}?type=1"
+
+    card_types: list[str] | None = None
+    if intro:
+        if any(k in intro for k in ("中国大陆", "境内发行")) and "银联卡" in intro and "信用卡" not in intro:
+            card_types = ["中国大陆发行的银联卡（含借记卡与信用卡）"]
+        else:
+            card_types = [intro[:48]]
+
+    locations = ["香港"] if (force_hk or "香港" in title or "八达通" in title or "八达通" in merchant) else []
+    record: dict[str, Any] = {
+        "title": title,
+        "subtitle": subtitle,
+        "url": url,
+        "locations": locations,
+    }
+    if card_types:
+        record["cardTypes"] = card_types
+    vf = _ms_to_shanghai_date(it.get("startTime"))
+    vu = _ms_to_shanghai_date(it.get("endTime"))
+    if vf and vu and vu >= vf:
+        record["validFrom"] = vf
+        record["validUntil"] = vu
+    return record
+
+
+def _extract_unionpay(page: Any, source: dict[str, Any]) -> list[dict[str, Any]]:
+    homepage_items = _extract_generic(page, source)
+
+    octopus_items: list[dict[str, Any]] = []
+    hk_items: list[dict[str, Any]] = []
+    queries = [
+        ({"language": "cn", "offerFlag": "1", "status": "1", "page": "1", "pageSize": "10", "keyWord": "八达通"}, True, octopus_items),
+        ({"language": "cn", "offerFlag": "1", "status": "1", "page": "1", "pageSize": "10", "countryId": "1006040"}, True, hk_items),
+    ]
+    for params, force_hk, bucket in queries:
+        try:
+            records = _fetch_unionpay_api_items(source["crawlUrl"], params)
+        except Exception:
+            continue
+        for rec in records:
+            norm = _normalize_unionpay_api_record(rec, force_hk=force_hk)
+            if norm is not None:
+                bucket.append(norm)
+
+    # Order: Octopus offers first, then HK offers, then homepage fallback.
+    octopus_priority: list[dict[str, Any]] = []
+    octopus_other: list[dict[str, Any]] = []
+    for item in octopus_items:
+        blob = f"{item['title']} {item['subtitle']}"
+        if "八达通" in blob:
+            octopus_priority.append(item)
+        else:
+            octopus_other.append(item)
+
+    merged: list[dict[str, Any]] = []
+    seen_urls: set[str] = set()
+    for item in (*octopus_priority, *hk_items, *octopus_other, *homepage_items):
+        url = str(item.get("url") or "")
+        if not url or url in seen_urls:
+            continue
+        seen_urls.add(url)
+        merged.append(item)
+    return merged
+
+
+def _extract_octopus(page: Any, source: dict[str, Any]) -> list[dict[str, Any]]:
+    api_5xx_count = 0
+
+    def on_response(resp: Any) -> None:
+        nonlocal api_5xx_count
+        if resp.status >= 500:
+            api_5xx_count += 1
+
+    page.on("response", on_response)
+    try:
+        resp = page.goto(source["crawlUrl"], wait_until="domcontentloaded", timeout=25000)
+        try:
+            page.wait_for_load_state("networkidle", timeout=10000)
+        except Exception:
+            pass
+        page.wait_for_timeout(1200)
+        status = resp.status if resp else None
+        title = page.title() or ""
+        body = page.evaluate("() => document.body?.innerText || ''")
+        skeleton_count = page.evaluate(
+            "() => document.querySelectorAll('[class*=\"skeleton\"]').length"
+        )
+        visible_text_len = page.evaluate(
+            "() => (document.body?.innerText || '').trim().length"
+        )
+    finally:
+        try:
+            page.remove_listener("response", on_response)
+        except Exception:
+            pass
+
+    if status in (404, 410) or detect_soft_404(title, body):
+        raise RuntimeError("BROKEN_LINK")
+    if detect_waf_or_login(status, title, body):
+        raise RuntimeError("BLOCKED_WAF")
+    if detect_broken_spa(api_5xx_count, skeleton_count, visible_text_len):
+        raise RuntimeError("BROKEN_LINK")
+
+    raw_cards = page.evaluate(
+        """() => {
+          const out = [];
+          const seen = new Set();
+          const selector = 'a[href*="app.octopus.com.hk/reward/promotion"], a[href*="/latest-promotions/"], a[href*="promotionRegRefCode="]';
+          for (const a of document.querySelectorAll(selector)) {
+            const href = a.href || '';
+            if (!href.startsWith('https://') || href.includes('/latest-promotions/index.html') || seen.has(href)) continue;
+            const card = a.closest('div[class*="card"], div[class*="promo"], div[class*="item"], li, article') || a.parentElement || a;
+            const rawText = (card.innerText || a.innerText || '').replace(/\\s+/g, ' ').trim();
+            if (rawText.length < 6 || rawText.length > 260) continue;
+            seen.add(href);
+            out.push({ rawText, url: href });
+          }
+          return out;
+        }"""
+    )
+
+    items: list[dict[str, Any]] = []
+    for card in raw_cards:
+        raw_text = re.sub(r"\s*详情\s*$", "", str(card.get("rawText") or "")).strip()
+        url = str(card.get("url") or "").strip()
+        if not raw_text or "已完结" in raw_text or "已结束" in raw_text:
+            continue
+        if is_unsupported_bank_promo(raw_text, url):
+            continue
+        if "汇丰" in raw_text:
+            card_types = ["香港汇丰信用卡"]
+        elif "中银" in raw_text:
+            card_types = ["中银香港信用卡（BOCHK）"]
+        elif "银联" in raw_text:
+            card_types = ["八达通银联卡 / 银联卡（含借记卡）"]
+        else:
+            card_types = ["香港八达通 / 手机八达通（不限发卡行）"]
+
+        items.append(
+            {
+                "title": raw_text[:72],
+                "subtitle": raw_text[:140],
+                "url": url,
+                "locations": ["香港"],
+                "categories": ["commute", "crossBorder"],
+                "cardTypes": card_types,
+            }
+        )
+    return items
+
+
 EXTRACTORS = {
     "hsbc_hk": _extract_hsbc_hk,
     "visa": _extract_visa,
     "cmbc": _extract_cmbc,
     "cmb": _extract_cmb,
     "boc": _extract_generic,
-    "unionpay": _extract_generic,
+    "unionpay": _extract_unionpay,
+    "octopus": _extract_octopus,
 }
 
 
@@ -721,13 +983,14 @@ def collect_snapshot(
             except Exception:
                 fetch_status = "network_unavailable"
 
+            max_deals = MAX_DEALS_BY_SOURCE.get(inst, MAX_DEALS_PER_SOURCE)
             per_source_deals: list[dict[str, Any]] = []
             for raw_item in raw_items:
                 deal = normalize_raw_item_to_deal(raw_item, source, reference_date)
                 if deal is None:
                     continue
                 per_source_deals.append(deal)
-                if len(per_source_deals) >= MAX_DEALS_PER_SOURCE:
+                if len(per_source_deals) >= max_deals:
                     break
 
             collected_deals.extend(per_source_deals)

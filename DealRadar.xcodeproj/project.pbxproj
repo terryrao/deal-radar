@@ -10,6 +10,7 @@
 		01E166DF6085AFF10711169F /* CatalogStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFEBCAE13C7BA6C18407B2C6 /* CatalogStore.swift */; };
 		051EE10C48FD6390E15D9B14 /* DealDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8DE3AB36B157225874589FD /* DealDetailView.swift */; };
 		10B545BF60798CF74FFE84C5 /* LocationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B16812D7B57D8C763D39B9DB /* LocationService.swift */; };
+		1BF3CDC66076B2AFF824F4E8 /* OctopusDealsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3753F07205CD96B4FF8FCF2 /* OctopusDealsView.swift */; };
 		1E566D9E31D89FADE83ECF93 /* BundledCatalog.json in Resources */ = {isa = PBXBuildFile; fileRef = AD05592B977320D34AB2D9AA /* BundledCatalog.json */; };
 		2361C90495D2A658BE18F902 /* ColorExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7F6EED082D21C886B700923 /* ColorExtensions.swift */; };
 		3CEDE5281928220B788D3C7B /* WalletView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7411D814D8AAE528979935A4 /* WalletView.swift */; };
@@ -43,6 +44,7 @@
 		B16812D7B57D8C763D39B9DB /* LocationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationService.swift; sourceTree = "<group>"; };
 		B6C36A2BF4465509AF0EFB32 /* DealRadar.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DealRadar.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		BFEBCAE13C7BA6C18407B2C6 /* CatalogStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogStore.swift; sourceTree = "<group>"; };
+		D3753F07205CD96B4FF8FCF2 /* OctopusDealsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OctopusDealsView.swift; sourceTree = "<group>"; };
 		D72BE86D318A2EA5991D66EA /* RadarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadarView.swift; sourceTree = "<group>"; };
 		DBD0E44F43D2A6DDFD43D9A7 /* CatalogService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogService.swift; sourceTree = "<group>"; };
 		E82E61A12EDE6FB134021218 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -142,6 +144,7 @@
 				66498F1EA7BDE3195891FF6B /* Components */,
 				E8DE3AB36B157225874589FD /* DealDetailView.swift */,
 				451C9953F7E8BE076AD5B713 /* InstitutionsView.swift */,
+				D3753F07205CD96B4FF8FCF2 /* OctopusDealsView.swift */,
 				D72BE86D318A2EA5991D66EA /* RadarView.swift */,
 				934BE7E22D7660C9478533C9 /* RegionDealsView.swift */,
 				6BBA863DBAE4B4B65E127026 /* RootTabView.swift */,
@@ -249,6 +252,7 @@
 				C9455235B5AE29CC8D19FFC8 /* SafariSheetView.swift in Sources */,
 				051EE10C48FD6390E15D9B14 /* DealDetailView.swift in Sources */,
 				C4E8E8815D140851037ABE2D /* InstitutionsView.swift in Sources */,
+				1BF3CDC66076B2AFF824F4E8 /* OctopusDealsView.swift in Sources */,
 				E4BC7AF367FE907D93551477 /* RadarView.swift in Sources */,
 				ECCF68D2038B6337BDC48584 /* RegionDealsView.swift in Sources */,
 				9D237B84D22ABAD392A2EB9F /* RootTabView.swift in Sources */,

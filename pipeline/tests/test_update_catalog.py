@@ -209,6 +209,22 @@ class UpdateCatalogTests(unittest.TestCase):
                 "name": "重复条目",
                 "tier": "standard",
             },
+            {
+                "id": "boc-debit-ok",
+                "bank": "boc",
+                "network": "unionpay",
+                "name": "中国银行长城银联借记卡",
+                "tier": "standard",
+                "cardType": "debit",
+            },
+            {
+                "id": "boc-debit-bad-type",
+                "bank": "boc",
+                "network": "unionpay",
+                "name": "非法卡类型",
+                "tier": "standard",
+                "cardType": "prepaid",
+            },
         ]
         catalog, report = update_catalog.build_catalog(
             make_sources_config(),
@@ -217,9 +233,35 @@ class UpdateCatalogTests(unittest.TestCase):
             card_presets=presets,
             offline=True,
         )
-        self.assertEqual([p["id"] for p in catalog["cardPresets"]], ["boc-second", "hsbc-first"])
-        self.assertEqual(report["cardPresetCount"], 2)
-        self.assertEqual(report["invalidCardPresetCount"], 2)
+        self.assertEqual([p["id"] for p in catalog["cardPresets"]], ["boc-second", "hsbc-first", "boc-debit-ok"])
+        self.assertEqual(catalog["cardPresets"][0]["cardType"], "credit")
+        self.assertEqual(catalog["cardPresets"][2]["cardType"], "debit")
+        self.assertEqual(report["cardPresetCount"], 3)
+        self.assertEqual(report["invalidCardPresetCount"], 3)
+
+    def test_octopus_institution_is_accepted(self) -> None:
+        cfg = {
+            "userAgent": "DealRadarTestBot/1.0",
+            "sources": [
+                {
+                    "institution": "octopus",
+                    "displayName": "香港八达通",
+                    "officialUrl": "https://www.octopus.com.hk/sc/consumer/latest-promotions/index.html",
+                    "robotsUrl": "https://www.octopus.com.hk/robots.txt",
+                    "allowedDomains": ["octopus.com.hk"],
+                    "channelType": "official_web_and_bulletin",
+                    "crawlDelaySeconds": 0,
+                }
+            ],
+        }
+        deal = make_deal(
+            "octopus-test-1",
+            institution="octopus",
+            source_url="https://www.octopus.com.hk/sc/consumer/latest-promotions/index.html",
+        )
+        catalog, report = update_catalog.build_catalog(cfg, [deal], dt.date(2026, 12, 31), offline=True)
+        self.assertEqual([d["id"] for d in catalog["deals"]], ["octopus-test-1"])
+        self.assertEqual(report["invalidRejectedCount"], 0)
 
     def test_playwright_snapshot_merges_deduplicates_and_tracks_broken_links(self) -> None:
         snapshot = {

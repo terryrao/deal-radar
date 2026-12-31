@@ -78,6 +78,17 @@
       "channelType": "official_web_and_bulletin",
       "crawlDelaySeconds": 3,
       "playwrightEnabled": true
+    },
+    {
+      "institution": "octopus",
+      "displayName": "香港八达通",
+      "officialUrl": "https://www.octopus.com.hk/sc/consumer/latest-promotions/index.html",
+      "crawlUrl": "https://www.octopus.com.hk/sc/consumer/latest-promotions/index.html",
+      "robotsUrl": "https://www.octopus.com.hk/robots.txt",
+      "allowedDomains": ["octopus.com.hk"],
+      "channelType": "official_web_and_bulletin",
+      "crawlDelaySeconds": 2,
+      "playwrightEnabled": true
     }
   ]
 }
