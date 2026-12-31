@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T01:19:39Z",
+  "generatedAt": "2026-12-31T02:12:08Z",
   "validForDate": "2026-12-31",
   "timezone": "Asia/Shanghai",
   "sources": [
@@ -9,9 +9,9 @@
       "displayName": "中国银联",
       "officialUrl": "https://www.unionpayintl.com/cn/servicesProducts/merchantOffers/",
       "channelType": "official_web_and_bulletin",
-      "fetchStatus": "verified_bulletin",
+      "fetchStatus": "network_unavailable",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T01:19:39Z",
+      "checkedAt": "2026-12-31T02:12:08Z",
       "activeDealCount": 4
     },
     {
@@ -19,9 +19,9 @@
       "displayName": "万事达卡",
       "officialUrl": "https://specials.priceless.com/zh-cn/homepage",
       "channelType": "official_web_and_bulletin",
-      "fetchStatus": "verified_bulletin",
+      "fetchStatus": "network_unavailable",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T01:19:39Z",
+      "checkedAt": "2026-12-31T02:12:08Z",
       "activeDealCount": 3
     },
     {
@@ -29,9 +29,9 @@
       "displayName": "Visa",
       "officialUrl": "https://www.visa.cn/pay-with-visa/promotions.html",
       "channelType": "official_web_and_bulletin",
-      "fetchStatus": "verified_bulletin",
+      "fetchStatus": "network_unavailable",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T01:19:39Z",
+      "checkedAt": "2026-12-31T02:12:08Z",
       "activeDealCount": 3
     },
     {
@@ -39,9 +39,9 @@
       "displayName": "中国银行",
       "officialUrl": "https://www.boc.cn/bcservice/bi3/bi32/",
       "channelType": "official_web_and_bulletin",
-      "fetchStatus": "verified_bulletin",
+      "fetchStatus": "live_fetched",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T01:19:39Z",
+      "checkedAt": "2026-12-31T02:12:08Z",
       "activeDealCount": 3
     },
     {
@@ -49,9 +49,9 @@
       "displayName": "招商银行",
       "officialUrl": "https://cc.cmbchina.com/",
       "channelType": "official_web_and_bulletin",
-      "fetchStatus": "verified_bulletin",
+      "fetchStatus": "live_fetched",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T01:19:39Z",
+      "checkedAt": "2026-12-31T02:12:08Z",
       "activeDealCount": 4
     },
     {
@@ -59,9 +59,9 @@
       "displayName": "民生银行",
       "officialUrl": "https://creditcard.cmbc.com.cn/",
       "channelType": "official_web_and_bulletin",
-      "fetchStatus": "verified_bulletin",
+      "fetchStatus": "live_fetched",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T01:19:39Z",
+      "checkedAt": "2026-12-31T02:12:08Z",
       "activeDealCount": 3
     },
     {
@@ -69,9 +69,9 @@
       "displayName": "香港汇丰银行",
       "officialUrl": "https://www.hsbc.com.hk/zh-cn/credit-cards/offers/",
       "channelType": "official_web_and_bulletin",
-      "fetchStatus": "verified_bulletin",
+      "fetchStatus": "live_fetched",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T01:19:39Z",
+      "checkedAt": "2026-12-31T02:12:08Z",
       "activeDealCount": 4
     }
   ],
