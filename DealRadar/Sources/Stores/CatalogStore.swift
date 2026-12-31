@@ -16,6 +16,7 @@ public final class CatalogStore {
     private let defaults: UserDefaults
     private let feedURLKey = "dealradar.feed.url"
     private let lastSyncKey = "dealradar.last.sync.timestamp"
+    private var activeRefreshTask: Task<Void, Never>?
 
     public init(service: CatalogService = CatalogService(), defaults: UserDefaults = .standard) {
         self.service = service
@@ -83,25 +84,53 @@ public final class CatalogStore {
     }
 
     public func refresh(force: Bool) async {
-        guard !isRefreshing else { return }
+        if let existing = activeRefreshTask {
+            await existing.value
+            return
+        }
+
+        let feedURL = feedURLString
         isRefreshing = true
         lastRefreshError = nil
-        defer { isRefreshing = false }
 
-        do {
-            let result = try await service.fetchRemoteCatalog(from: feedURLString, force: force)
-            loadState = .loaded(result.catalog, origin: result.origin)
-            droppedDealCount = result.droppedDealCount
-            let now = Date()
-            lastSyncDate = now
-            defaults.set(now.timeIntervalSince1970, forKey: lastSyncKey)
-        } catch {
-            lastRefreshError = error.localizedDescription
-            if currentCatalog == nil, let fallback = await service.loadBundledCatalog() {
-                loadState = .loaded(fallback.catalog, origin: .bundled)
-                droppedDealCount = fallback.droppedDealCount
+        let task = Task { @MainActor in
+            defer {
+                self.activeRefreshTask = nil
+                self.isRefreshing = false
+            }
+
+            do {
+                let result = try await self.service.fetchRemoteCatalog(from: feedURL, force: force)
+                self.loadState = .loaded(result.catalog, origin: result.origin)
+                self.droppedDealCount = result.droppedDealCount
+                let now = Date()
+                self.lastSyncDate = now
+                self.defaults.set(now.timeIntervalSince1970, forKey: self.lastSyncKey)
+            } catch {
+                if Self.isCancellation(error) {
+                    return
+                }
+                self.lastRefreshError = error.localizedDescription
+                if self.currentCatalog == nil, let fallback = await self.service.loadBundledCatalog() {
+                    self.loadState = .loaded(fallback.catalog, origin: .bundled)
+                    self.droppedDealCount = fallback.droppedDealCount
+                }
             }
         }
+
+        activeRefreshTask = task
+        await task.value
+    }
+
+    private static func isCancellation(_ error: Error) -> Bool {
+        if error is CancellationError {
+            return true
+        }
+        if let urlError = error as? URLError, urlError.code == .cancelled {
+            return true
+        }
+        let nsError = error as NSError
+        return nsError.domain == NSURLErrorDomain && nsError.code == NSURLErrorCancelled
     }
 
     public func saveFeedURL(_ newValue: String) {

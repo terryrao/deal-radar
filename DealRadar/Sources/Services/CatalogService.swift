@@ -43,10 +43,18 @@ public actor CatalogService {
     }
 
     public func loadInitialCatalog() -> CatalogFetchResult? {
-        if let cached = loadDiskCache() {
-            return cached
+        let cached = loadDiskCache()
+        let bundled = loadBundledCatalog()
+        switch (cached, bundled) {
+        case (let c?, let b?):
+            return c.catalog.generatedAt >= b.catalog.generatedAt ? c : b
+        case (let c?, nil):
+            return c
+        case (nil, let b?):
+            return b
+        case (nil, nil):
+            return nil
         }
-        return loadBundledCatalog()
     }
 
     public func loadBundledCatalog() -> CatalogFetchResult? {
