@@ -143,7 +143,7 @@ struct CatalogParserTests {
               "enrollmentHint": null,
               "termsSummary": "测试",
               "sourceName": "Visa",
-              "sourceUrl": "https://www.visa.cn/pay-with-visa/promotions.html",
+              "sourceUrl": "https://www.visa.cn/zh_cn/visa-offers-and-perks/",
               "verifiedAt": "2026-12-31"
             }
           ]

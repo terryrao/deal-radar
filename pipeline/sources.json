@@ -5,8 +5,8 @@
     {
       "institution": "unionpay",
       "displayName": "中国银联",
-      "officialUrl": "https://www.unionpayintl.com/cn/servicesProducts/merchantOffers/",
-      "robotsUrl": "https://www.unionpayintl.com/robots.txt",
+      "officialUrl": "https://marketing.unionpayintl.com/offer-promote/?language=zh",
+      "robotsUrl": "https://marketing.unionpayintl.com/robots.txt",
       "allowedDomains": ["unionpayintl.com", "unionpay.com"],
       "channelType": "official_web_and_bulletin",
       "crawlDelaySeconds": 2
@@ -23,7 +23,7 @@
     {
       "institution": "visa",
       "displayName": "Visa",
-      "officialUrl": "https://www.visa.cn/pay-with-visa/promotions.html",
+      "officialUrl": "https://www.visa.cn/zh_cn/visa-offers-and-perks/",
       "robotsUrl": "https://www.visa.cn/robots.txt",
       "allowedDomains": ["visa.cn", "visa.com.cn", "visa.com.hk"],
       "channelType": "official_web_and_bulletin",
@@ -32,7 +32,7 @@
     {
       "institution": "boc",
       "displayName": "中国银行",
-      "officialUrl": "https://www.boc.cn/bcservice/bi3/bi32/",
+      "officialUrl": "https://www.boc.cn/bcservice/bi3/",
       "robotsUrl": "https://www.boc.cn/robots.txt",
       "allowedDomains": ["boc.cn", "bankofchina.com"],
       "channelType": "official_web_and_bulletin",
@@ -59,8 +59,8 @@
     {
       "institution": "hsbc_hk",
       "displayName": "香港汇丰银行",
-      "officialUrl": "https://www.hsbc.com.hk/zh-cn/credit-cards/offers/",
-      "robotsUrl": "https://www.hsbc.com.hk/robots.txt",
+      "officialUrl": "https://www.redhotoffers.hsbc.com.hk/sc/",
+      "robotsUrl": "https://www.redhotoffers.hsbc.com.hk/robots.txt",
       "allowedDomains": ["hsbc.com.hk", "redhotoffers.hsbc.com.hk"],
       "channelType": "official_web_and_bulletin",
       "crawlDelaySeconds": 3

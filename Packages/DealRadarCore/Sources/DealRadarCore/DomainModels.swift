@@ -108,13 +108,13 @@ public enum Institution: String, Codable, Sendable, CaseIterable, Identifiable {
 
     public var officialHomeURL: URL {
         switch self {
-        case .unionpay: URL(string: "https://www.unionpayintl.com/cn/servicesProducts/merchantOffers/")!
+        case .unionpay: URL(string: "https://marketing.unionpayintl.com/offer-promote/?language=zh")!
         case .mastercard: URL(string: "https://specials.priceless.com/zh-cn/homepage")!
-        case .visa: URL(string: "https://www.visa.cn/pay-with-visa/promotions.html")!
-        case .boc: URL(string: "https://www.boc.cn/bcservice/bi3/bi32/")!
+        case .visa: URL(string: "https://www.visa.cn/zh_cn/visa-offers-and-perks/")!
+        case .boc: URL(string: "https://www.boc.cn/bcservice/bi3/")!
         case .cmb: URL(string: "https://cc.cmbchina.com/")!
         case .cmbc: URL(string: "https://creditcard.cmbc.com.cn/")!
-        case .hsbcHK: URL(string: "https://www.hsbc.com.hk/zh-cn/credit-cards/offers/")!
+        case .hsbcHK: URL(string: "https://www.redhotoffers.hsbc.com.hk/sc/")!
         }
     }
 }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T02:50:24Z",
+  "generatedAt": "2026-12-31T03:19:13Z",
   "referenceDate": "2026-12-31",
   "timezone": "Asia/Shanghai",
   "offline": true,
@@ -19,11 +19,11 @@
     {
       "institution": "unionpay",
       "displayName": "中国银联",
-      "officialUrl": "https://www.unionpayintl.com/cn/servicesProducts/merchantOffers/",
+      "officialUrl": "https://marketing.unionpayintl.com/offer-promote/?language=zh",
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "verified_bulletin",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T02:50:24Z",
+      "checkedAt": "2026-12-31T03:19:13Z",
       "activeDealCount": 4
     },
     {
@@ -33,27 +33,27 @@
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "verified_bulletin",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T02:50:24Z",
+      "checkedAt": "2026-12-31T03:19:13Z",
       "activeDealCount": 3
     },
     {
       "institution": "visa",
       "displayName": "Visa",
-      "officialUrl": "https://www.visa.cn/pay-with-visa/promotions.html",
+      "officialUrl": "https://www.visa.cn/zh_cn/visa-offers-and-perks/",
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "verified_bulletin",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T02:50:24Z",
+      "checkedAt": "2026-12-31T03:19:13Z",
       "activeDealCount": 3
     },
     {
       "institution": "boc",
       "displayName": "中国银行",
-      "officialUrl": "https://www.boc.cn/bcservice/bi3/bi32/",
+      "officialUrl": "https://www.boc.cn/bcservice/bi3/",
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "verified_bulletin",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T02:50:24Z",
+      "checkedAt": "2026-12-31T03:19:13Z",
       "activeDealCount": 3
     },
     {
@@ -63,7 +63,7 @@
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "verified_bulletin",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T02:50:24Z",
+      "checkedAt": "2026-12-31T03:19:13Z",
       "activeDealCount": 4
     },
     {
@@ -73,17 +73,17 @@
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "verified_bulletin",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T02:50:24Z",
+      "checkedAt": "2026-12-31T03:19:13Z",
       "activeDealCount": 3
     },
     {
       "institution": "hsbc_hk",
       "displayName": "香港汇丰银行",
-      "officialUrl": "https://www.hsbc.com.hk/zh-cn/credit-cards/offers/",
+      "officialUrl": "https://www.redhotoffers.hsbc.com.hk/sc/",
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "verified_bulletin",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T02:50:24Z",
+      "checkedAt": "2026-12-31T03:19:13Z",
       "activeDealCount": 4
     }
   ]

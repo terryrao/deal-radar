@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T02:50:24Z",
+  "generatedAt": "2026-12-31T03:19:13Z",
   "validForDate": "2026-12-31",
   "timezone": "Asia/Shanghai",
   "sources": [
     {
       "institution": "unionpay",
       "displayName": "中国银联",
-      "officialUrl": "https://www.unionpayintl.com/cn/servicesProducts/merchantOffers/",
+      "officialUrl": "https://marketing.unionpayintl.com/offer-promote/?language=zh",
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "verified_bulletin",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T02:50:24Z",
+      "checkedAt": "2026-12-31T03:19:13Z",
       "activeDealCount": 4
     },
     {
@@ -21,27 +21,27 @@
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "verified_bulletin",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T02:50:24Z",
+      "checkedAt": "2026-12-31T03:19:13Z",
       "activeDealCount": 3
     },
     {
       "institution": "visa",
       "displayName": "Visa",
-      "officialUrl": "https://www.visa.cn/pay-with-visa/promotions.html",
+      "officialUrl": "https://www.visa.cn/zh_cn/visa-offers-and-perks/",
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "verified_bulletin",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T02:50:24Z",
+      "checkedAt": "2026-12-31T03:19:13Z",
       "activeDealCount": 3
     },
     {
       "institution": "boc",
       "displayName": "中国银行",
-      "officialUrl": "https://www.boc.cn/bcservice/bi3/bi32/",
+      "officialUrl": "https://www.boc.cn/bcservice/bi3/",
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "verified_bulletin",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T02:50:24Z",
+      "checkedAt": "2026-12-31T03:19:13Z",
       "activeDealCount": 3
     },
     {
@@ -51,7 +51,7 @@
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "verified_bulletin",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T02:50:24Z",
+      "checkedAt": "2026-12-31T03:19:13Z",
       "activeDealCount": 4
     },
     {
@@ -61,17 +61,17 @@
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "verified_bulletin",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T02:50:24Z",
+      "checkedAt": "2026-12-31T03:19:13Z",
       "activeDealCount": 3
     },
     {
       "institution": "hsbc_hk",
       "displayName": "香港汇丰银行",
-      "officialUrl": "https://www.hsbc.com.hk/zh-cn/credit-cards/offers/",
+      "officialUrl": "https://www.redhotoffers.hsbc.com.hk/sc/",
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "verified_bulletin",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T02:50:24Z",
+      "checkedAt": "2026-12-31T03:19:13Z",
       "activeDealCount": 4
     }
   ],
@@ -865,7 +865,7 @@
       "enrollmentHint": null,
       "termsSummary": "每人每周限享1次，不可与其他券叠加，以中国银行官网及缤纷生活App公示为准。",
       "sourceName": "中国银行官网",
-      "sourceUrl": "https://www.boc.cn/bcservice/bi3/bi32/",
+      "sourceUrl": "https://www.boc.cn/bcservice/bi3/",
       "verifiedAt": "2026-12-31"
     },
     {
@@ -901,7 +901,7 @@
       "enrollmentHint": "请登录中国银行App或缤纷生活App活动专区点击立即报名。",
       "termsSummary": "每月返现名额与最高上限按卡等级计算，具体活动规则以中国银行官网公告为准。",
       "sourceName": "中国银行官网",
-      "sourceUrl": "https://www.boc.cn/bcservice/bi3/bi32/",
+      "sourceUrl": "https://www.boc.cn/bcservice/bi3/",
       "verifiedAt": "2026-12-31"
     },
     {
@@ -934,7 +934,7 @@
       "enrollmentHint": null,
       "termsSummary": "每周六、周日每户限享1次，单日总名额有限，以中国银行官方活动页为准。",
       "sourceName": "中国银行官网",
-      "sourceUrl": "https://www.boc.cn/bcservice/bi3/bi32/",
+      "sourceUrl": "https://www.boc.cn/bcservice/bi3/",
       "verifiedAt": "2026-12-31"
     },
     {
@@ -1288,7 +1288,7 @@
       "enrollmentHint": "部分贵宾室次数需于使用后满足指定签账要求方可免除服务费。",
       "termsSummary": "详细签账门槛及适用机场贵宾室列表以香港汇丰官网公告为准。",
       "sourceName": "香港汇丰银行官网",
-      "sourceUrl": "https://www.hsbc.com.hk/zh-cn/credit-cards/offers/",
+      "sourceUrl": "https://www.redhotoffers.hsbc.com.hk/sc/",
       "verifiedAt": "2026-12-31"
     },
     {
@@ -1324,7 +1324,7 @@
       "enrollmentHint": "需在 HSBC Reward+ App 登记「赏世界」及二维码额外奖赏。",
       "termsSummary": "回赠以「奖赏钱」形式发放，人民币账户直接扣账免外币交易手续费，以汇丰官网为准。",
       "sourceName": "香港汇丰银行官网",
-      "sourceUrl": "https://www.hsbc.com.hk/zh-cn/credit-cards/offers/",
+      "sourceUrl": "https://www.redhotoffers.hsbc.com.hk/sc/",
       "verifiedAt": "2026-12-31"
     },
     {
@@ -1358,7 +1358,7 @@
       "enrollmentHint": null,
       "termsSummary": "超额部分享基本回赠，人民币折算限额以当日汇率估算，条款以香港汇丰官网为准。",
       "sourceName": "香港汇丰银行官网",
-      "sourceUrl": "https://www.hsbc.com.hk/zh-cn/credit-cards/offers/",
+      "sourceUrl": "https://www.redhotoffers.hsbc.com.hk/sc/",
       "verifiedAt": "2026-12-31"
     },
     {
@@ -1418,7 +1418,7 @@
       "enrollmentHint": "须于 HSBC Reward+ App 将全部「最红自主奖赏」5X分配至「赏滋味」。",
       "termsSummary": "年度签账上限与「奖赏钱」分配比例以香港汇丰最红优惠官方页面为准。",
       "sourceName": "香港汇丰最红优惠",
-      "sourceUrl": "https://www.hsbc.com.hk/zh-cn/credit-cards/offers/",
+      "sourceUrl": "https://www.redhotoffers.hsbc.com.hk/sc/",
       "verifiedAt": "2026-12-31"
     },
     {
@@ -1602,7 +1602,7 @@
       "enrollmentHint": "需在云闪付App权益精选专区按年/按次预约核销。",
       "termsSummary": "不同发卡行赠送次数与携伴规则存在差异，以银联国际权益页面及发卡行公告为准。",
       "sourceName": "银联国际官网",
-      "sourceUrl": "https://www.unionpayintl.com/cn/servicesProducts/merchantOffers/",
+      "sourceUrl": "https://marketing.unionpayintl.com/offer-promote/?language=zh",
       "verifiedAt": "2026-12-31"
     },
     {
@@ -1740,7 +1740,7 @@
       "enrollmentHint": "需提前在云闪付App或银联国际官网优计划页面报名并领取电子券。",
       "termsSummary": "活动期间每卡累计返现上限人民币300元，汇率与名额规则以银联国际官方页面为准。",
       "sourceName": "银联国际官网",
-      "sourceUrl": "https://www.unionpayintl.com/cn/servicesProducts/merchantOffers/",
+      "sourceUrl": "https://marketing.unionpayintl.com/offer-promote/?language=zh",
       "verifiedAt": "2026-12-31"
     },
     {
@@ -1809,7 +1809,7 @@
       "enrollmentHint": "需在Visa官方礼遇平台绑定卡号并点击报名后生效。",
       "termsSummary": "需通过Visa线路完成清算，每月总奖池有限，具体细则与上限以Visa中国官网为准。",
       "sourceName": "Visa 中国官网",
-      "sourceUrl": "https://www.visa.cn/pay-with-visa/promotions.html",
+      "sourceUrl": "https://www.visa.cn/zh_cn/visa-offers-and-perks/",
       "verifiedAt": "2026-12-31"
     },
     {
@@ -1861,7 +1861,7 @@
       "enrollmentHint": null,
       "termsSummary": "金额按消费当日汇率折算展示，部分餐厅须提前订座，以Visa官方商户页面为准。",
       "sourceName": "Visa 中国官网",
-      "sourceUrl": "https://www.visa.cn/pay-with-visa/promotions.html",
+      "sourceUrl": "https://www.visa.cn/zh_cn/visa-offers-and-perks/",
       "verifiedAt": "2026-12-31"
     },
     {
@@ -1914,7 +1914,7 @@
       "enrollmentHint": "需通过Visa高端卡礼遇页面或指定礼宾热线提前预订。",
       "termsSummary": "需使用对应等级Visa卡担保并结账，旺季房态以酒店确认为准。",
       "sourceName": "Visa 中国官网",
-      "sourceUrl": "https://www.visa.cn/pay-with-visa/promotions.html",
+      "sourceUrl": "https://www.visa.cn/zh_cn/visa-offers-and-perks/",
       "verifiedAt": "2026-12-31"
     }
   ]
