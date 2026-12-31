@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "userAgent": "DealRadarBot/1.0 (+https://github.com/terryrao/deal-radar; public-promo-aggregator)",
+  "sources": [
+    {
+      "institution": "unionpay",
+      "displayName": "中国银联",
+      "officialUrl": "https://www.unionpayintl.com/cn/servicesProducts/merchantOffers/",
+      "robotsUrl": "https://www.unionpayintl.com/robots.txt",
+      "allowedDomains": ["unionpayintl.com", "unionpay.com"],
+      "channelType": "official_web_and_bulletin",
+      "crawlDelaySeconds": 2
+    },
+    {
+      "institution": "mastercard",
+      "displayName": "万事达卡",
+      "officialUrl": "https://specials.priceless.com/zh-cn/homepage",
+      "robotsUrl": "https://specials.priceless.com/robots.txt",
+      "allowedDomains": ["priceless.com", "mastercard.com.cn", "mastercard.com"],
+      "channelType": "official_web_and_bulletin",
+      "crawlDelaySeconds": 2
+    },
+    {
+      "institution": "visa",
+      "displayName": "Visa",
+      "officialUrl": "https://www.visa.cn/pay-with-visa/promotions.html",
+      "robotsUrl": "https://www.visa.cn/robots.txt",
+      "allowedDomains": ["visa.cn", "visa.com.cn", "visa.com.hk"],
+      "channelType": "official_web_and_bulletin",
+      "crawlDelaySeconds": 2
+    },
+    {
+      "institution": "boc",
+      "displayName": "中国银行",
+      "officialUrl": "https://www.boc.cn/bcservice/bi3/bi32/",
+      "robotsUrl": "https://www.boc.cn/robots.txt",
+      "allowedDomains": ["boc.cn", "bankofchina.com"],
+      "channelType": "official_web_and_bulletin",
+      "crawlDelaySeconds": 3
+    },
+    {
+      "institution": "cmb",
+      "displayName": "招商银行",
+      "officialUrl": "https://cc.cmbchina.com/",
+      "robotsUrl": "https://cc.cmbchina.com/robots.txt",
+      "allowedDomains": ["cmbchina.com"],
+      "channelType": "official_web_and_bulletin",
+      "crawlDelaySeconds": 3
+    },
+    {
+      "institution": "cmbc",
+      "displayName": "民生银行",
+      "officialUrl": "https://creditcard.cmbc.com.cn/",
+      "robotsUrl": "https://creditcard.cmbc.com.cn/robots.txt",
+      "allowedDomains": ["cmbc.com.cn"],
+      "channelType": "official_web_and_bulletin",
+      "crawlDelaySeconds": 3
+    },
+    {
+      "institution": "hsbc_hk",
+      "displayName": "香港汇丰银行",
+      "officialUrl": "https://www.hsbc.com.hk/zh-cn/credit-cards/offers/",
+      "robotsUrl": "https://www.hsbc.com.hk/robots.txt",
+      "allowedDomains": ["hsbc.com.hk", "redhotoffers.hsbc.com.hk"],
+      "channelType": "official_web_and_bulletin",
+      "crawlDelaySeconds": 3
+    }
+  ]
+}

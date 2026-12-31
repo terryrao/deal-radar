@@ -1,0 +1,10 @@
+.DS_Store
+*.xcuserstate
+DerivedData/
+.build/
+Packages/DealRadarCore/.build/
+__pycache__/
+*.py[cod]
+.swiftpm/
+xcuserdata/
+*.moved-aside

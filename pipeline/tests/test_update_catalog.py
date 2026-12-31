@@ -1,0 +1,175 @@
+import copy
+import datetime as dt
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+PIPELINE_DIR = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(PIPELINE_DIR))
+
+import update_catalog  # noqa: E402
+
+
+def make_sources_config() -> dict:
+    return {
+        "userAgent": "DealRadarTestBot/1.0",
+        "sources": [
+            {
+                "institution": "cmb",
+                "displayName": "招商银行",
+                "officialUrl": "https://cc.cmbchina.com/",
+                "robotsUrl": "https://cc.cmbchina.com/robots.txt",
+                "allowedDomains": ["cmbchina.com"],
+                "channelType": "official_web_and_bulletin",
+                "crawlDelaySeconds": 0,
+            }
+        ],
+    }
+
+
+def make_deal(
+    deal_id: str = "cmb-test-1",
+    institution: str = "cmb",
+    valid_from: str = "2026-12-01",
+    valid_until: str = "2027-01-31",
+    source_url: str = "https://cc.cmbchina.com/",
+) -> dict:
+    return {
+        "id": deal_id,
+        "institution": institution,
+        "title": "测试活动",
+        "subtitle": "测试副标题",
+        "benefit": {
+            "kind": "instantDiscount",
+            "thresholdCny": 100,
+            "discountCny": 30,
+            "maxCapCny": 30,
+            "summary": "满100减30",
+        },
+        "scenarios": ["dining"],
+        "geo": {
+            "scope": "nationwideMainland",
+            "cities": [],
+            "regionLabel": "全国通用",
+            "hotspots": [],
+        },
+        "validFrom": valid_from,
+        "validUntil": valid_until,
+        "applicableCards": ["招商银行信用卡"],
+        "requiresEnrollment": False,
+        "enrollmentHint": None,
+        "termsSummary": "以官方说明为准。",
+        "sourceName": "招商银行信用卡中心",
+        "sourceUrl": source_url,
+        "verifiedAt": "2026-12-31",
+    }
+
+
+class UpdateCatalogTests(unittest.TestCase):
+    def test_expiration_boundary_keeps_today_and_purges_yesterday(self) -> None:
+        deals = [
+            make_deal("cmb-yesterday", valid_until="2026-12-30"),
+            make_deal("cmb-today", valid_until="2026-12-31"),
+            make_deal("cmb-tomorrow", valid_until="2027-01-01"),
+        ]
+        catalog, report = update_catalog.build_catalog(
+            make_sources_config(),
+            deals,
+            dt.date(2026, 12, 31),
+            offline=True,
+            now_utc=dt.datetime(2026, 12, 31, 1, 0, tzinfo=dt.timezone.utc),
+        )
+        ids = [d["id"] for d in catalog["deals"]]
+        self.assertEqual(ids, ["cmb-today", "cmb-tomorrow"])
+        self.assertEqual(report["expiredPurgedCount"], 1)
+        self.assertEqual(report["expiredPurgedIds"], ["cmb-yesterday"])
+
+    def test_robots_disallow_skips_fetch_and_marks_status(self) -> None:
+        fetcher_called = False
+
+        def disallow_robots(_robots_url: str, _target: str, _ua: str) -> tuple[bool, float | None]:
+            return False, None
+
+        def fail_if_called(_url: str, _ua: str) -> str:
+            nonlocal fetcher_called
+            fetcher_called = True
+            return ""
+
+        catalog, _ = update_catalog.build_catalog(
+            make_sources_config(),
+            [make_deal()],
+            dt.date(2026, 12, 31),
+            offline=False,
+            robots_checker=disallow_robots,
+            html_fetcher=fail_if_called,
+            sleeper=lambda _: None,
+        )
+        self.assertFalse(fetcher_called)
+        self.assertEqual(catalog["sources"][0]["fetchStatus"], "skipped_robots")
+        self.assertFalse(catalog["sources"][0]["robotsAllowed"])
+
+    def test_live_jsonld_offer_is_extracted_when_robots_allowed(self) -> None:
+        sample_html = """
+        <html><head>
+        <script type="application/ld+json">
+        {"@context":"https://schema.org","@type":"Offer","name":"CMB Spring Cashback","url":"https://cc.cmbchina.com/spring","validFrom":"2026-12-01","validThrough":"2027-03-31"}
+        </script>
+        </head><body></body></html>
+        """
+        catalog, _ = update_catalog.build_catalog(
+            make_sources_config(),
+            [make_deal()],
+            dt.date(2026, 12, 31),
+            offline=False,
+            robots_checker=lambda _r, _t, _u: (True, 0.0),
+            html_fetcher=lambda _u, _ua: sample_html,
+            sleeper=lambda _: None,
+        )
+        self.assertEqual(catalog["sources"][0]["fetchStatus"], "live_fetched")
+        self.assertEqual(len(catalog["deals"]), 2)
+        self.assertTrue(any("spring" in d["id"] for d in catalog["deals"]))
+
+    def test_validation_rejects_malformed_deals(self) -> None:
+        bad_threshold = copy.deepcopy(make_deal("bad-threshold"))
+        bad_threshold["benefit"]["thresholdCny"] = -10
+
+        bad_dates = make_deal("bad-dates", valid_from="2027-05-01", valid_until="2027-04-01")
+        bad_url = make_deal("bad-url", source_url="http://cc.cmbchina.com/")
+        bad_domain = make_deal("bad-domain", source_url="https://example.org/promo")
+        bad_inst = make_deal("bad-inst", institution="unknown_bank")
+
+        catalog, report = update_catalog.build_catalog(
+            make_sources_config(),
+            [bad_threshold, bad_dates, bad_url, bad_domain, bad_inst, make_deal("valid-one")],
+            dt.date(2026, 12, 31),
+            offline=True,
+        )
+        self.assertEqual([d["id"] for d in catalog["deals"]], ["valid-one"])
+        self.assertEqual(report["invalidRejectedCount"], 5)
+
+    def test_idempotent_output_and_atomic_write_parity(self) -> None:
+        fixed_now = dt.datetime(2026, 12, 31, 2, 0, tzinfo=dt.timezone.utc)
+        deals = [make_deal("cmb-b"), make_deal("cmb-a"), make_deal("cmb-a")]
+        cat1, _ = update_catalog.build_catalog(
+            make_sources_config(), deals, dt.date(2026, 12, 31), offline=True, now_utc=fixed_now
+        )
+        cat2, _ = update_catalog.build_catalog(
+            make_sources_config(), list(reversed(deals)), dt.date(2026, 12, 31), offline=True, now_utc=fixed_now
+        )
+        self.assertEqual(cat1, cat2)
+        self.assertEqual([d["id"] for d in cat1["deals"]], ["cmb-a", "cmb-b"])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            p1 = Path(tmp) / "catalog.json"
+            p2 = Path(tmp) / "BundledCatalog.json"
+            update_catalog.atomic_write_json(p1, cat1)
+            update_catalog.atomic_write_json(p2, cat1)
+            self.assertEqual(p1.read_text(encoding="utf-8"), p2.read_text(encoding="utf-8"))
+            parsed = json.loads(p1.read_text(encoding="utf-8"))
+            self.assertEqual(parsed["schemaVersion"], 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

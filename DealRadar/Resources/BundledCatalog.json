@@ -1,0 +1,1191 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-31T01:19:39Z",
+  "validForDate": "2026-12-31",
+  "timezone": "Asia/Shanghai",
+  "sources": [
+    {
+      "institution": "unionpay",
+      "displayName": "中国银联",
+      "officialUrl": "https://www.unionpayintl.com/cn/servicesProducts/merchantOffers/",
+      "channelType": "official_web_and_bulletin",
+      "fetchStatus": "verified_bulletin",
+      "robotsAllowed": true,
+      "checkedAt": "2026-12-31T01:19:39Z",
+      "activeDealCount": 4
+    },
+    {
+      "institution": "mastercard",
+      "displayName": "万事达卡",
+      "officialUrl": "https://specials.priceless.com/zh-cn/homepage",
+      "channelType": "official_web_and_bulletin",
+      "fetchStatus": "verified_bulletin",
+      "robotsAllowed": true,
+      "checkedAt": "2026-12-31T01:19:39Z",
+      "activeDealCount": 3
+    },
+    {
+      "institution": "visa",
+      "displayName": "Visa",
+      "officialUrl": "https://www.visa.cn/pay-with-visa/promotions.html",
+      "channelType": "official_web_and_bulletin",
+      "fetchStatus": "verified_bulletin",
+      "robotsAllowed": true,
+      "checkedAt": "2026-12-31T01:19:39Z",
+      "activeDealCount": 3
+    },
+    {
+      "institution": "boc",
+      "displayName": "中国银行",
+      "officialUrl": "https://www.boc.cn/bcservice/bi3/bi32/",
+      "channelType": "official_web_and_bulletin",
+      "fetchStatus": "verified_bulletin",
+      "robotsAllowed": true,
+      "checkedAt": "2026-12-31T01:19:39Z",
+      "activeDealCount": 3
+    },
+    {
+      "institution": "cmb",
+      "displayName": "招商银行",
+      "officialUrl": "https://cc.cmbchina.com/",
+      "channelType": "official_web_and_bulletin",
+      "fetchStatus": "verified_bulletin",
+      "robotsAllowed": true,
+      "checkedAt": "2026-12-31T01:19:39Z",
+      "activeDealCount": 4
+    },
+    {
+      "institution": "cmbc",
+      "displayName": "民生银行",
+      "officialUrl": "https://creditcard.cmbc.com.cn/",
+      "channelType": "official_web_and_bulletin",
+      "fetchStatus": "verified_bulletin",
+      "robotsAllowed": true,
+      "checkedAt": "2026-12-31T01:19:39Z",
+      "activeDealCount": 3
+    },
+    {
+      "institution": "hsbc_hk",
+      "displayName": "香港汇丰银行",
+      "officialUrl": "https://www.hsbc.com.hk/zh-cn/credit-cards/offers/",
+      "channelType": "official_web_and_bulletin",
+      "fetchStatus": "verified_bulletin",
+      "robotsAllowed": true,
+      "checkedAt": "2026-12-31T01:19:39Z",
+      "activeDealCount": 4
+    }
+  ],
+  "deals": [
+    {
+      "id": "boc-coffee-weekday-30-10",
+      "institution": "boc",
+      "title": "工作日咖啡茶饮满30减10",
+      "subtitle": "瑞幸、喜茶、星巴克等指定门店通过指定支付方式立减",
+      "benefit": {
+        "kind": "instantDiscount",
+        "thresholdCny": 30,
+        "discountCny": 10,
+        "maxCapCny": 10,
+        "summary": "满30减10"
+      },
+      "scenarios": [
+        "coffeeTea"
+      ],
+      "geo": {
+        "scope": "cities",
+        "cities": [
+          "上海",
+          "北京",
+          "深圳",
+          "广州",
+          "杭州",
+          "成都"
+        ],
+        "regionLabel": "北上广深杭蓉合作咖啡茶饮门店",
+        "hotspots": [
+          {
+            "name": "上海南京西路商圈",
+            "city": "上海",
+            "latitude": 31.2297,
+            "longitude": 121.4547,
+            "radiusKm": 2.5
+          },
+          {
+            "name": "北京金融街商圈",
+            "city": "北京",
+            "latitude": 39.9145,
+            "longitude": 116.3601,
+            "radiusKm": 2.5
+          },
+          {
+            "name": "广州珠江新城",
+            "city": "广州",
+            "latitude": 23.1193,
+            "longitude": 113.3212,
+            "radiusKm": 2.5
+          }
+        ]
+      },
+      "validFrom": "2026-11-15",
+      "validUntil": "2027-02-28",
+      "applicableCards": [
+        "中国银行信用卡（全卡种）"
+      ],
+      "requiresEnrollment": false,
+      "enrollmentHint": null,
+      "termsSummary": "每人每周限享1次，不可与其他券叠加，以中国银行官网及缤纷生活App公示为准。",
+      "sourceName": "中国银行官网",
+      "sourceUrl": "https://www.boc.cn/bcservice/bi3/bi32/",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "boc-overseas-cashback-10pct",
+      "institution": "boc",
+      "title": "中行跨境消费笔笔返现最高10%",
+      "subtitle": "卓隽及全币种信用卡境外线下刷卡满额叠加返现",
+      "benefit": {
+        "kind": "cashback",
+        "thresholdCny": 300,
+        "ratePercent": 10,
+        "maxCapCny": 500,
+        "summary": "返现10%"
+      },
+      "scenarios": [
+        "crossBorder",
+        "hotelTravel"
+      ],
+      "geo": {
+        "scope": "onlineGlobal",
+        "cities": [],
+        "regionLabel": "境外线下及港澳台地区",
+        "hotspots": []
+      },
+      "validFrom": "2026-10-01",
+      "validUntil": "2027-03-31",
+      "applicableCards": [
+        "中行卓隽留学卡",
+        "中行长城全币种国际芯片卡",
+        "中行Visa/万事达白金卡"
+      ],
+      "requiresEnrollment": true,
+      "enrollmentHint": "请登录中国银行App或缤纷生活App活动专区点击立即报名。",
+      "termsSummary": "每月返现名额与最高上限按卡等级计算，具体活动规则以中国银行官网公告为准。",
+      "sourceName": "中国银行官网",
+      "sourceUrl": "https://www.boc.cn/bcservice/bi3/bi32/",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "boc-supermarket-weekend-100-20",
+      "institution": "boc",
+      "title": "中行商超周末满100减20",
+      "subtitle": "合作连锁超市及精品商超使用缤纷生活扫码或云闪付支付",
+      "benefit": {
+        "kind": "instantDiscount",
+        "thresholdCny": 100,
+        "discountCny": 20,
+        "maxCapCny": 20,
+        "summary": "满100减20"
+      },
+      "scenarios": [
+        "supermarket"
+      ],
+      "geo": {
+        "scope": "nationwideMainland",
+        "cities": [],
+        "regionLabel": "全国合作连锁商超",
+        "hotspots": []
+      },
+      "validFrom": "2026-11-01",
+      "validUntil": "2027-06-30",
+      "applicableCards": [
+        "中国银行境内发行信用卡"
+      ],
+      "requiresEnrollment": false,
+      "enrollmentHint": null,
+      "termsSummary": "每周六、周日每户限享1次，单日总名额有限，以中国银行官方活动页为准。",
+      "sourceName": "中国银行官网",
+      "sourceUrl": "https://www.boc.cn/bcservice/bi3/bi32/",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "cmb-classic-platinum-airport-perk",
+      "institution": "cmb",
+      "title": "招行高端卡机场贵宾厅与精选酒店礼遇",
+      "subtitle": "经典白金卡、百夫长白金卡等享贵宾登机与年度体检权益",
+      "benefit": {
+        "kind": "perk",
+        "estimatedValueCny": 350,
+        "summary": "贵宾厅礼遇"
+      },
+      "scenarios": [
+        "hotelTravel"
+      ],
+      "geo": {
+        "scope": "nationwideMainland",
+        "cities": [],
+        "regionLabel": "全国合作机场及高端酒店",
+        "hotspots": []
+      },
+      "validFrom": "2026-01-01",
+      "validUntil": "2027-12-31",
+      "applicableCards": [
+        "招行经典版白金卡",
+        "招行自由人生白金卡",
+        "招行百夫长白金卡"
+      ],
+      "requiresEnrollment": false,
+      "enrollmentHint": null,
+      "termsSummary": "每年可用次数按卡片等级核定，具体机场清单以招商银行信用卡官方权益页为准。",
+      "sourceName": "招商银行信用卡中心",
+      "sourceUrl": "https://cc.cmbchina.com/",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "cmb-coffee-199-coupon",
+      "institution": "cmb",
+      "title": "招行9元看咖啡与茶饮满25减9",
+      "subtitle": "掌上生活饭票专区指定精品咖啡与新茶饮立减优惠",
+      "benefit": {
+        "kind": "instantDiscount",
+        "thresholdCny": 25,
+        "discountCny": 9,
+        "maxCapCny": 9,
+        "summary": "满25减9"
+      },
+      "scenarios": [
+        "coffeeTea"
+      ],
+      "geo": {
+        "scope": "nationwideMainland",
+        "cities": [],
+        "regionLabel": "全国掌上生活合作咖啡茶饮门店",
+        "hotspots": []
+      },
+      "validFrom": "2026-11-01",
+      "validUntil": "2027-01-05",
+      "applicableCards": [
+        "招商银行个人信用卡"
+      ],
+      "requiresEnrollment": false,
+      "enrollmentHint": null,
+      "termsSummary": "每户每日限购1张，适用门店与有效期以掌上生活商品详情为准。",
+      "sourceName": "招商银行信用卡中心",
+      "sourceUrl": "https://cc.cmbchina.com/",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "cmb-movie-ticket-50-15",
+      "institution": "cmb",
+      "title": "招行影票观影满50减15",
+      "subtitle": "掌上生活影票频道在线选座购票享随机立减或固定券",
+      "benefit": {
+        "kind": "instantDiscount",
+        "thresholdCny": 50,
+        "discountCny": 15,
+        "maxCapCny": 15,
+        "summary": "满50减15"
+      },
+      "scenarios": [
+        "entertainment"
+      ],
+      "geo": {
+        "scope": "nationwideMainland",
+        "cities": [],
+        "regionLabel": "全国合作院线线上选座",
+        "hotspots": []
+      },
+      "validFrom": "2026-09-15",
+      "validUntil": "2027-05-31",
+      "applicableCards": [
+        "招商银行个人信用卡"
+      ],
+      "requiresEnrollment": false,
+      "enrollmentHint": null,
+      "termsSummary": "特殊场次及IMAX厅以页面提示为准，每日名额有限，详见招商银行官方活动说明。",
+      "sourceName": "招商银行信用卡中心",
+      "sourceUrl": "https://cc.cmbchina.com/",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "cmb-wednesday-dining-100-50",
+      "institution": "cmb",
+      "title": "招行周三五折饭票满100减50",
+      "subtitle": "掌上生活App抢购指定商圈热门餐饮代金券享5折优惠",
+      "benefit": {
+        "kind": "instantDiscount",
+        "thresholdCny": 100,
+        "discountCny": 50,
+        "maxCapCny": 50,
+        "summary": "满100减50"
+      },
+      "scenarios": [
+        "dining"
+      ],
+      "geo": {
+        "scope": "cities",
+        "cities": [
+          "上海",
+          "北京",
+          "深圳",
+          "广州",
+          "杭州",
+          "成都"
+        ],
+        "regionLabel": "全国重点商圈合作餐厅",
+        "hotspots": [
+          {
+            "name": "上海新天地",
+            "city": "上海",
+            "latitude": 31.2192,
+            "longitude": 121.4748,
+            "radiusKm": 2.5
+          },
+          {
+            "name": "深圳海岸城",
+            "city": "深圳",
+            "latitude": 22.5177,
+            "longitude": 113.9374,
+            "radiusKm": 2.5
+          },
+          {
+            "name": "成都春熙路太古里",
+            "city": "成都",
+            "latitude": 30.6549,
+            "longitude": 104.0811,
+            "radiusKm": 2.5
+          }
+        ]
+      },
+      "validFrom": "2026-10-01",
+      "validUntil": "2027-06-30",
+      "applicableCards": [
+        "招商银行个人信用卡"
+      ],
+      "requiresEnrollment": false,
+      "enrollmentHint": null,
+      "termsSummary": "每周三上午开抢，库存有限售完即止，未使用可按规则退款，以招商银行掌上生活App为准。",
+      "sourceName": "招商银行信用卡中心",
+      "sourceUrl": "https://cc.cmbchina.com/",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "cmbc-daily-commute-subway-5-2",
+      "institution": "cmbc",
+      "title": "民生绿色出行地铁打车满5减2",
+      "subtitle": "使用民生信用卡绑定云闪付或指定出行平台通勤立减",
+      "benefit": {
+        "kind": "instantDiscount",
+        "thresholdCny": 5,
+        "discountCny": 2,
+        "maxCapCny": 2,
+        "summary": "满5减2"
+      },
+      "scenarios": [
+        "commute"
+      ],
+      "geo": {
+        "scope": "cities",
+        "cities": [
+          "北京",
+          "上海",
+          "广州",
+          "深圳",
+          "成都"
+        ],
+        "regionLabel": "北上广深蓉指定交通渠道",
+        "hotspots": [
+          {
+            "name": "北京西直门交通枢纽",
+            "city": "北京",
+            "latitude": 39.9403,
+            "longitude": 116.3554,
+            "radiusKm": 3.0
+          },
+          {
+            "name": "上海虹桥商务区",
+            "city": "上海",
+            "latitude": 31.1942,
+            "longitude": 121.3186,
+            "radiusKm": 3.5
+          }
+        ]
+      },
+      "validFrom": "2026-10-01",
+      "validUntil": "2027-04-30",
+      "applicableCards": [
+        "民生信用卡（银联标识）"
+      ],
+      "requiresEnrollment": false,
+      "enrollmentHint": null,
+      "termsSummary": "每人每周最多享受2次优惠，名额有限用完即止，详见民生银行全民生活App。",
+      "sourceName": "民生银行信用卡中心",
+      "sourceUrl": "https://creditcard.cmbc.com.cn/",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "cmbc-ecommerce-alipay-wechat-100-15",
+      "institution": "cmbc",
+      "title": "民生微信支付宝线上满100减15",
+      "subtitle": "全民生活惠专区指定电商及日用消费绑卡支付满减",
+      "benefit": {
+        "kind": "instantDiscount",
+        "thresholdCny": 100,
+        "discountCny": 15,
+        "maxCapCny": 15,
+        "summary": "满100减15"
+      },
+      "scenarios": [
+        "ecommerce"
+      ],
+      "geo": {
+        "scope": "nationwideMainland",
+        "cities": [],
+        "regionLabel": "全国线上适用商户",
+        "hotspots": []
+      },
+      "validFrom": "2026-11-01",
+      "validUntil": "2027-03-31",
+      "applicableCards": [
+        "民生银联个人信用卡"
+      ],
+      "requiresEnrollment": true,
+      "enrollmentHint": "需在全民生活App先领取满减资格券后支付。",
+      "termsSummary": "每日名额有限先到先得，部分虚拟商品交易不参与，以民生银行官网公告为准。",
+      "sourceName": "民生银行信用卡中心",
+      "sourceUrl": "https://creditcard.cmbc.com.cn/",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "cmbc-sams-club-cashback-2pct",
+      "institution": "cmbc",
+      "title": "民生山姆联名卡商超消费返现2%",
+      "subtitle": "山姆会员商店线下门店及极速达消费享返现奖励",
+      "benefit": {
+        "kind": "cashback",
+        "thresholdCny": 200,
+        "ratePercent": 2,
+        "maxCapCny": 200,
+        "summary": "返现2%"
+      },
+      "scenarios": [
+        "supermarket",
+        "ecommerce"
+      ],
+      "geo": {
+        "scope": "cities",
+        "cities": [
+          "上海",
+          "北京",
+          "深圳",
+          "广州",
+          "杭州",
+          "成都"
+        ],
+        "regionLabel": "全国山姆会员商店及线上App",
+        "hotspots": [
+          {
+            "name": "深圳福田山姆会员商店",
+            "city": "深圳",
+            "latitude": 22.5416,
+            "longitude": 114.0176,
+            "radiusKm": 3.0
+          },
+          {
+            "name": "上海浦东山姆会员商店",
+            "city": "上海",
+            "latitude": 31.1964,
+            "longitude": 121.5592,
+            "radiusKm": 3.0
+          },
+          {
+            "name": "杭州西溪山姆会员商店",
+            "city": "杭州",
+            "latitude": 30.2896,
+            "longitude": 120.0369,
+            "radiusKm": 3.0
+          }
+        ]
+      },
+      "validFrom": "2026-07-01",
+      "validUntil": "2027-06-30",
+      "applicableCards": [
+        "民生山姆联名信用卡"
+      ],
+      "requiresEnrollment": false,
+      "enrollmentHint": null,
+      "termsSummary": "需当月达标消费条件后次月发放返现回馈金，详细封顶以民生银行官网细则为准。",
+      "sourceName": "民生银行信用卡中心",
+      "sourceUrl": "https://creditcard.cmbc.com.cn/",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "hsbc-hk-everymile-travel-perk",
+      "institution": "hsbc_hk",
+      "title": "汇丰EveryMile海外旅游及机场贵宾室礼遇",
+      "subtitle": "指定旅游及跨境交通签账享优选回赠及年度免费贵宾室",
+      "benefit": {
+        "kind": "perk",
+        "estimatedValueCny": 450,
+        "summary": "6次贵宾室"
+      },
+      "scenarios": [
+        "hotelTravel",
+        "crossBorder",
+        "commute"
+      ],
+      "geo": {
+        "scope": "hongKongMacau",
+        "cities": [
+          "香港"
+        ],
+        "regionLabel": "中国香港国际机场及全球合作贵宾室",
+        "hotspots": [
+          {
+            "name": "香港国际机场T1",
+            "city": "香港",
+            "latitude": 22.308,
+            "longitude": 113.9185,
+            "radiusKm": 4.0
+          }
+        ]
+      },
+      "validFrom": "2026-01-01",
+      "validUntil": "2027-12-31",
+      "applicableCards": [
+        "汇丰 EveryMile 信用卡"
+      ],
+      "requiresEnrollment": true,
+      "enrollmentHint": "部分贵宾室次数需于使用后满足指定签账要求方可免除服务费。",
+      "termsSummary": "详细签账门槛及适用机场贵宾室列表以香港汇丰官网公告为准。",
+      "sourceName": "香港汇丰银行官网",
+      "sourceUrl": "https://www.hsbc.com.hk/zh-cn/credit-cards/offers/",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "hsbc-hk-pulse-mainland-cashback-44pct",
+      "institution": "hsbc_hk",
+      "title": "汇丰Pulse银联双币卡内地二维码4.4%回赠",
+      "subtitle": "绑定云闪付于中国内地及澳门扫码消费享额外奖赏钱",
+      "benefit": {
+        "kind": "cashback",
+        "thresholdCny": 0,
+        "ratePercent": 4.4,
+        "maxCapCny": 2200,
+        "summary": "返现4.4%"
+      },
+      "scenarios": [
+        "dining",
+        "supermarket",
+        "commute",
+        "crossBorder"
+      ],
+      "geo": {
+        "scope": "nationwideMainland",
+        "cities": [],
+        "regionLabel": "中国内地及澳门云闪付商户",
+        "hotspots": []
+      },
+      "validFrom": "2026-01-01",
+      "validUntil": "2027-06-30",
+      "applicableCards": [
+        "汇丰 Pulse 银联双币钻石信用卡"
+      ],
+      "requiresEnrollment": true,
+      "enrollmentHint": "需在 HSBC Reward+ App 登记「赏世界」及二维码额外奖赏。",
+      "termsSummary": "回赠以「奖赏钱」形式发放，人民币账户直接扣账免外币交易手续费，以汇丰官网为准。",
+      "sourceName": "香港汇丰银行官网",
+      "sourceUrl": "https://www.hsbc.com.hk/zh-cn/credit-cards/offers/",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "hsbc-hk-red-online-4pct",
+      "institution": "hsbc_hk",
+      "title": "香港汇丰Red卡网上签账4%奖赏钱",
+      "subtitle": "每月首10,000港币合资格网上消费享4%「奖赏钱」回赠",
+      "benefit": {
+        "kind": "cashback",
+        "thresholdCny": 0,
+        "ratePercent": 4,
+        "maxCapCny": 370,
+        "summary": "返现4%"
+      },
+      "scenarios": [
+        "ecommerce",
+        "crossBorder"
+      ],
+      "geo": {
+        "scope": "onlineGlobal",
+        "cities": [],
+        "regionLabel": "全球合资格线上商户",
+        "hotspots": []
+      },
+      "validFrom": "2026-07-01",
+      "validUntil": "2027-06-30",
+      "applicableCards": [
+        "汇丰 Red 信用卡"
+      ],
+      "requiresEnrollment": false,
+      "enrollmentHint": null,
+      "termsSummary": "超额部分享基本回赠，人民币折算限额以当日汇率估算，条款以香港汇丰官网为准。",
+      "sourceName": "香港汇丰银行官网",
+      "sourceUrl": "https://www.hsbc.com.hk/zh-cn/credit-cards/offers/",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "hsbc-hk-redhot-dining-36pct",
+      "institution": "hsbc_hk",
+      "title": "汇丰Visa Signature最红自主赏餐饮3.6%",
+      "subtitle": "在Reward+登记赏滋味类别后，本地及合资格餐饮享高额回赠",
+      "benefit": {
+        "kind": "cashback",
+        "thresholdCny": 0,
+        "ratePercent": 3.6,
+        "maxCapCny": 1800,
+        "summary": "返现3.6%"
+      },
+      "scenarios": [
+        "dining",
+        "coffeeTea",
+        "crossBorder"
+      ],
+      "geo": {
+        "scope": "hongKongMacau",
+        "cities": [
+          "香港",
+          "深圳"
+        ],
+        "regionLabel": "中国香港及大湾区合资格餐饮",
+        "hotspots": [
+          {
+            "name": "香港尖沙咀海港城餐饮区",
+            "city": "香港",
+            "latitude": 22.2952,
+            "longitude": 114.1686,
+            "radiusKm": 2.5
+          },
+          {
+            "name": "香港铜锣湾时代广场",
+            "city": "香港",
+            "latitude": 22.2782,
+            "longitude": 114.1822,
+            "radiusKm": 2.0
+          },
+          {
+            "name": "深圳罗湖万象城商圈",
+            "city": "深圳",
+            "latitude": 22.5413,
+            "longitude": 114.1112,
+            "radiusKm": 3.0
+          }
+        ]
+      },
+      "validFrom": "2026-01-01",
+      "validUntil": "2027-12-31",
+      "applicableCards": [
+        "汇丰 Visa Signature 卡"
+      ],
+      "requiresEnrollment": true,
+      "enrollmentHint": "须于 HSBC Reward+ App 将全部「最红自主奖赏」5X分配至「赏滋味」。",
+      "termsSummary": "年度签账上限与「奖赏钱」分配比例以香港汇丰最红优惠官方页面为准。",
+      "sourceName": "香港汇丰最红优惠",
+      "sourceUrl": "https://www.hsbc.com.hk/zh-cn/credit-cards/offers/",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "mastercard-agoda-hotel-cashback-12pct",
+      "institution": "mastercard",
+      "title": "万事达卡预订Agoda酒店返现12%",
+      "subtitle": "通过万事达专属活动入口预订全球精选酒店享房费折扣或返现",
+      "benefit": {
+        "kind": "cashback",
+        "thresholdCny": 800,
+        "ratePercent": 12,
+        "maxCapCny": 500,
+        "summary": "返现12%"
+      },
+      "scenarios": [
+        "hotelTravel",
+        "crossBorder"
+      ],
+      "geo": {
+        "scope": "onlineGlobal",
+        "cities": [],
+        "regionLabel": "线上及全球适用酒店",
+        "hotspots": []
+      },
+      "validFrom": "2026-10-01",
+      "validUntil": "2027-06-30",
+      "applicableCards": [
+        "万事达世界卡",
+        "万事达世界之极卡",
+        "万事达白金卡"
+      ],
+      "requiresEnrollment": true,
+      "enrollmentHint": "须从万事达卡Priceless专属活动链接进入Agoda预订并全程在线支付。",
+      "termsSummary": "仅限指定房型及预付订单，税费与服务费不计入返现基数，细则以万事达卡官方页面为准。",
+      "sourceName": "万事达卡 Priceless Specials",
+      "sourceUrl": "https://specials.priceless.com/zh-cn/homepage",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "mastercard-overseas-dutyfree-10pct",
+      "institution": "mastercard",
+      "title": "境外及港澳免税购物消费返现10%",
+      "subtitle": "境外线下刷全新万事达卡单笔满额享阶梯返现礼遇",
+      "benefit": {
+        "kind": "cashback",
+        "thresholdCny": 1000,
+        "ratePercent": 10,
+        "maxCapCny": 600,
+        "summary": "返现10%"
+      },
+      "scenarios": [
+        "crossBorder",
+        "ecommerce"
+      ],
+      "geo": {
+        "scope": "hongKongMacau",
+        "cities": [
+          "香港",
+          "澳门"
+        ],
+        "regionLabel": "中国港澳及境外线下商户",
+        "hotspots": [
+          {
+            "name": "香港中环置地广场",
+            "city": "香港",
+            "latitude": 22.281,
+            "longitude": 114.1583,
+            "radiusKm": 2.0
+          },
+          {
+            "name": "香港尖沙咀DFS免税店",
+            "city": "香港",
+            "latitude": 22.2974,
+            "longitude": 114.1704,
+            "radiusKm": 2.0
+          }
+        ]
+      },
+      "validFrom": "2026-11-01",
+      "validUntil": "2027-03-31",
+      "applicableCards": [
+        "万事达白金卡",
+        "万事达世界卡",
+        "万事达世界之极卡"
+      ],
+      "requiresEnrollment": true,
+      "enrollmentHint": "消费前须在万事达卡官方小程序完成活动登记。",
+      "termsSummary": "活动名额按报名及入账时间分配，以万事达卡官方活动规则和条款为准。",
+      "sourceName": "万事达卡中国官网",
+      "sourceUrl": "https://www.mastercard.com.cn/",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "mastercard-world-dining-buffet-2for1",
+      "institution": "mastercard",
+      "title": "高端酒店自助餐两人同行一人免单",
+      "subtitle": "万事达世界卡与世界之极卡享北上广深等五星酒店餐饮礼遇",
+      "benefit": {
+        "kind": "perk",
+        "estimatedValueCny": 320,
+        "summary": "两人同行免一"
+      },
+      "scenarios": [
+        "dining",
+        "hotelTravel"
+      ],
+      "geo": {
+        "scope": "cities",
+        "cities": [
+          "上海",
+          "北京",
+          "深圳",
+          "广州",
+          "杭州"
+        ],
+        "regionLabel": "北上广深杭五星酒店餐厅",
+        "hotspots": [
+          {
+            "name": "上海陆家嘴国金中心",
+            "city": "上海",
+            "latitude": 31.2363,
+            "longitude": 121.5015,
+            "radiusKm": 2.5
+          },
+          {
+            "name": "北京国贸商城",
+            "city": "北京",
+            "latitude": 39.9087,
+            "longitude": 116.4586,
+            "radiusKm": 2.5
+          },
+          {
+            "name": "深圳福田香格里拉商圈",
+            "city": "深圳",
+            "latitude": 22.5333,
+            "longitude": 114.0596,
+            "radiusKm": 2.5
+          }
+        ]
+      },
+      "validFrom": "2026-07-01",
+      "validUntil": "2027-06-30",
+      "applicableCards": [
+        "万事达世界卡",
+        "万事达世界之极卡"
+      ],
+      "requiresEnrollment": true,
+      "enrollmentHint": "需提前至少24小时通过万事达卡官方微信公众号预约用餐。",
+      "termsSummary": "每日名额有限，法定节假日可能不适用，服务费仍按原价收取，以万事达卡官网细则为准。",
+      "sourceName": "万事达卡 Priceless Specials",
+      "sourceUrl": "https://specials.priceless.com/zh-cn/homepage",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "unionpay-diamond-airport-lounge",
+      "institution": "unionpay",
+      "title": "银联高端卡境内外机场贵宾厅礼遇",
+      "subtitle": "银联白金卡及钻石卡享年度多次免费机场贵宾厅权益",
+      "benefit": {
+        "kind": "perk",
+        "estimatedValueCny": 200,
+        "summary": "免费贵宾厅"
+      },
+      "scenarios": [
+        "hotelTravel",
+        "crossBorder"
+      ],
+      "geo": {
+        "scope": "nationwideMainland",
+        "cities": [],
+        "regionLabel": "全国及境外合作机场",
+        "hotspots": []
+      },
+      "validFrom": "2026-01-01",
+      "validUntil": "2027-12-31",
+      "applicableCards": [
+        "银联白金信用卡",
+        "银联钻石信用卡"
+      ],
+      "requiresEnrollment": true,
+      "enrollmentHint": "需在云闪付App权益精选专区按年/按次预约核销。",
+      "termsSummary": "不同发卡行赠送次数与携伴规则存在差异，以银联国际权益页面及发卡行公告为准。",
+      "sourceName": "银联国际官网",
+      "sourceUrl": "https://www.unionpayintl.com/cn/servicesProducts/merchantOffers/",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "unionpay-dining-weekend-100-30",
+      "institution": "unionpay",
+      "title": "云闪付周末餐饮满100减30",
+      "subtitle": "指定连锁餐饮与商圈食肆刷银联信用卡或云闪付扫码享立减",
+      "benefit": {
+        "kind": "instantDiscount",
+        "thresholdCny": 100,
+        "discountCny": 30,
+        "maxCapCny": 30,
+        "summary": "满100减30"
+      },
+      "scenarios": [
+        "dining"
+      ],
+      "geo": {
+        "scope": "cities",
+        "cities": [
+          "上海",
+          "北京",
+          "深圳",
+          "广州",
+          "杭州",
+          "成都"
+        ],
+        "regionLabel": "北上广深杭蓉核心商圈",
+        "hotspots": [
+          {
+            "name": "上海静安嘉里中心",
+            "city": "上海",
+            "latitude": 31.2244,
+            "longitude": 121.4508,
+            "radiusKm": 3.0
+          },
+          {
+            "name": "北京三里屯太古里",
+            "city": "北京",
+            "latitude": 39.9355,
+            "longitude": 116.4551,
+            "radiusKm": 3.0
+          },
+          {
+            "name": "深圳万象城",
+            "city": "深圳",
+            "latitude": 22.5413,
+            "longitude": 114.1112,
+            "radiusKm": 3.0
+          },
+          {
+            "name": "广州天河城",
+            "city": "广州",
+            "latitude": 23.1322,
+            "longitude": 113.3212,
+            "radiusKm": 3.0
+          },
+          {
+            "name": "杭州湖滨银泰in77",
+            "city": "杭州",
+            "latitude": 30.2546,
+            "longitude": 120.1636,
+            "radiusKm": 3.0
+          },
+          {
+            "name": "成都远洋太古里",
+            "city": "成都",
+            "latitude": 30.6538,
+            "longitude": 104.0825,
+            "radiusKm": 3.0
+          }
+        ]
+      },
+      "validFrom": "2026-10-01",
+      "validUntil": "2027-03-31",
+      "applicableCards": [
+        "银联信用卡（62开头）",
+        "银联白金卡",
+        "银联钻石卡"
+      ],
+      "requiresEnrollment": false,
+      "enrollmentHint": null,
+      "termsSummary": "每自然周限享1次，单日名额有限先到先得，具体参与商户及名额以云闪付及银联官方活动页为准。",
+      "sourceName": "中国银联官网",
+      "sourceUrl": "https://cn.unionpay.com/",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "unionpay-hk-uplan-cashback-5pct",
+      "institution": "unionpay",
+      "title": "银联优计划香港商户笔笔返现5%",
+      "subtitle": "中国香港指定百货、药妆与免税商户刷卡并领券享返现",
+      "benefit": {
+        "kind": "cashback",
+        "thresholdCny": 500,
+        "ratePercent": 5,
+        "maxCapCny": 300,
+        "summary": "返现5%"
+      },
+      "scenarios": [
+        "crossBorder",
+        "ecommerce"
+      ],
+      "geo": {
+        "scope": "hongKongMacau",
+        "cities": [
+          "香港"
+        ],
+        "regionLabel": "中国香港指定优计划商户",
+        "hotspots": [
+          {
+            "name": "香港尖沙咀海港城",
+            "city": "香港",
+            "latitude": 22.2952,
+            "longitude": 114.1686,
+            "radiusKm": 2.5
+          },
+          {
+            "name": "香港铜锣湾崇光百货",
+            "city": "香港",
+            "latitude": 22.2804,
+            "longitude": 114.1846,
+            "radiusKm": 2.0
+          }
+        ]
+      },
+      "validFrom": "2026-11-01",
+      "validUntil": "2027-06-30",
+      "applicableCards": [
+        "境内发行银联信用卡",
+        "银联白金卡",
+        "银联钻石卡"
+      ],
+      "requiresEnrollment": true,
+      "enrollmentHint": "需提前在云闪付App或银联国际官网优计划页面报名并领取电子券。",
+      "termsSummary": "活动期间每卡累计返现上限人民币300元，汇率与名额规则以银联国际官方页面为准。",
+      "sourceName": "银联国际官网",
+      "sourceUrl": "https://www.unionpayintl.com/cn/servicesProducts/merchantOffers/",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "unionpay-transit-daily-50pct",
+      "institution": "unionpay",
+      "title": "地铁公交云闪付乘车码最高5折",
+      "subtitle": "绑定62开头银联信用卡刷码乘车，单笔最高优惠2元",
+      "benefit": {
+        "kind": "instantDiscount",
+        "thresholdCny": 4,
+        "discountCny": 2,
+        "maxCapCny": 2,
+        "summary": "满4减2"
+      },
+      "scenarios": [
+        "commute"
+      ],
+      "geo": {
+        "scope": "nationwideMainland",
+        "cities": [],
+        "regionLabel": "全国主要城市地铁公交",
+        "hotspots": []
+      },
+      "validFrom": "2026-09-01",
+      "validUntil": "2027-01-05",
+      "applicableCards": [
+        "62开头银联信用卡"
+      ],
+      "requiresEnrollment": false,
+      "enrollmentHint": null,
+      "termsSummary": "每人每日限享2次，单月累计上限20元；具体开通城市与实时名额以中国银联官方公告为准。",
+      "sourceName": "中国银联官网",
+      "sourceUrl": "https://cn.unionpay.com/",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "visa-crossborder-super-cashback-8pct",
+      "institution": "visa",
+      "title": "Visa境外线下及海淘最高返现8%",
+      "subtitle": "境外POS及跨境电商平台通过Visa网络结算享返现",
+      "benefit": {
+        "kind": "cashback",
+        "thresholdCny": 600,
+        "ratePercent": 8,
+        "maxCapCny": 450,
+        "summary": "返现8%"
+      },
+      "scenarios": [
+        "crossBorder",
+        "ecommerce"
+      ],
+      "geo": {
+        "scope": "onlineGlobal",
+        "cities": [],
+        "regionLabel": "境外线下及跨境线上商户",
+        "hotspots": []
+      },
+      "validFrom": "2026-10-01",
+      "validUntil": "2027-03-31",
+      "applicableCards": [
+        "Visa白金卡",
+        "Visa御玺卡",
+        "Visa无限卡"
+      ],
+      "requiresEnrollment": true,
+      "enrollmentHint": "需在Visa官方礼遇平台绑定卡号并点击报名后生效。",
+      "termsSummary": "需通过Visa线路完成清算，每月总奖池有限，具体细则与上限以Visa中国官网为准。",
+      "sourceName": "Visa 中国官网",
+      "sourceUrl": "https://www.visa.cn/pay-with-visa/promotions.html",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "visa-hk-macau-dining-200-40",
+      "institution": "visa",
+      "title": "香港指定精选餐厅Visa满200减40",
+      "subtitle": "在港使用Visa感应支付或实体卡用餐享即时折让",
+      "benefit": {
+        "kind": "instantDiscount",
+        "thresholdCny": 200,
+        "discountCny": 40,
+        "maxCapCny": 80,
+        "summary": "满200减40"
+      },
+      "scenarios": [
+        "dining",
+        "crossBorder"
+      ],
+      "geo": {
+        "scope": "hongKongMacau",
+        "cities": [
+          "香港",
+          "澳门"
+        ],
+        "regionLabel": "中国香港及澳门合作餐厅",
+        "hotspots": [
+          {
+            "name": "香港中环兰桂坊商圈",
+            "city": "香港",
+            "latitude": 22.2809,
+            "longitude": 114.1558,
+            "radiusKm": 1.8
+          },
+          {
+            "name": "香港尖沙咀K11 MUSEA",
+            "city": "香港",
+            "latitude": 22.2943,
+            "longitude": 114.1744,
+            "radiusKm": 2.0
+          }
+        ]
+      },
+      "validFrom": "2026-10-15",
+      "validUntil": "2027-04-30",
+      "applicableCards": [
+        "Visa信用卡（全等级）"
+      ],
+      "requiresEnrollment": false,
+      "enrollmentHint": null,
+      "termsSummary": "金额按消费当日汇率折算展示，部分餐厅须提前订座，以Visa官方商户页面为准。",
+      "sourceName": "Visa 中国官网",
+      "sourceUrl": "https://www.visa.cn/pay-with-visa/promotions.html",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "visa-signature-hotel-free-night",
+      "institution": "visa",
+      "title": "Visa御玺及无限卡高端酒店住3付2",
+      "subtitle": "全国及亚太地区合作奢华酒店享连续入住礼遇与双早",
+      "benefit": {
+        "kind": "perk",
+        "estimatedValueCny": 900,
+        "summary": "住3付2"
+      },
+      "scenarios": [
+        "hotelTravel"
+      ],
+      "geo": {
+        "scope": "cities",
+        "cities": [
+          "上海",
+          "北京",
+          "杭州",
+          "成都",
+          "香港"
+        ],
+        "regionLabel": "沪京杭蓉港指定奢华酒店",
+        "hotspots": [
+          {
+            "name": "上海外滩半岛酒店商圈",
+            "city": "上海",
+            "latitude": 31.2427,
+            "longitude": 121.4882,
+            "radiusKm": 2.0
+          },
+          {
+            "name": "杭州西湖悦榕庄商圈",
+            "city": "杭州",
+            "latitude": 30.2643,
+            "longitude": 120.0725,
+            "radiusKm": 3.0
+          }
+        ]
+      },
+      "validFrom": "2026-09-01",
+      "validUntil": "2027-12-31",
+      "applicableCards": [
+        "Visa御玺卡",
+        "Visa无限卡"
+      ],
+      "requiresEnrollment": true,
+      "enrollmentHint": "需通过Visa高端卡礼遇页面或指定礼宾热线提前预订。",
+      "termsSummary": "需使用对应等级Visa卡担保并结账，旺季房态以酒店确认为准。",
+      "sourceName": "Visa 中国官网",
+      "sourceUrl": "https://www.visa.cn/pay-with-visa/promotions.html",
+      "verifiedAt": "2026-12-31"
+    }
+  ]
+}
