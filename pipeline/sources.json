@@ -6,64 +6,78 @@
       "institution": "unionpay",
       "displayName": "中国银联",
       "officialUrl": "https://marketing.unionpayintl.com/offer-promote/?language=zh",
+      "crawlUrl": "https://marketing.unionpayintl.com/offer-promote/?language=zh",
       "robotsUrl": "https://marketing.unionpayintl.com/robots.txt",
       "allowedDomains": ["unionpayintl.com", "unionpay.com"],
       "channelType": "official_web_and_bulletin",
-      "crawlDelaySeconds": 2
+      "crawlDelaySeconds": 2,
+      "playwrightEnabled": true
     },
     {
       "institution": "mastercard",
       "displayName": "万事达卡",
       "officialUrl": "https://specials.priceless.com/zh-cn/homepage",
+      "crawlUrl": "https://specials.priceless.com/zh-cn/homepage",
       "robotsUrl": "https://specials.priceless.com/robots.txt",
       "allowedDomains": ["priceless.com", "mastercard.com.cn", "mastercard.com"],
       "channelType": "official_web_and_bulletin",
-      "crawlDelaySeconds": 2
+      "crawlDelaySeconds": 2,
+      "playwrightEnabled": false
     },
     {
       "institution": "visa",
       "displayName": "Visa",
       "officialUrl": "https://www.visa.cn/zh_cn/visa-offers-and-perks/",
+      "crawlUrl": "https://www.visa.cn/zh_cn/visa-offers-and-perks/",
       "robotsUrl": "https://www.visa.cn/robots.txt",
       "allowedDomains": ["visa.cn", "visa.com.cn", "visa.com.hk"],
       "channelType": "official_web_and_bulletin",
-      "crawlDelaySeconds": 2
+      "crawlDelaySeconds": 2,
+      "playwrightEnabled": true
     },
     {
       "institution": "boc",
       "displayName": "中国银行",
       "officialUrl": "https://www.boc.cn/bcservice/bi3/",
+      "crawlUrl": "https://www.boc.cn/bcservice/bi3/",
       "robotsUrl": "https://www.boc.cn/robots.txt",
       "allowedDomains": ["boc.cn", "bankofchina.com"],
       "channelType": "official_web_and_bulletin",
-      "crawlDelaySeconds": 3
+      "crawlDelaySeconds": 3,
+      "playwrightEnabled": true
     },
     {
       "institution": "cmb",
       "displayName": "招商银行",
       "officialUrl": "https://cc.cmbchina.com/",
+      "crawlUrl": "https://cc.cmbchina.com/promotion/",
       "robotsUrl": "https://cc.cmbchina.com/robots.txt",
       "allowedDomains": ["cmbchina.com"],
       "channelType": "official_web_and_bulletin",
-      "crawlDelaySeconds": 3
+      "crawlDelaySeconds": 3,
+      "playwrightEnabled": true
     },
     {
       "institution": "cmbc",
       "displayName": "民生银行",
       "officialUrl": "https://creditcard.cmbc.com.cn/",
+      "crawlUrl": "https://creditcard.cmbc.com.cn/",
       "robotsUrl": "https://creditcard.cmbc.com.cn/robots.txt",
       "allowedDomains": ["cmbc.com.cn"],
       "channelType": "official_web_and_bulletin",
-      "crawlDelaySeconds": 3
+      "crawlDelaySeconds": 3,
+      "playwrightEnabled": true
     },
     {
       "institution": "hsbc_hk",
       "displayName": "香港汇丰银行",
       "officialUrl": "https://www.redhotoffers.hsbc.com.hk/sc/",
+      "crawlUrl": "https://www.redhotoffers.hsbc.com.hk/sc/offer/",
       "robotsUrl": "https://www.redhotoffers.hsbc.com.hk/robots.txt",
       "allowedDomains": ["hsbc.com.hk", "redhotoffers.hsbc.com.hk"],
       "channelType": "official_web_and_bulletin",
-      "crawlDelaySeconds": 3
+      "crawlDelaySeconds": 3,
+      "playwrightEnabled": true
     }
   ]
 }

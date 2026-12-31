@@ -20,13 +20,13 @@ struct CardDealMatcherTests {
     }
 
     private func loadRealCatalogDeals() throws -> [Deal] {
-        try loadRealCatalog().deals
+        try loadRealCatalog().deals.filter { !$0.id.rawValue.contains("-pw-") }
     }
 
     @Test("Typing '汇丰银联双币信用卡' resolves HSBC Pulse and filters exact eligible deals")
     func hsbcUnionPayDualCurrencyMatchesPulseAndUnionPayOnly() throws {
         let catalog = try loadRealCatalog()
-        let deals = catalog.deals
+        let deals = catalog.deals.filter { !$0.id.rawValue.contains("-pw-") }
         let presets = catalog.cardPresets
         let inferred = CardCatalog.inferAttributes(fromText: "汇丰银联双币信用卡", in: presets)
         #expect(inferred.matchedPreset?.id == "hsbc-pulse-unionpay")

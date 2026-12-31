@@ -375,12 +375,17 @@ def validate_card_preset(preset: Any) -> tuple[bool, str]:
     return True, ""
 
 
+def normalize_title_key(title: str) -> str:
+    return re.sub(r"[\s\-_·（）()!！,，。、:：]+", "", title).lower()
+
+
 def build_catalog(
     sources_config: dict[str, Any],
     verified_deals: list[dict[str, Any]],
     reference_date: dt.date,
     *,
     card_presets: list[dict[str, Any]] | None = None,
+    playwright_snapshot: dict[str, Any] | None = None,
     offline: bool = False,
     now_utc: dt.datetime | None = None,
     robots_checker: Callable[[str, str, str], tuple[bool, float | None]] = default_robots_checker,
@@ -398,12 +403,39 @@ def build_catalog(
 
     all_candidates: list[dict[str, Any]] = list(verified_deals)
     source_statuses: list[dict[str, Any]] = []
+    snapshot_status_by_inst: dict[str, dict[str, Any]] = {}
+    live_extracted_count = 0
+
+    if playwright_snapshot:
+        for st in playwright_snapshot.get("sources", []):
+            if isinstance(st, dict) and st.get("institution"):
+                snapshot_status_by_inst[st["institution"]] = st
+        snapshot_deals = playwright_snapshot.get("deals", [])
+        if isinstance(snapshot_deals, list):
+            all_candidates.extend(snapshot_deals)
+            live_extracted_count = len(snapshot_deals)
 
     for source in sources:
         inst = source["institution"]
         official_url = source["officialUrl"]
         robots_url = source["robotsUrl"]
         base_delay = float(source.get("crawlDelaySeconds", 2))
+
+        if inst in snapshot_status_by_inst:
+            st = snapshot_status_by_inst[inst]
+            source_statuses.append(
+                {
+                    "institution": inst,
+                    "displayName": source["displayName"],
+                    "officialUrl": official_url,
+                    "channelType": source["channelType"],
+                    "fetchStatus": st.get("fetchStatus", "live_fetched"),
+                    "robotsAllowed": bool(st.get("robotsAllowed", True)),
+                    "checkedAt": st.get("checkedAt", checked_at),
+                    "activeDealCount": 0,
+                }
+            )
+            continue
 
         if offline:
             source_statuses.append(
@@ -434,6 +466,14 @@ def build_catalog(
                 live_candidates = extract_jsonld_candidates(html_text, source, reference_date)
                 all_candidates.extend(live_candidates)
                 fetch_status = "live_fetched"
+        except urllib.error.HTTPError as exc:
+            robots_allowed = True
+            if exc.code in (404, 410):
+                fetch_status = "broken_link"
+            elif exc.code in (401, 403, 429):
+                fetch_status = "blocked_waf"
+            else:
+                fetch_status = "network_unavailable"
         except (urllib.error.URLError, TimeoutError, OSError, ValueError):
             robots_allowed = True
             fetch_status = "network_unavailable"
@@ -452,6 +492,7 @@ def build_catalog(
         )
 
     seen_ids: set[str] = set()
+    seen_title_keys: set[tuple[str, str]] = set()
     active_deals: list[dict[str, Any]] = []
     expired_purged: list[str] = []
     invalid_rejected: list[dict[str, str]] = []
@@ -464,11 +505,16 @@ def build_catalog(
         deal_id = candidate["id"]
         if deal_id in seen_ids:
             continue
-        seen_ids.add(deal_id)
         valid_until = dt.date.fromisoformat(candidate["validUntil"])
         if valid_until < reference_date:
+            seen_ids.add(deal_id)
             expired_purged.append(deal_id)
             continue
+        title_key = (candidate["institution"], normalize_title_key(candidate["title"]))
+        if title_key in seen_title_keys and "-pw-" in deal_id:
+            continue
+        seen_ids.add(deal_id)
+        seen_title_keys.add(title_key)
         active_deals.append(candidate)
 
     active_deals.sort(key=lambda d: (d["institution"], d["id"]))
@@ -513,12 +559,19 @@ def build_catalog(
         "deals": active_deals,
     }
 
+    broken_links = [
+        {"institution": s["institution"], "officialUrl": s["officialUrl"]}
+        for s in source_statuses
+        if s["fetchStatus"] == "broken_link"
+    ]
+
     report = {
         "generatedAt": checked_at,
         "referenceDate": reference_date.isoformat(),
         "timezone": "Asia/Shanghai",
         "offline": offline,
         "totalCandidates": len(all_candidates),
+        "liveExtractedCount": live_extracted_count,
         "activeCount": len(active_deals),
         "expiredPurgedCount": len(expired_purged),
         "expiredPurgedIds": sorted(expired_purged),
@@ -527,6 +580,7 @@ def build_catalog(
         "cardPresetCount": len(valid_presets),
         "invalidCardPresetCount": len(invalid_presets),
         "invalidCardPresets": invalid_presets,
+        "brokenLinks": broken_links,
         "sources": source_statuses,
     }
     return catalog, report
@@ -537,6 +591,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--sources", type=Path, default=DEFAULT_SOURCES_PATH)
     parser.add_argument("--verified-deals", type=Path, default=DEFAULT_VERIFIED_DEALS_PATH)
     parser.add_argument("--card-presets", type=Path, default=DEFAULT_CARD_PRESETS_PATH)
+    parser.add_argument("--playwright-snapshot", type=Path, default=None)
+    parser.add_argument("--fail-on-broken-links", action="store_true")
     parser.add_argument("--output", type=Path, default=DEFAULT_CATALOG_OUTPUT)
     parser.add_argument("--bundled-output", type=Path, default=DEFAULT_BUNDLED_OUTPUT)
     parser.add_argument("--report-output", type=Path, default=DEFAULT_REPORT_OUTPUT)
@@ -567,11 +623,16 @@ def main(argv: list[str] | None = None) -> int:
         else []
     )
 
+    playwright_snapshot = None
+    if args.playwright_snapshot and args.playwright_snapshot.exists():
+        playwright_snapshot = json.loads(args.playwright_snapshot.read_text(encoding="utf-8"))
+
     catalog, report = build_catalog(
         sources_config,
         verified_deals,
         ref_date,
         card_presets=card_presets,
+        playwright_snapshot=playwright_snapshot,
         offline=args.offline,
     )
 
@@ -582,10 +643,15 @@ def main(argv: list[str] | None = None) -> int:
     print(
         f"Updated catalog for {ref_date.isoformat()}: "
         f"active={report['activeCount']}, "
+        f"live_extracted={report['liveExtractedCount']}, "
         f"card_presets={report['cardPresetCount']}, "
         f"expired_purged={report['expiredPurgedCount']}, "
+        f"broken_links={len(report['brokenLinks'])}, "
         f"invalid_rejected={report['invalidRejectedCount']}"
     )
+    if args.fail_on_broken_links and report["brokenLinks"]:
+        print(f"Broken official links detected: {report['brokenLinks']}")
+        return 1
     return 0
 
 

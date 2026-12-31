@@ -221,6 +221,35 @@ class UpdateCatalogTests(unittest.TestCase):
         self.assertEqual(report["cardPresetCount"], 2)
         self.assertEqual(report["invalidCardPresetCount"], 2)
 
+    def test_playwright_snapshot_merges_deduplicates_and_tracks_broken_links(self) -> None:
+        snapshot = {
+            "sources": [
+                {
+                    "institution": "cmb",
+                    "fetchStatus": "broken_link",
+                    "robotsAllowed": True,
+                    "checkedAt": "2026-12-31T04:00:00Z",
+                }
+            ],
+            "deals": [
+                make_deal("cmb-pw-dup-title"),  # same title "测试活动" as verified deal
+                {
+                    **make_deal("cmb-live-new"),
+                    "title": "招行全新线上立减活动",
+                },
+            ],
+        }
+        catalog, report = update_catalog.build_catalog(
+            make_sources_config(),
+            [make_deal("cmb-verified")],
+            dt.date(2026, 12, 31),
+            playwright_snapshot=snapshot,
+        )
+        self.assertEqual([d["id"] for d in catalog["deals"]], ["cmb-live-new", "cmb-verified"])
+        self.assertEqual(report["liveExtractedCount"], 2)
+        self.assertEqual(len(report["brokenLinks"]), 1)
+        self.assertEqual(catalog["sources"][0]["fetchStatus"], "broken_link")
+
 
 if __name__ == "__main__":
     unittest.main()

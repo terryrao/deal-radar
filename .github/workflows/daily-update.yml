@@ -21,11 +21,19 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install Playwright and Chromium
+        run: |
+          python3 -m pip install -r pipeline/requirements.txt
+          python3 -m playwright install --with-deps chromium
+
       - name: Run pipeline unit tests
         run: python3 -m unittest discover -s pipeline/tests -v
 
+      - name: Collect live public offers via Playwright
+        run: python3 pipeline/playwright_collector.py
+
       - name: Refresh daily deal catalog
-        run: python3 pipeline/update_catalog.py
+        run: python3 pipeline/update_catalog.py --playwright-snapshot data/playwright-snapshot.json --fail-on-broken-links
 
       - name: Verify no expired deals remain
         run: |

@@ -443,13 +443,17 @@ public enum SourceFetchStatus: String, Codable, Sendable {
     case liveFetched = "live_fetched"
     case verifiedBulletin = "verified_bulletin"
     case skippedRobots = "skipped_robots"
+    case blockedWAF = "blocked_waf"
+    case brokenLink = "broken_link"
     case networkUnavailable = "network_unavailable"
 
     public var displayName: String {
         switch self {
-        case .liveFetched: "已从官方页面实时核验"
+        case .liveFetched: "已通过 Playwright 实时核验"
         case .verifiedBulletin: "官方公告核验"
         case .skippedRobots: "遵守robots协议跳过直抓"
+        case .blockedWAF: "受官网防火墙保护（请点官方页查看）"
+        case .brokenLink: "官方链接待修复（检测到404）"
         case .networkUnavailable: "离线回退至已核验数据"
         }
     }

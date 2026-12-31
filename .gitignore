@@ -5,6 +5,8 @@ DerivedData/
 Packages/DealRadarCore/.build/
 __pycache__/
 *.py[cod]
+pipeline/.venv/
+data/playwright-snapshot.json
 .swiftpm/
 xcuserdata/
 *.moved-aside

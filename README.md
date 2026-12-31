@@ -56,6 +56,11 @@ scripts/                   确定性图标生成与 Xcode 工程生成脚本
 python3 -m unittest discover -s pipeline/tests -v
 python3 pipeline/update_catalog.py --offline
 
+# 使用 Playwright 实时采集官方公开活动并合并（遵守 robots.txt 与死链检查）
+uv venv pipeline/.venv && uv pip install --python pipeline/.venv/bin/python -r pipeline/requirements.txt
+pipeline/.venv/bin/python pipeline/playwright_collector.py
+python3 pipeline/update_catalog.py --playwright-snapshot data/playwright-snapshot.json --fail-on-broken-links
+
 # 运行 Swift 领域包单元测试（含真实 catalog.json 契约测试）
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test --package-path Packages/DealRadarCore
 
