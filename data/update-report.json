@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-31T10:20:19Z",
-  "referenceDate": "2026-12-31",
+  "generatedAt": "2027-01-01T02:24:41Z",
+  "referenceDate": "2027-01-01",
   "timezone": "Asia/Shanghai",
   "offline": false,
-  "totalCandidates": 58,
-  "liveExtractedCount": 30,
-  "activeCount": 54,
+  "totalCandidates": 60,
+  "liveExtractedCount": 32,
+  "activeCount": 57,
   "expiredPurgedCount": 2,
   "expiredPurgedIds": [
     "boc-expired-2026-11-30-sample",
@@ -25,8 +25,8 @@
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "live_fetched",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T10:14:48Z",
-      "activeDealCount": 13
+      "checkedAt": "2027-01-01T02:23:13Z",
+      "activeDealCount": 14
     },
     {
       "institution": "mastercard",
@@ -35,7 +35,7 @@
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "blocked_waf",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T10:14:48Z",
+      "checkedAt": "2027-01-01T02:23:13Z",
       "activeDealCount": 3
     },
     {
@@ -45,7 +45,7 @@
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "live_fetched",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T10:14:48Z",
+      "checkedAt": "2027-01-01T02:23:13Z",
       "activeDealCount": 9
     },
     {
@@ -55,7 +55,7 @@
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "live_fetched",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T10:14:48Z",
+      "checkedAt": "2027-01-01T02:23:13Z",
       "activeDealCount": 3
     },
     {
@@ -65,7 +65,7 @@
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "live_fetched",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T10:14:48Z",
+      "checkedAt": "2027-01-01T02:23:13Z",
       "activeDealCount": 4
     },
     {
@@ -73,10 +73,10 @@
       "displayName": "民生银行",
       "officialUrl": "https://creditcard.cmbc.com.cn/",
       "channelType": "official_web_and_bulletin",
-      "fetchStatus": "network_unavailable",
+      "fetchStatus": "live_fetched",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T10:14:48Z",
-      "activeDealCount": 3
+      "checkedAt": "2027-01-01T02:23:13Z",
+      "activeDealCount": 8
     },
     {
       "institution": "hsbc_hk",
@@ -85,7 +85,7 @@
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "live_fetched",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T10:14:48Z",
+      "checkedAt": "2027-01-01T02:23:13Z",
       "activeDealCount": 10
     },
     {
@@ -95,8 +95,8 @@
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "live_fetched",
       "robotsAllowed": true,
-      "checkedAt": "2026-12-31T10:14:48Z",
-      "activeDealCount": 9
+      "checkedAt": "2027-01-01T02:23:13Z",
+      "activeDealCount": 6
     }
   ]
 }
