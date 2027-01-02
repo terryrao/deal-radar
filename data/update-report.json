@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2027-01-01T02:24:41Z",
-  "referenceDate": "2027-01-01",
+  "generatedAt": "2027-01-02T02:25:42Z",
+  "referenceDate": "2027-01-02",
   "timezone": "Asia/Shanghai",
   "offline": false,
-  "totalCandidates": 60,
-  "liveExtractedCount": 32,
-  "activeCount": 57,
+  "totalCandidates": 49,
+  "liveExtractedCount": 21,
+  "activeCount": 46,
   "expiredPurgedCount": 2,
   "expiredPurgedIds": [
     "boc-expired-2026-11-30-sample",
@@ -25,7 +25,7 @@
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "live_fetched",
       "robotsAllowed": true,
-      "checkedAt": "2027-01-01T02:23:13Z",
+      "checkedAt": "2027-01-02T02:24:05Z",
       "activeDealCount": 14
     },
     {
@@ -35,7 +35,7 @@
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "blocked_waf",
       "robotsAllowed": true,
-      "checkedAt": "2027-01-01T02:23:13Z",
+      "checkedAt": "2027-01-02T02:24:05Z",
       "activeDealCount": 3
     },
     {
@@ -43,10 +43,10 @@
       "displayName": "Visa",
       "officialUrl": "https://www.visa.cn/zh_cn/visa-offers-and-perks/",
       "channelType": "official_web_and_bulletin",
-      "fetchStatus": "live_fetched",
+      "fetchStatus": "blocked_waf",
       "robotsAllowed": true,
-      "checkedAt": "2027-01-01T02:23:13Z",
-      "activeDealCount": 9
+      "checkedAt": "2027-01-02T02:24:05Z",
+      "activeDealCount": 3
     },
     {
       "institution": "boc",
@@ -55,7 +55,7 @@
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "live_fetched",
       "robotsAllowed": true,
-      "checkedAt": "2027-01-01T02:23:13Z",
+      "checkedAt": "2027-01-02T02:24:05Z",
       "activeDealCount": 3
     },
     {
@@ -65,7 +65,7 @@
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "live_fetched",
       "robotsAllowed": true,
-      "checkedAt": "2027-01-01T02:23:13Z",
+      "checkedAt": "2027-01-02T02:24:05Z",
       "activeDealCount": 4
     },
     {
@@ -73,10 +73,10 @@
       "displayName": "民生银行",
       "officialUrl": "https://creditcard.cmbc.com.cn/",
       "channelType": "official_web_and_bulletin",
-      "fetchStatus": "live_fetched",
+      "fetchStatus": "network_unavailable",
       "robotsAllowed": true,
-      "checkedAt": "2027-01-01T02:23:13Z",
-      "activeDealCount": 8
+      "checkedAt": "2027-01-02T02:24:05Z",
+      "activeDealCount": 3
     },
     {
       "institution": "hsbc_hk",
@@ -85,7 +85,7 @@
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "live_fetched",
       "robotsAllowed": true,
-      "checkedAt": "2027-01-01T02:23:13Z",
+      "checkedAt": "2027-01-02T02:24:05Z",
       "activeDealCount": 10
     },
     {
@@ -95,7 +95,7 @@
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "live_fetched",
       "robotsAllowed": true,
-      "checkedAt": "2027-01-01T02:23:13Z",
+      "checkedAt": "2027-01-02T02:24:05Z",
       "activeDealCount": 6
     }
   ]

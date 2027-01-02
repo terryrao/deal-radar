@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T02:24:41Z",
-  "validForDate": "2027-01-01",
+  "generatedAt": "2027-01-02T02:25:42Z",
+  "validForDate": "2027-01-02",
   "timezone": "Asia/Shanghai",
   "sources": [
     {
@@ -11,7 +11,7 @@
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "live_fetched",
       "robotsAllowed": true,
-      "checkedAt": "2027-01-01T02:23:13Z",
+      "checkedAt": "2027-01-02T02:24:05Z",
       "activeDealCount": 14
     },
     {
@@ -21,7 +21,7 @@
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "blocked_waf",
       "robotsAllowed": true,
-      "checkedAt": "2027-01-01T02:23:13Z",
+      "checkedAt": "2027-01-02T02:24:05Z",
       "activeDealCount": 3
     },
     {
@@ -29,10 +29,10 @@
       "displayName": "Visa",
       "officialUrl": "https://www.visa.cn/zh_cn/visa-offers-and-perks/",
       "channelType": "official_web_and_bulletin",
-      "fetchStatus": "live_fetched",
+      "fetchStatus": "blocked_waf",
       "robotsAllowed": true,
-      "checkedAt": "2027-01-01T02:23:13Z",
-      "activeDealCount": 9
+      "checkedAt": "2027-01-02T02:24:05Z",
+      "activeDealCount": 3
     },
     {
       "institution": "boc",
@@ -41,7 +41,7 @@
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "live_fetched",
       "robotsAllowed": true,
-      "checkedAt": "2027-01-01T02:23:13Z",
+      "checkedAt": "2027-01-02T02:24:05Z",
       "activeDealCount": 3
     },
     {
@@ -51,7 +51,7 @@
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "live_fetched",
       "robotsAllowed": true,
-      "checkedAt": "2027-01-01T02:23:13Z",
+      "checkedAt": "2027-01-02T02:24:05Z",
       "activeDealCount": 4
     },
     {
@@ -59,10 +59,10 @@
       "displayName": "民生银行",
       "officialUrl": "https://creditcard.cmbc.com.cn/",
       "channelType": "official_web_and_bulletin",
-      "fetchStatus": "live_fetched",
+      "fetchStatus": "network_unavailable",
       "robotsAllowed": true,
-      "checkedAt": "2027-01-01T02:23:13Z",
-      "activeDealCount": 8
+      "checkedAt": "2027-01-02T02:24:05Z",
+      "activeDealCount": 3
     },
     {
       "institution": "hsbc_hk",
@@ -71,7 +71,7 @@
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "live_fetched",
       "robotsAllowed": true,
-      "checkedAt": "2027-01-01T02:23:13Z",
+      "checkedAt": "2027-01-02T02:24:05Z",
       "activeDealCount": 10
     },
     {
@@ -81,7 +81,7 @@
       "channelType": "official_web_and_bulletin",
       "fetchStatus": "live_fetched",
       "robotsAllowed": true,
-      "checkedAt": "2027-01-01T02:23:13Z",
+      "checkedAt": "2027-01-02T02:24:05Z",
       "activeDealCount": 6
     }
   ],
@@ -1370,170 +1370,6 @@
       "verifiedAt": "2026-12-31"
     },
     {
-      "id": "cmbc-pw-5205866d0e",
-      "institution": "cmbc",
-      "title": "民生北京大学校友联名信用卡",
-      "subtitle": "民生北京大学校友联名信用卡 新户达标赠北大文创优惠券 北大商户消费达标返微信立减金 新户首刷礼",
-      "benefit": {
-        "kind": "perk",
-        "summary": "官方优惠"
-      },
-      "scenarios": [
-        "ecommerce"
-      ],
-      "geo": {
-        "scope": "nationwideMainland",
-        "cities": [],
-        "regionLabel": "全国适用渠道（以官方为准）",
-        "hotspots": []
-      },
-      "validFrom": "2027-01-01",
-      "validUntil": "2027-01-31",
-      "applicableCards": [
-        "民生银联个人信用卡"
-      ],
-      "requiresEnrollment": false,
-      "enrollmentHint": null,
-      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
-      "sourceName": "民生银行（自动抓取）",
-      "sourceUrl": "https://creditcard.cmbc.com.cn/tyglweb/home/cn/web/product/index.shtml?partNumber=594",
-      "verifiedAt": "2027-01-01"
-    },
-    {
-      "id": "cmbc-pw-66b2f69a15",
-      "institution": "cmbc",
-      "title": "民生新加坡航空联名信用卡 新航会籍快升及保级",
-      "subtitle": "民生新加坡航空联名信用卡 新航会籍快升及保级 月消费达标抽商务舱奖励机票 免外币交易手续费 新户首刷礼 消费达标赠新航里程",
-      "benefit": {
-        "kind": "perk",
-        "summary": "会籍礼遇"
-      },
-      "scenarios": [
-        "hotelTravel",
-        "crossBorder"
-      ],
-      "geo": {
-        "scope": "onlineGlobal",
-        "cities": [],
-        "regionLabel": "境外及全球合作商户",
-        "hotspots": []
-      },
-      "validFrom": "2027-01-01",
-      "validUntil": "2027-01-31",
-      "applicableCards": [
-        "民生万事达世界信用卡"
-      ],
-      "requiresEnrollment": false,
-      "enrollmentHint": null,
-      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
-      "sourceName": "民生银行（自动抓取）",
-      "sourceUrl": "https://creditcard.cmbc.com.cn/tyglweb/home/cn/web/product/index.shtml?partNumber=606",
-      "verifiedAt": "2027-01-01"
-    },
-    {
-      "id": "cmbc-pw-93e9733cb1",
-      "institution": "cmbc",
-      "title": "民生银联车车绿色低碳主题信用卡",
-      "subtitle": "民生银联车车绿色低碳主题信用卡 “网上国网”APP充电享8折、单笔立减最高优惠20元，达标享积分兑换洗车券 充电8折 洗车优惠",
-      "benefit": {
-        "kind": "cashback",
-        "thresholdCny": 0,
-        "ratePercent": 20.0,
-        "summary": "8折",
-        "maxCapCny": 20.0
-      },
-      "scenarios": [
-        "commute",
-        "ecommerce"
-      ],
-      "geo": {
-        "scope": "nationwideMainland",
-        "cities": [],
-        "regionLabel": "全国适用渠道（以官方为准）",
-        "hotspots": []
-      },
-      "validFrom": "2027-01-01",
-      "validUntil": "2027-01-31",
-      "applicableCards": [
-        "民生车车信用卡（白金）",
-        "民生银联白金信用卡"
-      ],
-      "requiresEnrollment": false,
-      "enrollmentHint": null,
-      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
-      "sourceName": "民生银行（自动抓取）",
-      "sourceUrl": "https://creditcard.cmbc.com.cn/tyglweb/home/cn/web/product/index.shtml?partNumber=570",
-      "verifiedAt": "2027-01-01"
-    },
-    {
-      "id": "cmbc-pw-abd9b45824",
-      "institution": "cmbc",
-      "title": "民生中国石油联名加油信用卡",
-      "subtitle": "民生中国石油联名加油信用卡 可以插进加油机的信用卡 加油扫码支付满200元立减25元 积分兑换洗车服务 免首年年费 积分兑换洗车服务",
-      "benefit": {
-        "kind": "instantDiscount",
-        "thresholdCny": 200.0,
-        "discountCny": 25.0,
-        "maxCapCny": 25.0,
-        "summary": "满200减25"
-      },
-      "scenarios": [
-        "commute"
-      ],
-      "geo": {
-        "scope": "nationwideMainland",
-        "cities": [],
-        "regionLabel": "全国适用渠道（以官方为准）",
-        "hotspots": []
-      },
-      "validFrom": "2027-01-01",
-      "validUntil": "2027-01-31",
-      "applicableCards": [
-        "民生银联标准信用卡",
-        "民生银联白金信用卡"
-      ],
-      "requiresEnrollment": false,
-      "enrollmentHint": null,
-      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
-      "sourceName": "民生银行（自动抓取）",
-      "sourceUrl": "https://creditcard.cmbc.com.cn/tyglweb/home/cn/web/product/index.shtml?partNumber=213",
-      "verifiedAt": "2027-01-01"
-    },
-    {
-      "id": "cmbc-pw-cda5c52389",
-      "institution": "cmbc",
-      "title": "民生银联车车信用卡",
-      "subtitle": "民生银联车车信用卡 加油扫码支付最高满200立减100元，达标享积分兑换洗车券 加油满减 洗车优惠",
-      "benefit": {
-        "kind": "instantDiscount",
-        "thresholdCny": 200.0,
-        "discountCny": 100.0,
-        "maxCapCny": 100.0,
-        "summary": "满200减100"
-      },
-      "scenarios": [
-        "commute"
-      ],
-      "geo": {
-        "scope": "nationwideMainland",
-        "cities": [],
-        "regionLabel": "全国适用渠道（以官方为准）",
-        "hotspots": []
-      },
-      "validFrom": "2027-01-01",
-      "validUntil": "2027-01-31",
-      "applicableCards": [
-        "民生车车信用卡（白金）",
-        "民生银联白金信用卡"
-      ],
-      "requiresEnrollment": false,
-      "enrollmentHint": null,
-      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
-      "sourceName": "民生银行（自动抓取）",
-      "sourceUrl": "https://creditcard.cmbc.com.cn/tyglweb/home/cn/web/product/index.shtml?partNumber=24",
-      "verifiedAt": "2027-01-01"
-    },
-    {
       "id": "cmbc-sams-club-cashback-2pct",
       "institution": "cmbc",
       "title": "民生山姆联名卡商超消费返现2%",
@@ -1789,8 +1625,8 @@
         "regionLabel": "中国香港及指定商户",
         "hotspots": []
       },
-      "validFrom": "2027-01-01",
-      "validUntil": "2027-01-31",
+      "validFrom": "2027-01-02",
+      "validUntil": "2027-02-01",
       "applicableCards": [
         "signature",
         "everymile",
@@ -1802,7 +1638,7 @@
       "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
       "sourceName": "香港汇丰银行（自动抓取）",
       "sourceUrl": "https://www.redhotoffers.hsbc.com.hk/sc/offer/k11/",
-      "verifiedAt": "2027-01-01"
+      "verifiedAt": "2027-01-02"
     },
     {
       "id": "hsbc_hk-pw-9e550d24a2",
@@ -1827,8 +1663,8 @@
         "regionLabel": "中国香港及指定商户",
         "hotspots": []
       },
-      "validFrom": "2027-01-01",
-      "validUntil": "2027-01-31",
+      "validFrom": "2027-01-02",
+      "validUntil": "2027-02-01",
       "applicableCards": [
         "everymile",
         "premier",
@@ -1840,7 +1676,7 @@
       "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
       "sourceName": "香港汇丰银行（自动抓取）",
       "sourceUrl": "https://www.redhotoffers.hsbc.com.hk/sc/offer/cny-pudding-promotion/",
-      "verifiedAt": "2027-01-01"
+      "verifiedAt": "2027-01-02"
     },
     {
       "id": "hsbc_hk-pw-b8ed43a1b0",
@@ -1862,8 +1698,8 @@
         "regionLabel": "中国香港及指定商户",
         "hotspots": []
       },
-      "validFrom": "2027-01-01",
-      "validUntil": "2027-01-31",
+      "validFrom": "2027-01-02",
+      "validUntil": "2027-02-01",
       "applicableCards": [
         "汇丰信用卡（香港发行）"
       ],
@@ -1872,7 +1708,7 @@
       "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
       "sourceName": "香港汇丰银行（自动抓取）",
       "sourceUrl": "https://www.redhotoffers.hsbc.com.hk/sc/offer/everydaybankingrewardsyou/",
-      "verifiedAt": "2027-01-01"
+      "verifiedAt": "2027-01-02"
     },
     {
       "id": "hsbc_hk-pw-cc1ea2f63c",
@@ -1894,8 +1730,8 @@
         "regionLabel": "中国香港及指定商户",
         "hotspots": []
       },
-      "validFrom": "2027-01-01",
-      "validUntil": "2027-01-31",
+      "validFrom": "2027-01-02",
+      "validUntil": "2027-02-01",
       "applicableCards": [
         "red",
         "easy",
@@ -1907,7 +1743,7 @@
       "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
       "sourceName": "香港汇丰银行（自动抓取）",
       "sourceUrl": "https://www.redhotoffers.hsbc.com.hk/sc/offer/winter-delight/",
-      "verifiedAt": "2027-01-01"
+      "verifiedAt": "2027-01-02"
     },
     {
       "id": "hsbc_hk-pw-fc65f8e71d",
@@ -1932,8 +1768,8 @@
         "regionLabel": "中国香港及指定商户",
         "hotspots": []
       },
-      "validFrom": "2027-01-01",
-      "validUntil": "2027-01-31",
+      "validFrom": "2027-01-02",
+      "validUntil": "2027-02-01",
       "applicableCards": [
         "everymile",
         "red",
@@ -1945,7 +1781,7 @@
       "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
       "sourceName": "香港汇丰银行（自动抓取）",
       "sourceUrl": "https://www.redhotoffers.hsbc.com.hk/sc/offer/broadway/",
-      "verifiedAt": "2027-01-01"
+      "verifiedAt": "2027-01-02"
     },
     {
       "id": "hsbc_hk-pw-fd5c7713d9",
@@ -1967,8 +1803,8 @@
         "regionLabel": "中国香港及指定商户",
         "hotspots": []
       },
-      "validFrom": "2027-01-01",
-      "validUntil": "2027-01-31",
+      "validFrom": "2027-01-02",
+      "validUntil": "2027-02-01",
       "applicableCards": [
         "premier",
         "everymile",
@@ -1980,7 +1816,7 @@
       "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
       "sourceName": "香港汇丰银行（自动抓取）",
       "sourceUrl": "https://www.redhotoffers.hsbc.com.hk/sc/offer/mannings/",
-      "verifiedAt": "2027-01-01"
+      "verifiedAt": "2027-01-02"
     },
     {
       "id": "mastercard-agoda-hotel-cashback-12pct",
@@ -2188,8 +2024,8 @@
         "regionLabel": "中国香港八达通适用渠道",
         "hotspots": []
       },
-      "validFrom": "2027-01-01",
-      "validUntil": "2027-01-31",
+      "validFrom": "2027-01-02",
+      "validUntil": "2027-02-01",
       "applicableCards": [
         "香港八达通 / 手机八达通（不限发卡行）"
       ],
@@ -2198,7 +2034,7 @@
       "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
       "sourceName": "香港八达通（自动抓取）",
       "sourceUrl": "https://www.octopus.com.hk/sc/rd/cards/onlineform/promotion/registration/general/index.html?promotionRegRefCode=TELECOM26",
-      "verifiedAt": "2027-01-01"
+      "verifiedAt": "2027-01-02"
     },
     {
       "id": "octopus-pw-6525963fa3",
@@ -2220,8 +2056,8 @@
         "regionLabel": "中国香港八达通适用渠道",
         "hotspots": []
       },
-      "validFrom": "2027-01-01",
-      "validUntil": "2027-01-31",
+      "validFrom": "2027-01-02",
+      "validUntil": "2027-02-01",
       "applicableCards": [
         "香港汇丰信用卡"
       ],
@@ -2230,7 +2066,7 @@
       "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
       "sourceName": "香港八达通（自动抓取）",
       "sourceUrl": "https://www.octopus.com.hk/sc/consumer/latest-promotions/hsbc.html",
-      "verifiedAt": "2027-01-01"
+      "verifiedAt": "2027-01-02"
     },
     {
       "id": "octopus-pw-b296846d4e",
@@ -2252,8 +2088,8 @@
         "regionLabel": "中国香港八达通适用渠道",
         "hotspots": []
       },
-      "validFrom": "2027-01-01",
-      "validUntil": "2027-01-31",
+      "validFrom": "2027-01-02",
+      "validUntil": "2027-02-01",
       "applicableCards": [
         "香港八达通 / 手机八达通（不限发卡行）"
       ],
@@ -2262,7 +2098,7 @@
       "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
       "sourceName": "香港八达通（自动抓取）",
       "sourceUrl": "https://www.octopus.com.hk/sc/rd/cards/onlineform/promotion/registration/general/index.html?promotionRegRefCode=EASYPARKQ4",
-      "verifiedAt": "2027-01-01"
+      "verifiedAt": "2027-01-02"
     },
     {
       "id": "octopus-pw-be05c7b372",
@@ -2286,8 +2122,8 @@
         "regionLabel": "中国香港八达通适用渠道",
         "hotspots": []
       },
-      "validFrom": "2027-01-01",
-      "validUntil": "2027-01-31",
+      "validFrom": "2027-01-02",
+      "validUntil": "2027-02-01",
       "applicableCards": [
         "香港八达通 / 手机八达通（不限发卡行）"
       ],
@@ -2296,7 +2132,7 @@
       "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
       "sourceName": "香港八达通（自动抓取）",
       "sourceUrl": "https://www.octopus.com.hk/sc/rd/cards/onlineform/promotion/registration/general/index.html?promotionRegRefCode=TRAVELWINT",
-      "verifiedAt": "2027-01-01"
+      "verifiedAt": "2027-01-02"
     },
     {
       "id": "octopus-pw-f692be27a1",
@@ -2318,8 +2154,8 @@
         "regionLabel": "中国香港八达通适用渠道",
         "hotspots": []
       },
-      "validFrom": "2027-01-01",
-      "validUntil": "2027-01-31",
+      "validFrom": "2027-01-02",
+      "validUntil": "2027-02-01",
       "applicableCards": [
         "香港八达通 / 手机八达通（不限发卡行）"
       ],
@@ -2328,7 +2164,7 @@
       "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
       "sourceName": "香港八达通（自动抓取）",
       "sourceUrl": "https://www.octopus.com.hk/sc/rd/cards/onlineform/promotion/registration/general/index.html?promotionRegRefCode=TELECOMS26",
-      "verifiedAt": "2027-01-01"
+      "verifiedAt": "2027-01-02"
     },
     {
       "id": "unionpay-diamond-airport-lounge",
@@ -2567,7 +2403,7 @@
       "termsSummary": "活动由 Playwright 从官方公开页面自动提取；名额、适用商户与细则以官方活动页为准。",
       "sourceName": "中国银联（自动抓取）",
       "sourceUrl": "https://www.unionpayintl.com/cardholderServ/serviceCenter/merchant/1271519734114?type=1",
-      "verifiedAt": "2027-01-01"
+      "verifiedAt": "2027-01-02"
     },
     {
       "id": "unionpay-pw-34b2731cd8",
@@ -2601,7 +2437,7 @@
       "termsSummary": "活动由 Playwright 从官方公开页面自动提取；名额、适用商户与细则以官方活动页为准。",
       "sourceName": "中国银联（自动抓取）",
       "sourceUrl": "https://www.unionpayintl.com/cardholderServ/serviceCenter/merchant/1269441009754?type=1",
-      "verifiedAt": "2027-01-01"
+      "verifiedAt": "2027-01-02"
     },
     {
       "id": "unionpay-pw-593184e6ab",
@@ -2633,7 +2469,7 @@
       "termsSummary": "活动由 Playwright 从官方公开页面自动提取；名额、适用商户与细则以官方活动页为准。",
       "sourceName": "中国银联（自动抓取）",
       "sourceUrl": "https://www.unionpayintl.com/cardholderServ/serviceCenter/merchant/1269232317176?type=1",
-      "verifiedAt": "2027-01-01"
+      "verifiedAt": "2027-01-02"
     },
     {
       "id": "unionpay-pw-73a53eb421",
@@ -2665,7 +2501,7 @@
       "termsSummary": "活动由 Playwright 从官方公开页面自动提取；名额、适用商户与细则以官方活动页为准。",
       "sourceName": "中国银联（自动抓取）",
       "sourceUrl": "https://www.unionpayintl.com/cardholderServ/serviceCenter/merchant/12728452811008?type=1",
-      "verifiedAt": "2027-01-01"
+      "verifiedAt": "2027-01-02"
     },
     {
       "id": "unionpay-pw-93cee7d660",
@@ -2698,7 +2534,7 @@
       "termsSummary": "活动由 Playwright 从官方公开页面自动提取；名额、适用商户与细则以官方活动页为准。",
       "sourceName": "中国银联（自动抓取）",
       "sourceUrl": "https://www.unionpayintl.com/cardholderServ/serviceCenter/merchant/1229320294218?type=1",
-      "verifiedAt": "2027-01-01"
+      "verifiedAt": "2027-01-02"
     },
     {
       "id": "unionpay-pw-d589a625d0",
@@ -2730,7 +2566,7 @@
       "termsSummary": "活动由 Playwright 从官方公开页面自动提取；名额、适用商户与细则以官方活动页为准。",
       "sourceName": "中国银联（自动抓取）",
       "sourceUrl": "https://www.unionpayintl.com/cardholderServ/serviceCenter/merchant/126629041518?type=1",
-      "verifiedAt": "2027-01-01"
+      "verifiedAt": "2027-01-02"
     },
     {
       "id": "unionpay-pw-eef2e66ed8",
@@ -2762,7 +2598,7 @@
       "termsSummary": "活动由 Playwright 从官方公开页面自动提取；名额、适用商户与细则以官方活动页为准。",
       "sourceName": "中国银联（自动抓取）",
       "sourceUrl": "https://www.unionpayintl.com/cardholderServ/serviceCenter/merchant/1272927436134?type=1",
-      "verifiedAt": "2027-01-01"
+      "verifiedAt": "2027-01-02"
     },
     {
       "id": "unionpay-pw-f4b9b92111",
@@ -2795,7 +2631,7 @@
       "termsSummary": "活动由 Playwright 从官方公开页面自动提取；名额、适用商户与细则以官方活动页为准。",
       "sourceName": "中国银联（自动抓取）",
       "sourceUrl": "https://www.unionpayintl.com/cardholderServ/serviceCenter/merchant/12699503583?type=1",
-      "verifiedAt": "2027-01-01"
+      "verifiedAt": "2027-01-02"
     },
     {
       "id": "unionpay-pw-f99168f9f4",
@@ -2827,7 +2663,7 @@
       "termsSummary": "活动由 Playwright 从官方公开页面自动提取；名额、适用商户与细则以官方活动页为准。",
       "sourceName": "中国银联（自动抓取）",
       "sourceUrl": "https://www.unionpayintl.com/cardholderServ/serviceCenter/merchant/12721447810932?type=1",
-      "verifiedAt": "2027-01-01"
+      "verifiedAt": "2027-01-02"
     },
     {
       "id": "unionpay-transit-daily-50pct",
@@ -2949,192 +2785,6 @@
       "sourceName": "Visa 中国官网",
       "sourceUrl": "https://www.visa.cn/zh_cn/visa-offers-and-perks/",
       "verifiedAt": "2026-12-31"
-    },
-    {
-      "id": "visa-pw-806a08333f",
-      "institution": "visa",
-      "title": "在 Lanserhof 尊享免费水疗护理。",
-      "subtitle": "Lanserhof 在 Lanserhof 尊享免费水疗护理。",
-      "benefit": {
-        "kind": "perk",
-        "summary": "免费礼遇"
-      },
-      "scenarios": [
-        "hotelTravel"
-      ],
-      "geo": {
-        "scope": "onlineGlobal",
-        "cities": [],
-        "regionLabel": "境外及全球合作商户",
-        "hotspots": []
-      },
-      "validFrom": "2027-01-01",
-      "validUntil": "2027-01-31",
-      "applicableCards": [
-        "Visa信用卡（全等级）"
-      ],
-      "requiresEnrollment": false,
-      "enrollmentHint": null,
-      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
-      "sourceName": "Visa（自动抓取）",
-      "sourceUrl": "https://www.visa.cn/zh_cn/visa-offers-and-perks/lanserhof/174980",
-      "verifiedAt": "2027-01-01"
-    },
-    {
-      "id": "visa-pw-c0ae176d37",
-      "institution": "visa",
-      "title": "在乐天免税店墨尔本及布里斯班机场门店，使用符合资格的Visa Infinite卡消费满A$250即可立减A$50，或使用符合资格的Visa Si",
-      "subtitle": "Lotte Duty Free Australia 在乐天免税店墨尔本及布里斯班机场门店，使用符合资格的Visa Infinite卡消费满A$250即可立减A$50，或使用符合资格的Visa Signature卡消费满A$200即可立减A$20。",
-      "benefit": {
-        "kind": "perk",
-        "summary": "满A$250减A$50"
-      },
-      "scenarios": [
-        "crossBorder"
-      ],
-      "geo": {
-        "scope": "onlineGlobal",
-        "cities": [],
-        "regionLabel": "境外及全球合作商户",
-        "hotspots": []
-      },
-      "validFrom": "2027-01-01",
-      "validUntil": "2027-01-31",
-      "applicableCards": [
-        "Visa无限卡",
-        "Visa御玺卡"
-      ],
-      "requiresEnrollment": false,
-      "enrollmentHint": null,
-      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
-      "sourceName": "Visa（自动抓取）",
-      "sourceUrl": "https://www.visa.cn/zh_cn/visa-offers-and-perks/lotte-duty-free-australia/181552",
-      "verifiedAt": "2027-01-01"
-    },
-    {
-      "id": "visa-pw-c14e5b7444",
-      "institution": "visa",
-      "title": "Visa持卡人可获得购物优惠券以享购物95折优惠",
-      "subtitle": "阪急百货店 Visa持卡人可获得购物优惠券以享购物95折优惠",
-      "benefit": {
-        "kind": "cashback",
-        "thresholdCny": 0,
-        "ratePercent": 5.0,
-        "summary": "95折"
-      },
-      "scenarios": [
-        "supermarket"
-      ],
-      "geo": {
-        "scope": "onlineGlobal",
-        "cities": [],
-        "regionLabel": "境外及全球合作商户",
-        "hotspots": []
-      },
-      "validFrom": "2027-01-01",
-      "validUntil": "2027-01-31",
-      "applicableCards": [
-        "Visa信用卡（全等级）"
-      ],
-      "requiresEnrollment": false,
-      "enrollmentHint": null,
-      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
-      "sourceName": "Visa（自动抓取）",
-      "sourceUrl": "https://www.visa.cn/zh_cn/visa-offers-and-perks/%E9%98%AA%E6%80%A5%E7%99%BE%E8%B4%A7%E5%BA%97/177862",
-      "verifiedAt": "2027-01-01"
-    },
-    {
-      "id": "visa-pw-d9701d9730",
-      "institution": "visa",
-      "title": "使用 Visa 卡，在 Chiva-Som 预订康养度假套餐可享九折优惠及免费午餐。",
-      "subtitle": "Chiva-Som 使用 Visa 卡，在 Chiva-Som 预订康养度假套餐可享九折优惠及免费午餐。",
-      "benefit": {
-        "kind": "cashback",
-        "thresholdCny": 0,
-        "ratePercent": 10.0,
-        "summary": "9折"
-      },
-      "scenarios": [
-        "dining",
-        "hotelTravel"
-      ],
-      "geo": {
-        "scope": "onlineGlobal",
-        "cities": [],
-        "regionLabel": "境外及全球合作商户",
-        "hotspots": []
-      },
-      "validFrom": "2027-01-01",
-      "validUntil": "2027-01-31",
-      "applicableCards": [
-        "Visa信用卡（全等级）"
-      ],
-      "requiresEnrollment": false,
-      "enrollmentHint": null,
-      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
-      "sourceName": "Visa（自动抓取）",
-      "sourceUrl": "https://www.visa.cn/zh_cn/visa-offers-and-perks/chiva-som/174326",
-      "verifiedAt": "2027-01-01"
-    },
-    {
-      "id": "visa-pw-fc4bd11340",
-      "institution": "visa",
-      "title": "新加坡乐天免税店最高$50新币满额折扣优惠",
-      "subtitle": "新加坡樟宜机场乐天免税店优惠 新加坡乐天免税店最高$50新币满额折扣优惠",
-      "benefit": {
-        "kind": "perk",
-        "summary": "官方优惠"
-      },
-      "scenarios": [
-        "crossBorder"
-      ],
-      "geo": {
-        "scope": "onlineGlobal",
-        "cities": [],
-        "regionLabel": "境外及全球合作商户",
-        "hotspots": []
-      },
-      "validFrom": "2027-01-01",
-      "validUntil": "2027-01-31",
-      "applicableCards": [
-        "Visa信用卡（全等级）"
-      ],
-      "requiresEnrollment": false,
-      "enrollmentHint": null,
-      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
-      "sourceName": "Visa（自动抓取）",
-      "sourceUrl": "https://www.visa.cn/zh_cn/visa-offers-and-perks/%E6%96%B0%E5%8A%A0%E5%9D%A1%E6%A8%9F%E5%AE%9C%E6%9C%BA%E5%9C%BA%E4%B9%90%E5%A4%A9%E5%85%8D%E7%A8%8E%E5%BA%97%E4%BC%98%E6%83%A0/172070",
-      "verifiedAt": "2027-01-01"
-    },
-    {
-      "id": "visa-pw-fc56a0f1c2",
-      "institution": "visa",
-      "title": "通过 Visa 尊享免费 GHA DISCOVERY 会籍匹配。",
-      "subtitle": "GHA Discovery 通过 Visa 尊享免费 GHA DISCOVERY 会籍匹配。",
-      "benefit": {
-        "kind": "perk",
-        "summary": "免费礼遇"
-      },
-      "scenarios": [
-        "hotelTravel"
-      ],
-      "geo": {
-        "scope": "onlineGlobal",
-        "cities": [],
-        "regionLabel": "境外及全球合作商户",
-        "hotspots": []
-      },
-      "validFrom": "2027-01-01",
-      "validUntil": "2027-01-31",
-      "applicableCards": [
-        "Visa信用卡（全等级）"
-      ],
-      "requiresEnrollment": false,
-      "enrollmentHint": null,
-      "termsSummary": "活动由 Playwright 从官方公开页面自动提取；具体截止日期、名额与细则以官方活动页为准。",
-      "sourceName": "Visa（自动抓取）",
-      "sourceUrl": "https://www.visa.cn/zh_cn/visa-offers-and-perks/gha-discovery/173472",
-      "verifiedAt": "2027-01-01"
     },
     {
       "id": "visa-signature-hotel-free-night",
